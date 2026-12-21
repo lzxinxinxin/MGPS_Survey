@@ -1,0 +1,6 @@
+﻿Focus,Count,Benchmarks
+P,13,"GeoPQA, VisOnlyQA, Geoperception, GePBench, MATHEMETRIC, Forgotten Polygons, PGDP5K (test), GDP-29K (test), GeoPerceive, CapGeo-Bench, NoReGeo, VisualSwap (VS-Bench), ME²"
+D,7,"GeoSense, We-Math, GeoLaux, GGBench, GeoBuildBench, VisAidMath, MATP-Bench"
+C,7,"MM-MATH, MathCheck-GEO, ErrorRadar, ProcessBench, PRMBench, VisualProcessBench, ProofBench"
+PD,1,GeoVAD-Bench
+PDC,1,GeoBench

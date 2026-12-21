@@ -1,0 +1,173 @@
+html.figure-dialog-open,
+html.figure-dialog-open body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.figure-link[aria-haspopup="dialog"] {
+  cursor: zoom-in;
+}
+
+.figure-dialog {
+  position: fixed;
+  inset: 0;
+  width: min(94vw, 90rem);
+  height: min(91vh, 60rem);
+  height: min(91dvh, 60rem);
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line, #dce3ea);
+  border-radius: .7rem;
+  background: white;
+  color: var(--ink, #202b36);
+  box-shadow: 0 1.125rem 3.5rem #151e33a0;
+}
+
+.figure-dialog[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  animation: figure-viewer-in 150ms ease-out both;
+}
+
+.figure-dialog[open][data-closing] {
+  animation: figure-viewer-out 130ms ease-in both;
+}
+
+.figure-dialog::backdrop {
+  background: #101b2bb8;
+  animation: figure-backdrop-in 150ms ease-out both;
+}
+
+.figure-dialog[data-closing]::backdrop {
+  animation: figure-backdrop-out 130ms ease-in both;
+}
+
+.figure-dialog__toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .35rem 1rem;
+  padding: .5rem .75rem;
+  border-bottom: 1px solid var(--line, #dce3ea);
+}
+
+.figure-dialog__title {
+  flex: 1 1 17rem;
+  margin: 0;
+  color: inherit;
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+.figure-dialog__controls {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: .25rem;
+  margin-inline-start: auto;
+}
+
+.figure-dialog__controls button {
+  display: grid;
+  place-items: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0 .5rem;
+  border: 1px solid var(--line, #dce3ea);
+  border-radius: .35rem;
+  color: var(--accent, #244c75);
+  background: white;
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.figure-dialog__controls button[data-action="fit"] {
+  font-size: .9rem;
+  font-weight: 600;
+}
+
+.figure-dialog__controls button[data-action="close"] {
+  margin-inline-start: .25rem;
+}
+
+.figure-dialog__controls button:hover:not(:disabled) {
+  background: var(--wash, #f5f8fb);
+}
+
+.figure-dialog__controls button:disabled {
+  color: var(--muted, #526170);
+  opacity: .65;
+  cursor: default;
+}
+
+.figure-dialog__viewport {
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--wash, #f5f8fb);
+}
+
+.figure-dialog__viewport:focus-visible {
+  outline: 2px solid var(--accent, #244c75);
+  outline-offset: -2px;
+}
+
+.figure-dialog__canvas {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: max-content;
+  height: max-content;
+  min-width: 100%;
+  min-height: 100%;
+  padding: .65rem;
+}
+
+.figure-dialog__image {
+  display: block;
+  width: 0;
+  height: 0;
+  max-width: none;
+  max-height: none;
+  user-select: none;
+}
+
+.figure-dialog[data-zoomed] .figure-dialog__canvas {
+  cursor: grab;
+}
+
+.figure-dialog .is-panning .figure-dialog__canvas {
+  cursor: grabbing;
+}
+
+@keyframes figure-viewer-in {
+  from { opacity: 0; transform: scale(.97); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes figure-viewer-out {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(.97); }
+}
+
+@keyframes figure-backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes figure-backdrop-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .figure-dialog[open],
+  .figure-dialog::backdrop {
+    animation: none;
+  }
+}

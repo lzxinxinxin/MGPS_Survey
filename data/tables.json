@@ -1,0 +1,3091 @@
+{
+  "main": [
+    {
+      "name": "GPT-4V",
+      "method": 224,
+      "source": 158,
+      "group": "General-purpose",
+      "section": "General-purpose MLLMs",
+      "scores": [
+        34.8,
+        43.4,
+        33.3,
+        null
+      ],
+      "scoring": "Numeric",
+      "notes": "The reporting study does not confirm retesting this baseline on every listed task. Reported test sizes include Geometry3K (589), GeoQA (754).",
+      "location": "Table 1",
+      "star": false,
+      "daggers": [],
+      "digits": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "sizes": [
+        589,
+        754,
+        null,
+        null
+      ],
+      "detailsFrom": "GPT-4V"
+    },
+    {
+      "name": "GPT-4o",
+      "method": 225,
+      "source": 152,
+      "group": "General-purpose",
+      "section": "General-purpose MLLMs",
+      "scores": [
+        49.6,
+        58.4,
+        null,
+        60.6
+      ],
+      "scoring": "By task",
+      "notes": "The reporting study does not confirm retesting this baseline on every listed task.",
+      "location": "Tables 1–2",
+      "star": false,
+      "daggers": [],
+      "digits": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "sizes": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "detailsFrom": "GPT-4o (2024-05-13)"
+    },
+    {
+      "name": "InternVL2.5-8B",
+      "method": 226,
+      "source": 179,
+      "group": "General-purpose",
+      "section": "General-purpose MLLMs",
+      "scores": [
+        52.6,
+        58.1,
+        37.4,
+        54.3
+      ],
+      "scoring": "Choice",
+      "notes": "Reported test sizes include Geometry3K (601), GeoQA (754), MathVista-GPS (208).",
+      "location": "Table 2",
+      "star": false,
+      "daggers": [],
+      "digits": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "sizes": [
+        601,
+        754,
+        null,
+        208
+      ],
+      "detailsFrom": "InternVL2.5-8B"
+    },
+    {
+      "name": "Qwen2.5-VL-7B",
+      "method": 227,
+      "source": 115,
+      "group": "General-purpose",
+      "section": "General-purpose MLLMs",
+      "scores": [
+        41.6,
+        76.4,
+        43.0,
+        65.3
+      ],
+      "scoring": "Model judge",
+      "notes": "Reported test sizes include Geometry3K (589), GeoQA (754), MathVista-GPS (216).",
+      "location": "Table 3",
+      "star": false,
+      "daggers": [],
+      "digits": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "sizes": [
+        589,
+        754,
+        null,
+        216
+      ],
+      "detailsFrom": "Qwen2.5-VL-7B-Instruct"
+    },
+    {
+      "name": "Qwen3-VL-8B",
+      "method": 228,
+      "source": 115,
+      "group": "General-purpose",
+      "section": "General-purpose MLLMs",
+      "scores": [
+        64.5,
+        83.2,
+        59.6,
+        83.2
+      ],
+      "scoring": "Model judge",
+      "notes": "The extended table flags MathVista-GPS. Its reported percentage cannot be reproduced by rounding a single equally weighted count of correct answers at the stated test size. Reported test sizes include Geometry3K (589), GeoQA (754), MathVista-GPS (216).",
+      "location": "Table 2",
+      "star": false,
+      "daggers": [],
+      "digits": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "sizes": [
+        589,
+        754,
+        null,
+        216
+      ],
+      "detailsFrom": "Qwen3-VL-8B-Instruct"
+    },
+    {
+      "name": "Qwen3-VL-32B",
+      "method": 228,
+      "source": 14,
+      "group": "General-purpose",
+      "section": "General-purpose MLLMs",
+      "scores": [
+        73.0,
+        67.8,
+        69.4,
+        null
+      ],
+      "scoring": "Unspecified",
+      "notes": "",
+      "location": "Table 6",
+      "star": false,
+      "daggers": [],
+      "digits": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "sizes": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "detailsFrom": "Qwen3-VL-32B"
+    },
+    {
+      "name": "GPT-5.2-1211",
+      "method": null,
+      "source": 14,
+      "group": "General-purpose",
+      "section": "General-purpose MLLMs",
+      "scores": [
+        84.5,
+        55.3,
+        78.1,
+        null
+      ],
+      "scoring": "Unspecified",
+      "notes": "",
+      "location": "Table 6",
+      "star": false,
+      "daggers": [],
+      "digits": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "sizes": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "detailsFrom": "GPT-5.2-1211"
+    },
+    {
+      "name": "G-LLaVA-7B",
+      "method": 23,
+      "source": 115,
+      "group": "Domain-adapted",
+      "section": "Domain-adapted MLLMs",
+      "scores": [
+        8.8,
+        61.3,
+        8.6,
+        39.8
+      ],
+      "scoring": "Model judge",
+      "notes": "Reported test sizes include Geometry3K (589), GeoQA (754), MathVista-GPS (216).",
+      "location": "Table 3",
+      "star": false,
+      "daggers": [],
+      "digits": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "sizes": [
+        589,
+        754,
+        null,
+        216
+      ],
+      "detailsFrom": "G-LLaVA-7B"
+    },
+    {
+      "name": "MAVIS-7B",
+      "method": 197,
+      "source": 197,
+      "group": "Domain-adapted",
+      "section": "Domain-adapted MLLMs",
+      "scores": [
+        null,
+        68.3,
+        null,
+        64.1
+      ],
+      "scoring": "By task",
+      "notes": "",
+      "location": "Tables 1–2",
+      "star": false,
+      "daggers": [],
+      "digits": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "sizes": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "detailsFrom": "MAVIS-7B"
+    },
+    {
+      "name": "URSA-8B",
+      "method": 136,
+      "source": 136,
+      "group": "Domain-adapted",
+      "section": "Domain-adapted MLLMs",
+      "scores": [
+        null,
+        73.5,
+        null,
+        81.7
+      ],
+      "scoring": "By task",
+      "notes": "The extended table flags GeoQA. Its reported percentage cannot be reproduced by rounding a single equally weighted count of correct answers at the stated test size. Reported test sizes include GeoQA (734).",
+      "location": "Table 1",
+      "star": false,
+      "daggers": [],
+      "digits": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "sizes": [
+        null,
+        734,
+        null,
+        null
+      ],
+      "detailsFrom": "URSA-8B"
+    },
+    {
+      "name": "GeoGen-SFT-7B",
+      "method": 179,
+      "source": 179,
+      "group": "Domain-adapted",
+      "section": "Domain-adapted MLLMs",
+      "scores": [
+        58.4,
+        78.0,
+        54.3,
+        74.0
+      ],
+      "scoring": "Choice",
+      "notes": "Reported test sizes include Geometry3K (601), GeoQA (754), MathVista-GPS (208).",
+      "location": "Table 2",
+      "star": false,
+      "daggers": [],
+      "digits": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "sizes": [
+        601,
+        754,
+        null,
+        208
+      ],
+      "detailsFrom": "GeoGen-SFT-7B"
+    },
+    {
+      "name": "VeriGeo-7B",
+      "method": 188,
+      "source": 188,
+      "group": "Domain-adapted",
+      "section": "Domain-adapted MLLMs",
+      "scores": [
+        null,
+        79.3,
+        56.9,
+        75.0
+      ],
+      "scoring": "Unspecified",
+      "notes": "Greedy decoding.",
+      "location": "Table A3",
+      "star": false,
+      "daggers": [],
+      "digits": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "sizes": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "detailsFrom": "VeriGeo-7B (greedy)"
+    },
+    {
+      "name": "CE-GRPO",
+      "method": 115,
+      "source": 115,
+      "group": "Domain-adapted",
+      "section": "Domain-adapted MLLMs",
+      "scores": [
+        67.4,
+        92.4,
+        66.9,
+        86.6
+      ],
+      "scoring": "Model judge",
+      "notes": "Reported test sizes include Geometry3K (589), GeoQA (754), MathVista-GPS (216).",
+      "location": "Table 2",
+      "star": false,
+      "daggers": [],
+      "digits": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "sizes": [
+        589,
+        754,
+        null,
+        216
+      ],
+      "detailsFrom": "CE-GRPO (Qwen3-VL-8B)"
+    },
+    {
+      "name": "NGS",
+      "method": 56,
+      "source": 45,
+      "group": "Neuro-symbolic",
+      "section": "Neuro-symbolic solvers",
+      "scores": [
+        35.3,
+        46.3,
+        34.1,
+        null
+      ],
+      "scoring": "Completion",
+      "notes": "The reporting study does not confirm retesting this baseline on every listed task.",
+      "location": "Tables 1–2",
+      "star": false,
+      "daggers": [],
+      "digits": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "sizes": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "detailsFrom": "NGS"
+    },
+    {
+      "name": "Geoformer",
+      "method": 111,
+      "source": 45,
+      "group": "Neuro-symbolic",
+      "section": "Neuro-symbolic solvers",
+      "scores": [
+        36.8,
+        46.6,
+        35.6,
+        null
+      ],
+      "scoring": "Completion",
+      "notes": "The reporting study does not confirm retesting this baseline on every listed task.",
+      "location": "Tables 1–2",
+      "star": false,
+      "daggers": [],
+      "digits": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "sizes": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "detailsFrom": "Geoformer"
+    },
+    {
+      "name": "GeoX",
+      "method": 148,
+      "source": 148,
+      "group": "Neuro-symbolic",
+      "section": "Neuro-symbolic solvers",
+      "scores": [
+        58.6,
+        54.9,
+        52.7,
+        null
+      ],
+      "scoring": "By task",
+      "notes": "GeoQA uses top-1 accuracy. Geometry3K and PGPS9K use completion accuracy.",
+      "location": "Tables 1, 3",
+      "star": false,
+      "daggers": [],
+      "digits": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "sizes": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "detailsFrom": "GeoX"
+    },
+    {
+      "name": "GNS-7B",
+      "method": 152,
+      "source": 152,
+      "group": "Neuro-symbolic",
+      "section": "Neuro-symbolic solvers",
+      "scores": [
+        51.4,
+        65.8,
+        null,
+        62.0
+      ],
+      "scoring": "By task",
+      "notes": "",
+      "location": "Tables 1–2",
+      "star": false,
+      "daggers": [],
+      "digits": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "sizes": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "detailsFrom": "GNS (LLaVA-1.5-7B)"
+    },
+    {
+      "name": "RIGOR",
+      "method": 45,
+      "source": 45,
+      "group": "Neuro-symbolic",
+      "section": "Neuro-symbolic solvers",
+      "scores": [
+        65.0,
+        58.9,
+        68.8,
+        null
+      ],
+      "scoring": "Completion",
+      "notes": "",
+      "location": "Tables 1–2",
+      "star": false,
+      "daggers": [],
+      "digits": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "sizes": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "detailsFrom": "RIGOR"
+    },
+    {
+      "name": "AutoGPS",
+      "method": 28,
+      "source": 28,
+      "group": "Neuro-symbolic",
+      "section": "Neuro-symbolic solvers",
+      "scores": [
+        71.2,
+        71.9,
+        73.3,
+        null
+      ],
+      "scoring": "Unspecified",
+      "notes": "The manuscript table gives no scoring details for this row.",
+      "location": "",
+      "star": false,
+      "daggers": [],
+      "digits": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "sizes": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "Draw2Think",
+      "method": 163,
+      "source": 163,
+      "group": "Neuro-symbolic",
+      "section": "Neuro-symbolic solvers",
+      "scores": [
+        95.3,
+        null,
+        90.5,
+        97.6
+      ],
+      "scoring": "By task",
+      "notes": "Geometry3K and PGPS9K use multiple choice. Reported test sizes include Geometry3K (601), MathVista-GPS (208).",
+      "location": "Table 2",
+      "star": false,
+      "daggers": [],
+      "digits": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "sizes": [
+        601,
+        null,
+        null,
+        208
+      ],
+      "detailsFrom": "Draw2Think (Gemini 3 Flash Preview)"
+    }
+  ],
+  "extended": [
+    {
+      "name": "GPT-4V",
+      "method": 224,
+      "source": 158,
+      "group": "General-purpose",
+      "section": "Proprietary general-purpose models",
+      "scores": [
+        34.8,
+        43.4,
+        33.3,
+        null,
+        null
+      ],
+      "scoring": "Numeric",
+      "notes": "* The reporting study does not confirm retesting this baseline on every listed task. Reported test sizes include Geometry3K (589), GeoQA (754).",
+      "location": "Table 1",
+      "star": true,
+      "daggers": [],
+      "digits": [
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "sizes": [
+        589,
+        754,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "Claude 3.5 Sonnet",
+      "method": null,
+      "source": 158,
+      "group": "General-purpose",
+      "section": "Proprietary general-purpose models",
+      "scores": [
+        32.0,
+        49.2,
+        27.6,
+        null,
+        null
+      ],
+      "scoring": "Numeric",
+      "notes": "* The reporting study does not confirm retesting this baseline on every listed task. † The marked percentage cannot be reproduced by rounding a single equally weighted count of correct answers at the stated test size. Reported test sizes include Geometry3K (589), GeoQA (754).",
+      "location": "Table 1",
+      "star": true,
+      "daggers": [
+        0
+      ],
+      "digits": [
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "sizes": [
+        589,
+        754,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "GPT-4o (2024-05-13)",
+      "method": 225,
+      "source": 152,
+      "group": "General-purpose",
+      "section": "Proprietary general-purpose models",
+      "scores": [
+        49.6,
+        58.4,
+        null,
+        60.6,
+        null
+      ],
+      "scoring": "By task",
+      "notes": "* The reporting study does not confirm retesting this baseline on every listed task.",
+      "location": "Tables 1–2",
+      "star": true,
+      "daggers": [],
+      "digits": [
+        1,
+        1,
+        0,
+        1,
+        0
+      ],
+      "sizes": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "Gemini 1.5 Flash",
+      "method": null,
+      "source": 152,
+      "group": "General-purpose",
+      "section": "Proprietary general-purpose models",
+      "scores": [
+        45.0,
+        42.4,
+        null,
+        51.8,
+        null
+      ],
+      "scoring": "By task",
+      "notes": "* The reporting study does not confirm retesting this baseline on every listed task.",
+      "location": "Tables 1–2",
+      "star": true,
+      "daggers": [],
+      "digits": [
+        1,
+        1,
+        0,
+        1,
+        0
+      ],
+      "sizes": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "GPT-4o-mini",
+      "method": null,
+      "source": 136,
+      "group": "General-purpose",
+      "section": "Proprietary general-purpose models",
+      "scores": [
+        null,
+        60.1,
+        null,
+        59.9,
+        42.3
+      ],
+      "scoring": "By task",
+      "notes": "* The reporting study does not confirm retesting this baseline on every listed task. Reported test sizes include GeoQA (734).",
+      "location": "Table 1",
+      "star": true,
+      "daggers": [],
+      "digits": [
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      "sizes": [
+        null,
+        734,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "Gemini 1.5 Pro",
+      "method": null,
+      "source": 136,
+      "group": "General-purpose",
+      "section": "Proprietary general-purpose models",
+      "scores": [
+        null,
+        55.5,
+        null,
+        81.7,
+        35.3
+      ],
+      "scoring": "By task",
+      "notes": "* The reporting study does not confirm retesting this baseline on every listed task. † The marked percentage cannot be reproduced by rounding a single equally weighted count of correct answers at the stated test size. Reported test sizes include GeoQA (734).",
+      "location": "Table 1",
+      "star": true,
+      "daggers": [
+        1
+      ],
+      "digits": [
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      "sizes": [
+        null,
+        734,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "GPT-5.2-1211",
+      "method": null,
+      "source": 14,
+      "group": "General-purpose",
+      "section": "Proprietary general-purpose models",
+      "scores": [
+        84.5,
+        55.3,
+        78.1,
+        null,
+        null
+      ],
+      "scoring": "Unspecified",
+      "notes": "",
+      "location": "Table 6",
+      "star": false,
+      "daggers": [],
+      "digits": [
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "sizes": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "Gemini 3 Flash Preview",
+      "method": null,
+      "source": 163,
+      "group": "General-purpose",
+      "section": "Proprietary general-purpose models",
+      "scores": [
+        98.2,
+        null,
+        94.5,
+        97.1,
+        null
+      ],
+      "scoring": "By task",
+      "notes": "Geometry3K and PGPS9K use multiple choice. Reported test sizes include Geometry3K (601), MathVista-GPS (208).",
+      "location": "Table 2",
+      "star": false,
+      "daggers": [],
+      "digits": [
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "sizes": [
+        601,
+        null,
+        null,
+        208,
+        null
+      ]
+    },
+    {
+      "name": "Llama-3.2-11B-Vision-Instruct",
+      "method": null,
+      "source": 136,
+      "group": "General-purpose",
+      "section": "Open-weight general-purpose models",
+      "scores": [
+        null,
+        36.9,
+        null,
+        40.9,
+        28.9
+      ],
+      "scoring": "By task",
+      "notes": "* The reporting study does not confirm retesting this baseline on every listed task. Reported test sizes include GeoQA (734).",
+      "location": "Table 1",
+      "star": true,
+      "daggers": [],
+      "digits": [
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      "sizes": [
+        null,
+        734,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "Gemma 3-12B",
+      "method": null,
+      "source": 136,
+      "group": "General-purpose",
+      "section": "Open-weight general-purpose models",
+      "scores": [
+        null,
+        67.7,
+        null,
+        63.6,
+        40.1
+      ],
+      "scoring": "By task",
+      "notes": "* The reporting study does not confirm retesting this baseline on every listed task. Reported test sizes include GeoQA (734).",
+      "location": "Table 1",
+      "star": true,
+      "daggers": [],
+      "digits": [
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      "sizes": [
+        null,
+        734,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "LLaVA-NeXT-7B",
+      "method": null,
+      "source": 179,
+      "group": "General-purpose",
+      "section": "Open-weight general-purpose models",
+      "scores": [
+        19.8,
+        17.9,
+        20.1,
+        32.2,
+        null
+      ],
+      "scoring": "Choice",
+      "notes": "Reported test sizes include Geometry3K (601), GeoQA (754), MathVista-GPS (208).",
+      "location": "Table 2",
+      "star": false,
+      "daggers": [],
+      "digits": [
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "sizes": [
+        601,
+        754,
+        null,
+        208,
+        null
+      ]
+    },
+    {
+      "name": "Qwen2-VL-7B",
+      "method": null,
+      "source": 179,
+      "group": "General-purpose",
+      "section": "Open-weight general-purpose models",
+      "scores": [
+        42.3,
+        46.2,
+        35.0,
+        49.0,
+        null
+      ],
+      "scoring": "Choice",
+      "notes": "Reported test sizes include Geometry3K (601), GeoQA (754), MathVista-GPS (208).",
+      "location": "Table 2",
+      "star": false,
+      "daggers": [],
+      "digits": [
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "sizes": [
+        601,
+        754,
+        null,
+        208,
+        null
+      ]
+    },
+    {
+      "name": "InternVL2.5-8B",
+      "method": 226,
+      "source": 179,
+      "group": "General-purpose",
+      "section": "Open-weight general-purpose models",
+      "scores": [
+        52.6,
+        58.1,
+        37.4,
+        54.3,
+        null
+      ],
+      "scoring": "Choice",
+      "notes": "Reported test sizes include Geometry3K (601), GeoQA (754), MathVista-GPS (208).",
+      "location": "Table 2",
+      "star": false,
+      "daggers": [],
+      "digits": [
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "sizes": [
+        601,
+        754,
+        null,
+        208,
+        null
+      ]
+    },
+    {
+      "name": "Qwen2.5-VL-3B",
+      "method": 227,
+      "source": 179,
+      "group": "General-purpose",
+      "section": "Open-weight general-purpose models",
+      "scores": [
+        41.4,
+        56.8,
+        31.6,
+        42.2,
+        null
+      ],
+      "scoring": "Choice",
+      "notes": "† The marked percentage cannot be reproduced by rounding a single equally weighted count of correct answers at the stated test size. Reported test sizes include Geometry3K (601), GeoQA (754), MathVista-GPS (208).",
+      "location": "Table 2",
+      "star": false,
+      "daggers": [
+        3
+      ],
+      "digits": [
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "sizes": [
+        601,
+        754,
+        null,
+        208,
+        null
+      ]
+    },
+    {
+      "name": "Qwen2.5-VL-7B",
+      "method": 227,
+      "source": 179,
+      "group": "General-purpose",
+      "section": "Open-weight general-purpose models",
+      "scores": [
+        56.4,
+        64.3,
+        48.3,
+        56.7,
+        null
+      ],
+      "scoring": "Choice",
+      "notes": "Reported test sizes include Geometry3K (601), GeoQA (754), MathVista-GPS (208).",
+      "location": "Table 2",
+      "star": false,
+      "daggers": [],
+      "digits": [
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "sizes": [
+        601,
+        754,
+        null,
+        208,
+        null
+      ]
+    },
+    {
+      "name": "Qwen2.5-VL-72B",
+      "method": 227,
+      "source": 158,
+      "group": "General-purpose",
+      "section": "Open-weight general-purpose models",
+      "scores": [
+        50.5,
+        55.5,
+        53.3,
+        null,
+        null
+      ],
+      "scoring": "Numeric",
+      "notes": "* The reporting study does not confirm retesting this baseline on every listed task. † The marked percentage cannot be reproduced by rounding a single equally weighted count of correct answers at the stated test size. Reported test sizes include Geometry3K (589), GeoQA (754).",
+      "location": "Table 1",
+      "star": true,
+      "daggers": [
+        0,
+        1
+      ],
+      "digits": [
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "sizes": [
+        589,
+        754,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "Ministral-3-8B",
+      "method": null,
+      "source": 14,
+      "group": "General-purpose",
+      "section": "Open-weight general-purpose models",
+      "scores": [
+        44.8,
+        39.6,
+        41.2,
+        null,
+        null
+      ],
+      "scoring": "Unspecified",
+      "notes": "",
+      "location": "Table 6",
+      "star": false,
+      "daggers": [],
+      "digits": [
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "sizes": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "Qwen3-VL-8B",
+      "method": 228,
+      "source": 14,
+      "group": "General-purpose",
+      "section": "Open-weight general-purpose models",
+      "scores": [
+        50.1,
+        48.9,
+        44.9,
+        null,
+        null
+      ],
+      "scoring": "Unspecified",
+      "notes": "",
+      "location": "Table 6",
+      "star": false,
+      "daggers": [],
+      "digits": [
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "sizes": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "Qwen3-VL-32B",
+      "method": 228,
+      "source": 14,
+      "group": "General-purpose",
+      "section": "Open-weight general-purpose models",
+      "scores": [
+        73.0,
+        67.8,
+        69.4,
+        null,
+        null
+      ],
+      "scoring": "Unspecified",
+      "notes": "",
+      "location": "Table 6",
+      "star": false,
+      "daggers": [],
+      "digits": [
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "sizes": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "Qwen2.5-VL-7B-Instruct",
+      "method": 227,
+      "source": 115,
+      "group": "General-purpose",
+      "section": "Open-weight general-purpose models",
+      "scores": [
+        41.6,
+        76.39,
+        43.0,
+        65.28,
+        49.64
+      ],
+      "scoring": "Model judge",
+      "notes": "Reported test sizes include Geometry3K (589), GeoQA (754), MathVista-GPS (216).",
+      "location": "Table 3",
+      "star": false,
+      "daggers": [],
+      "digits": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "sizes": [
+        589,
+        754,
+        null,
+        216,
+        null
+      ]
+    },
+    {
+      "name": "Qwen3-VL-8B-Instruct",
+      "method": 228,
+      "source": 115,
+      "group": "General-purpose",
+      "section": "Open-weight general-purpose models",
+      "scores": [
+        64.52,
+        83.16,
+        59.6,
+        83.19,
+        56.85
+      ],
+      "scoring": "Model judge",
+      "notes": "† The marked percentage cannot be reproduced by rounding a single equally weighted count of correct answers at the stated test size. Reported test sizes include Geometry3K (589), GeoQA (754), MathVista-GPS (216).",
+      "location": "Table 2",
+      "star": false,
+      "daggers": [
+        3
+      ],
+      "digits": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "sizes": [
+        589,
+        754,
+        null,
+        216,
+        null
+      ]
+    },
+    {
+      "name": "NGS",
+      "method": 56,
+      "source": 45,
+      "group": "Specialized",
+      "section": "Specialized models and solvers",
+      "scores": [
+        35.3,
+        46.3,
+        34.1,
+        null,
+        null
+      ],
+      "scoring": "Completion",
+      "notes": "* The reporting study does not confirm retesting this baseline on every listed task.",
+      "location": "Tables 1–2",
+      "star": true,
+      "daggers": [],
+      "digits": [
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "sizes": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "Geoformer",
+      "method": 111,
+      "source": 45,
+      "group": "Specialized",
+      "section": "Specialized models and solvers",
+      "scores": [
+        36.8,
+        46.6,
+        35.6,
+        null,
+        null
+      ],
+      "scoring": "Completion",
+      "notes": "* The reporting study does not confirm retesting this baseline on every listed task.",
+      "location": "Tables 1–2",
+      "star": true,
+      "daggers": [],
+      "digits": [
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "sizes": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "RIGOR",
+      "method": 45,
+      "source": 45,
+      "group": "Specialized",
+      "section": "Specialized models and solvers",
+      "scores": [
+        65.0,
+        58.9,
+        68.8,
+        null,
+        null
+      ],
+      "scoring": "Completion",
+      "notes": "",
+      "location": "Tables 1–2",
+      "star": false,
+      "daggers": [],
+      "digits": [
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "sizes": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "GeoX",
+      "method": 148,
+      "source": 148,
+      "group": "Specialized",
+      "section": "Specialized models and solvers",
+      "scores": [
+        58.6,
+        54.9,
+        52.7,
+        null,
+        null
+      ],
+      "scoring": "By task",
+      "notes": "GeoQA uses top-1 accuracy. Geometry3K and PGPS9K use completion accuracy.",
+      "location": "Tables 1, 3",
+      "star": false,
+      "daggers": [],
+      "digits": [
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "sizes": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "GNS (Phi-3 Vision, 4.2B)",
+      "method": 152,
+      "source": 152,
+      "group": "Specialized",
+      "section": "Specialized models and solvers",
+      "scores": [
+        48.0,
+        64.2,
+        null,
+        63.9,
+        21.3
+      ],
+      "scoring": "By task",
+      "notes": "",
+      "location": "Tables 1–2",
+      "star": false,
+      "daggers": [],
+      "digits": [
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "sizes": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "GNS (LLaVA-1.5-7B)",
+      "method": 152,
+      "source": 152,
+      "group": "Specialized",
+      "section": "Specialized models and solvers",
+      "scores": [
+        51.4,
+        65.8,
+        null,
+        62.0,
+        22.9
+      ],
+      "scoring": "By task",
+      "notes": "",
+      "location": "Tables 1–2",
+      "star": false,
+      "daggers": [],
+      "digits": [
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "sizes": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "GNS (LLaVA-1.5-13B)",
+      "method": 152,
+      "source": 152,
+      "group": "Specialized",
+      "section": "Specialized models and solvers",
+      "scores": [
+        53.8,
+        68.3,
+        null,
+        63.9,
+        27.1
+      ],
+      "scoring": "By task",
+      "notes": "",
+      "location": "Tables 1–2",
+      "star": false,
+      "daggers": [],
+      "digits": [
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "sizes": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "MAVIS-7B",
+      "method": 197,
+      "source": 197,
+      "group": "Specialized",
+      "section": "Specialized models and solvers",
+      "scores": [
+        null,
+        68.3,
+        null,
+        64.1,
+        28.4
+      ],
+      "scoring": "By task",
+      "notes": "",
+      "location": "Tables 1–2",
+      "star": false,
+      "daggers": [],
+      "digits": [
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      "sizes": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "SVE-Math-Qwen2.5-7B",
+      "method": 106,
+      "source": 106,
+      "group": "Specialized",
+      "section": "Specialized models and solvers",
+      "scores": [
+        null,
+        79.6,
+        null,
+        67.3,
+        31.4
+      ],
+      "scoring": "By task",
+      "notes": "",
+      "location": "Tables 1–3",
+      "star": false,
+      "daggers": [],
+      "digits": [
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      "sizes": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "URSA-8B",
+      "method": 136,
+      "source": 136,
+      "group": "Specialized",
+      "section": "Specialized models and solvers",
+      "scores": [
+        null,
+        73.5,
+        null,
+        81.7,
+        45.7
+      ],
+      "scoring": "By task",
+      "notes": "† The marked percentage cannot be reproduced by rounding a single equally weighted count of correct answers at the stated test size. Reported test sizes include GeoQA (734).",
+      "location": "Table 1",
+      "star": false,
+      "daggers": [
+        1
+      ],
+      "digits": [
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      "sizes": [
+        null,
+        734,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "URSA-8B-PS-GRPO",
+      "method": 136,
+      "source": 136,
+      "group": "Specialized",
+      "section": "Specialized models and solvers",
+      "scores": [
+        null,
+        75.6,
+        null,
+        83.2,
+        50.9
+      ],
+      "scoring": "By task",
+      "notes": "Reported test sizes include GeoQA (734).",
+      "location": "Table 1",
+      "star": false,
+      "daggers": [],
+      "digits": [
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      "sizes": [
+        null,
+        734,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "GeoGen-SFT-3B",
+      "method": 179,
+      "source": 179,
+      "group": "Specialized",
+      "section": "Specialized models and solvers",
+      "scores": [
+        51.1,
+        75.6,
+        44.7,
+        64.5,
+        null
+      ],
+      "scoring": "Choice",
+      "notes": "† The marked percentage cannot be reproduced by rounding a single equally weighted count of correct answers at the stated test size. Reported test sizes include Geometry3K (601), GeoQA (754), MathVista-GPS (208).",
+      "location": "Table 2",
+      "star": false,
+      "daggers": [
+        3
+      ],
+      "digits": [
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "sizes": [
+        601,
+        754,
+        null,
+        208,
+        null
+      ]
+    },
+    {
+      "name": "GeoGen-SFT-7B",
+      "method": 179,
+      "source": 179,
+      "group": "Specialized",
+      "section": "Specialized models and solvers",
+      "scores": [
+        58.4,
+        78.0,
+        54.3,
+        74.0,
+        null
+      ],
+      "scoring": "Choice",
+      "notes": "Reported test sizes include Geometry3K (601), GeoQA (754), MathVista-GPS (208).",
+      "location": "Table 2",
+      "star": false,
+      "daggers": [],
+      "digits": [
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "sizes": [
+        601,
+        754,
+        null,
+        208,
+        null
+      ]
+    },
+    {
+      "name": "VeriGeo-7B (greedy)",
+      "method": 188,
+      "source": 188,
+      "group": "Specialized",
+      "section": "Specialized models and solvers",
+      "scores": [
+        null,
+        79.31,
+        56.9,
+        75.0,
+        null
+      ],
+      "scoring": "Unspecified",
+      "notes": "Greedy decoding.",
+      "location": "Table A3",
+      "star": false,
+      "daggers": [],
+      "digits": [
+        0,
+        2,
+        2,
+        2,
+        0
+      ],
+      "sizes": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "VeriGeo-7B (beam 5, top 1)",
+      "method": 188,
+      "source": 188,
+      "group": "Specialized",
+      "section": "Specialized models and solvers",
+      "scores": [
+        null,
+        82.74,
+        59.4,
+        75.96,
+        null
+      ],
+      "scoring": "Unspecified",
+      "notes": "Only the first hypothesis is scored.",
+      "location": "Table A3",
+      "star": false,
+      "daggers": [],
+      "digits": [
+        0,
+        2,
+        2,
+        2,
+        0
+      ],
+      "sizes": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "Qwen3-VL-8B (direct program)",
+      "method": null,
+      "source": 158,
+      "group": "Specialized",
+      "section": "Specialized models and solvers",
+      "scores": [
+        65.4,
+        60.9,
+        58.6,
+        null,
+        null
+      ],
+      "scoring": "Numeric",
+      "notes": "Reported test sizes include Geometry3K (589), GeoQA (754).",
+      "location": "Table 1",
+      "star": false,
+      "daggers": [],
+      "digits": [
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "sizes": [
+        589,
+        754,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "Qwen3-VL-8B (PA on MTS-All)",
+      "method": 158,
+      "source": 158,
+      "group": "Specialized",
+      "section": "Specialized models and solvers",
+      "scores": [
+        74.5,
+        67.2,
+        71.2,
+        null,
+        null
+      ],
+      "scoring": "Numeric",
+      "notes": "Reported test sizes include Geometry3K (589), GeoQA (754).",
+      "location": "Table 1",
+      "star": false,
+      "daggers": [],
+      "digits": [
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "sizes": [
+        589,
+        754,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "Qwen3-VL-8B + Geoparsing",
+      "method": 14,
+      "source": 14,
+      "group": "Specialized",
+      "section": "Specialized models and solvers",
+      "scores": [
+        60.2,
+        48.7,
+        53.9,
+        null,
+        null
+      ],
+      "scoring": "Unspecified",
+      "notes": "",
+      "location": "Table 6",
+      "star": false,
+      "daggers": [],
+      "digits": [
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "sizes": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "Qwen3-VL-32B + Geoparsing",
+      "method": 14,
+      "source": 14,
+      "group": "Specialized",
+      "section": "Specialized models and solvers",
+      "scores": [
+        82.6,
+        70.6,
+        78.0,
+        null,
+        null
+      ],
+      "scoring": "Unspecified",
+      "notes": "",
+      "location": "Table 6",
+      "star": false,
+      "daggers": [],
+      "digits": [
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "sizes": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "GPT-5.2-1211 + Geoparsing",
+      "method": 14,
+      "source": 14,
+      "group": "Specialized",
+      "section": "Specialized models and solvers",
+      "scores": [
+        86.4,
+        58.8,
+        82.2,
+        null,
+        null
+      ],
+      "scoring": "Unspecified",
+      "notes": "",
+      "location": "Table 6",
+      "star": false,
+      "daggers": [],
+      "digits": [
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "sizes": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "G-LLaVA-7B",
+      "method": 23,
+      "source": 115,
+      "group": "Specialized",
+      "section": "Specialized models and solvers",
+      "scores": [
+        8.83,
+        61.27,
+        8.6,
+        39.81,
+        20.13
+      ],
+      "scoring": "Model judge",
+      "notes": "Reported test sizes include Geometry3K (589), GeoQA (754), MathVista-GPS (216).",
+      "location": "Table 3",
+      "star": false,
+      "daggers": [],
+      "digits": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "sizes": [
+        589,
+        754,
+        null,
+        216,
+        null
+      ]
+    },
+    {
+      "name": "MMR1-Math-v0-7B",
+      "method": null,
+      "source": 115,
+      "group": "Specialized",
+      "section": "Specialized models and solvers",
+      "scores": [
+        48.39,
+        77.98,
+        50.6,
+        73.15,
+        52.23
+      ],
+      "scoring": "Model judge",
+      "notes": "Reported test sizes include Geometry3K (589), GeoQA (754), MathVista-GPS (216).",
+      "location": "Table 3",
+      "star": false,
+      "daggers": [],
+      "digits": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "sizes": [
+        589,
+        754,
+        null,
+        216,
+        null
+      ]
+    },
+    {
+      "name": "VL-Rethinker-7B",
+      "method": null,
+      "source": 115,
+      "group": "Specialized",
+      "section": "Specialized models and solvers",
+      "scores": [
+        43.97,
+        77.32,
+        44.4,
+        69.44,
+        54.87
+      ],
+      "scoring": "Model judge",
+      "notes": "Reported test sizes include Geometry3K (589), GeoQA (754), MathVista-GPS (216).",
+      "location": "Table 3",
+      "star": false,
+      "daggers": [],
+      "digits": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "sizes": [
+        589,
+        754,
+        null,
+        216,
+        null
+      ]
+    },
+    {
+      "name": "GDP-4B-RL → Qwen3-VL-8B",
+      "method": 14,
+      "source": 115,
+      "group": "Specialized",
+      "section": "Specialized models and solvers",
+      "scores": [
+        71.82,
+        88.86,
+        74.2,
+        83.8,
+        61.65
+      ],
+      "scoring": "Model judge",
+      "notes": "Reported test sizes include Geometry3K (589), GeoQA (754), MathVista-GPS (216).",
+      "location": "Table 3",
+      "star": false,
+      "daggers": [],
+      "digits": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "sizes": [
+        589,
+        754,
+        null,
+        216,
+        null
+      ]
+    },
+    {
+      "name": "GeoTikzBridge-8B → Qwen3-VL-8B",
+      "method": 54,
+      "source": 115,
+      "group": "Specialized",
+      "section": "Specialized models and solvers",
+      "scores": [
+        62.48,
+        87.93,
+        64.1,
+        80.09,
+        60.13
+      ],
+      "scoring": "Model judge",
+      "notes": "Reported test sizes include Geometry3K (589), GeoQA (754), MathVista-GPS (216).",
+      "location": "Table 3",
+      "star": false,
+      "daggers": [],
+      "digits": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "sizes": [
+        589,
+        754,
+        null,
+        216,
+        null
+      ]
+    },
+    {
+      "name": "Trajectory-level GRPO (Qwen3-VL-8B)",
+      "method": 115,
+      "source": 115,
+      "group": "Specialized",
+      "section": "Specialized models and solvers",
+      "scores": [
+        70.29,
+        86.6,
+        66.3,
+        86.11,
+        61.85
+      ],
+      "scoring": "Model judge",
+      "notes": "Reported test sizes include Geometry3K (589), GeoQA (754), MathVista-GPS (216).",
+      "location": "Table 2",
+      "star": false,
+      "daggers": [],
+      "digits": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "sizes": [
+        589,
+        754,
+        null,
+        216,
+        null
+      ]
+    },
+    {
+      "name": "CE-GRPO (Qwen3-VL-8B)",
+      "method": 115,
+      "source": 115,
+      "group": "Specialized",
+      "section": "Specialized models and solvers",
+      "scores": [
+        67.4,
+        92.44,
+        66.9,
+        86.57,
+        62.44
+      ],
+      "scoring": "Model judge",
+      "notes": "Reported test sizes include Geometry3K (589), GeoQA (754), MathVista-GPS (216).",
+      "location": "Table 2",
+      "star": false,
+      "daggers": [],
+      "digits": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "sizes": [
+        589,
+        754,
+        null,
+        216,
+        null
+      ]
+    },
+    {
+      "name": "Draw2Think (Gemini 3 Flash Preview)",
+      "method": 163,
+      "source": 163,
+      "group": "Specialized",
+      "section": "Specialized models and solvers",
+      "scores": [
+        95.3,
+        null,
+        90.5,
+        97.6,
+        null
+      ],
+      "scoring": "By task",
+      "notes": "Geometry3K and PGPS9K use multiple choice. Reported test sizes include Geometry3K (601), MathVista-GPS (208).",
+      "location": "Table 2",
+      "star": false,
+      "daggers": [],
+      "digits": [
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "sizes": [
+        601,
+        null,
+        null,
+        208,
+        null
+      ]
+    }
+  ],
+  "benchmarks": [
+    {
+      "name": "Geometry3K",
+      "ref": 3,
+      "kind": "End-to-end",
+      "section": "Geometry-focused benchmarks",
+      "task": "G",
+      "input": "",
+      "response": "MC",
+      "size": "3,002",
+      "focus": "",
+      "lang": "EN",
+      "geometry": "P",
+      "origin": "C",
+      "url": "https://drive.google.com/drive/folders/1d05WYXtlgKIoaPpK1v94LYph_heiXM7Z",
+      "notes": ""
+    },
+    {
+      "name": "GeoQA",
+      "ref": 56,
+      "kind": "End-to-end",
+      "section": "Geometry-focused benchmarks",
+      "task": "G",
+      "input": "",
+      "response": "MC",
+      "size": "5,010",
+      "focus": "",
+      "lang": "ZH",
+      "geometry": "P",
+      "origin": "C",
+      "url": "https://drive.google.com/drive/folders/1fiLTJUq7EPiZHs6AxundNfNEDLw4gtP5",
+      "notes": ""
+    },
+    {
+      "name": "GeoQA+",
+      "ref": 143,
+      "kind": "End-to-end",
+      "section": "Geometry-focused benchmarks",
+      "task": "G",
+      "input": "",
+      "response": "MC",
+      "size": "7,528",
+      "focus": "",
+      "lang": "ZH",
+      "geometry": "P",
+      "origin": "CR",
+      "url": "",
+      "notes": ""
+    },
+    {
+      "name": "UniGeo",
+      "ref": 111,
+      "kind": "End-to-end",
+      "section": "Geometry-focused benchmarks",
+      "task": "G/TP",
+      "input": "",
+      "response": "MC/FR",
+      "size": "14,541",
+      "focus": "",
+      "lang": "EN",
+      "geometry": "P",
+      "origin": "CR",
+      "url": "https://drive.google.com/drive/folders/1NifdHLJe5U08u2Zb1sWL6C-8krpV2z2O",
+      "notes": ""
+    },
+    {
+      "name": "PGPS9K",
+      "ref": 144,
+      "kind": "End-to-end",
+      "section": "Geometry-focused benchmarks",
+      "task": "G",
+      "input": "",
+      "response": "FR",
+      "size": "9,022",
+      "focus": "",
+      "lang": "EN",
+      "geometry": "P",
+      "origin": "CR",
+      "url": "https://github.com/mingliangzhang2018/PGPS#pgps9k-dataset",
+      "notes": ""
+    },
+    {
+      "name": "FormalGeo7K",
+      "ref": 8,
+      "kind": "End-to-end",
+      "section": "Geometry-focused benchmarks",
+      "task": "G/TP",
+      "input": "",
+      "response": "FR",
+      "size": "6,981",
+      "focus": "",
+      "lang": "ZH/EN",
+      "geometry": "P",
+      "origin": "CR",
+      "url": "https://drive.usercontent.google.com/download?id=1w93L9ap4nrOtdyIjH9lkglgYYBni7fgS&export=download&confirm=t",
+      "notes": ""
+    },
+    {
+      "name": "FormalGeo7K v2",
+      "ref": 209,
+      "kind": "End-to-end",
+      "section": "Geometry-focused benchmarks",
+      "task": "G/TP",
+      "input": "",
+      "response": "FR",
+      "size": "7,000",
+      "focus": "",
+      "lang": "ZH/EN",
+      "geometry": "P",
+      "origin": "R",
+      "url": "https://drive.usercontent.google.com/download?id=1aBzBjW9r26_v4re2rnF6Mm_4LFxfcacm&export=download&confirm=t",
+      "notes": ""
+    },
+    {
+      "name": "GeomVerse",
+      "ref": 107,
+      "kind": "End-to-end",
+      "section": "Geometry-focused benchmarks",
+      "task": "G",
+      "input": "",
+      "response": "FR",
+      "size": "1,000",
+      "focus": "",
+      "lang": "EN",
+      "geometry": "P",
+      "origin": "G",
+      "url": "https://storage.googleapis.com/gresearch/GeomVerseV0/GeomVerse.zip",
+      "notes": ""
+    },
+    {
+      "name": "GeoEval",
+      "ref": 210,
+      "kind": "End-to-end",
+      "section": "Geometry-focused benchmarks",
+      "task": "G",
+      "input": "",
+      "response": "MC/FR",
+      "size": "5,050",
+      "focus": "",
+      "lang": "EN",
+      "geometry": "P/S/A",
+      "origin": "CRG",
+      "url": "",
+      "notes": ""
+    },
+    {
+      "name": "SolidGeo",
+      "ref": 211,
+      "kind": "End-to-end",
+      "section": "Geometry-focused benchmarks",
+      "task": "G",
+      "input": "",
+      "response": "MC/FR",
+      "size": "3,113",
+      "focus": "",
+      "lang": "ZH/EN",
+      "geometry": "S",
+      "origin": "CR",
+      "url": "https://huggingface.co/datasets/SolidGeo/SolidGeo",
+      "notes": ""
+    },
+    {
+      "name": "MathSpatial-Bench",
+      "ref": 212,
+      "kind": "End-to-end",
+      "section": "Geometry-focused benchmarks",
+      "task": "G",
+      "input": "",
+      "response": "MC/FR",
+      "size": "2,000",
+      "focus": "",
+      "lang": "EN",
+      "geometry": "P/S",
+      "origin": "C",
+      "url": "https://huggingface.co/datasets/shuolucs/MathSpatial/tree/main/benchmark",
+      "notes": ""
+    },
+    {
+      "name": "GeoChallenge-90K",
+      "ref": 213,
+      "kind": "End-to-end",
+      "section": "Geometry-focused benchmarks",
+      "task": "G/TP",
+      "input": "",
+      "response": "MC",
+      "size": "90,279",
+      "focus": "",
+      "lang": "ZH/EN",
+      "geometry": "P",
+      "origin": "G",
+      "url": "",
+      "notes": ""
+    },
+    {
+      "name": "GeoLaux",
+      "ref": 20,
+      "kind": "End-to-end",
+      "section": "Geometry-focused benchmarks",
+      "task": "G/TP",
+      "input": "",
+      "response": "FR",
+      "size": "2,186",
+      "focus": "",
+      "lang": "ZH",
+      "geometry": "P",
+      "origin": "C",
+      "url": "https://github.com/Candice-yu/GeoLaux/tree/main/data",
+      "notes": "Also listed under diagnostic benchmarks for its auxiliary-line tasks."
+    },
+    {
+      "name": "MathVista",
+      "ref": 10,
+      "kind": "End-to-end",
+      "section": "Broader mathematical and scientific benchmarks",
+      "task": "M",
+      "input": "",
+      "response": "MC/FR",
+      "size": "6,141",
+      "focus": "",
+      "lang": "EN",
+      "geometry": "P/S",
+      "origin": "CR",
+      "url": "https://huggingface.co/datasets/AI4Math/MathVista",
+      "notes": "The size covers the full benchmark, including non-geometry topics."
+    },
+    {
+      "name": "MathVerse",
+      "ref": 11,
+      "kind": "End-to-end",
+      "section": "Broader mathematical and scientific benchmarks",
+      "task": "M",
+      "input": "",
+      "response": "MC/FR",
+      "size": "15,672",
+      "focus": "",
+      "lang": "EN",
+      "geometry": "P/S",
+      "origin": "CR",
+      "url": "https://huggingface.co/datasets/AI4Math/MathVerse/tree/main",
+      "notes": "The size covers the full benchmark, including non-geometry topics. Includes question variants."
+    },
+    {
+      "name": "MATH-Vision",
+      "ref": 214,
+      "kind": "End-to-end",
+      "section": "Broader mathematical and scientific benchmarks",
+      "task": "M",
+      "input": "",
+      "response": "MC/FR",
+      "size": "3,040",
+      "focus": "",
+      "lang": "EN",
+      "geometry": "P/S/A",
+      "origin": "C",
+      "url": "https://huggingface.co/datasets/MathLLMs/MathVision",
+      "notes": "The size covers the full benchmark, including non-geometry topics."
+    },
+    {
+      "name": "OlympiadBench",
+      "ref": 215,
+      "kind": "End-to-end",
+      "section": "Broader mathematical and scientific benchmarks",
+      "task": "M/Sci/TP",
+      "input": "",
+      "response": "FR",
+      "size": "8,476",
+      "focus": "",
+      "lang": "ZH/EN",
+      "geometry": "P/S/A",
+      "origin": "C",
+      "url": "https://huggingface.co/datasets/Hothan/OlympiadBench",
+      "notes": "The size covers the full benchmark, including non-geometry topics."
+    },
+    {
+      "name": "MV-MATH",
+      "ref": 216,
+      "kind": "End-to-end",
+      "section": "Broader mathematical and scientific benchmarks",
+      "task": "M",
+      "input": "",
+      "response": "MC/FR",
+      "size": "2,009",
+      "focus": "",
+      "lang": "EN",
+      "geometry": "P/S/A",
+      "origin": "C",
+      "url": "https://huggingface.co/datasets/PeijieWang/MV-MATH",
+      "notes": "The size covers the full benchmark, including non-geometry topics."
+    },
+    {
+      "name": "CMMaTH",
+      "ref": 217,
+      "kind": "End-to-end",
+      "section": "Broader mathematical and scientific benchmarks",
+      "task": "M",
+      "input": "",
+      "response": "MC/FR",
+      "size": "23,856",
+      "focus": "",
+      "lang": "ZH/EN",
+      "geometry": "P/S/A",
+      "origin": "C",
+      "url": "https://github.com/zzli2022/CMMaTH/blob/main/cmmath.json",
+      "notes": "The size covers the full benchmark, including non-geometry topics."
+    },
+    {
+      "name": "mmJEE-Eval",
+      "ref": 218,
+      "kind": "End-to-end",
+      "section": "Broader mathematical and scientific benchmarks",
+      "task": "M/Sci",
+      "input": "",
+      "response": "MC/FR",
+      "size": "1,460",
+      "focus": "",
+      "lang": "EN/HI",
+      "geometry": "U",
+      "origin": "C",
+      "url": "https://huggingface.co/datasets/ArkaMukherjee/mmJEE-Eval",
+      "notes": "The size covers the full benchmark, including non-geometry topics."
+    },
+    {
+      "name": "DynaMath",
+      "ref": 219,
+      "kind": "End-to-end",
+      "section": "Broader mathematical and scientific benchmarks",
+      "task": "M",
+      "input": "",
+      "response": "MC/FR",
+      "size": "5,010",
+      "focus": "",
+      "lang": "EN",
+      "geometry": "P/S/A",
+      "origin": "CRG",
+      "url": "https://huggingface.co/datasets/DynaMath/DynaMath_Sample",
+      "notes": "The size covers the full benchmark, including non-geometry topics. Includes question variants."
+    },
+    {
+      "name": "RoMMath",
+      "ref": 220,
+      "kind": "End-to-end",
+      "section": "Broader mathematical and scientific benchmarks",
+      "task": "M",
+      "input": "",
+      "response": "MC/FR",
+      "size": "4,800",
+      "focus": "",
+      "lang": "EN",
+      "geometry": "U",
+      "origin": "CRG",
+      "url": "https://huggingface.co/datasets/yilun-org/RoMMath/tree/main",
+      "notes": "The size covers the full benchmark, including non-geometry topics."
+    },
+    {
+      "name": "VisioMath",
+      "ref": 221,
+      "kind": "End-to-end",
+      "section": "Broader mathematical and scientific benchmarks",
+      "task": "M",
+      "input": "",
+      "response": "MC",
+      "size": "1,800",
+      "focus": "",
+      "lang": "ZH/EN",
+      "geometry": "P/S/A",
+      "origin": "C",
+      "url": "https://github.com/Nefefilibata/VisioMath/tree/main/data",
+      "notes": "The size covers the full benchmark, including non-geometry topics."
+    },
+    {
+      "name": "GeoPQA",
+      "ref": 39,
+      "kind": "Diagnostic",
+      "section": "Perception",
+      "task": "Object and relation recognition",
+      "input": "T+D",
+      "response": "Short answer",
+      "size": "659 img.",
+      "focus": "P",
+      "lang": "",
+      "geometry": "",
+      "origin": "",
+      "url": "https://huggingface.co/datasets/Guizhen/GeoPQA",
+      "notes": ""
+    },
+    {
+      "name": "VisOnlyQA",
+      "ref": 229,
+      "kind": "Diagnostic",
+      "section": "Perception",
+      "task": "Visual property recognition",
+      "input": "T+D",
+      "response": "Multiple choice",
+      "size": "1,600",
+      "focus": "P",
+      "lang": "",
+      "geometry": "",
+      "origin": "",
+      "url": "https://github.com/psunlpgroup/VisOnlyQA",
+      "notes": ""
+    },
+    {
+      "name": "Geoperception",
+      "ref": 230,
+      "kind": "Diagnostic",
+      "section": "Perception",
+      "task": "Geometric relation recognition",
+      "input": "T+D",
+      "response": "Short answer",
+      "size": "11,657",
+      "focus": "P",
+      "lang": "",
+      "geometry": "",
+      "origin": "",
+      "url": "https://huggingface.co/datasets/euclid-multimodal/Geoperception",
+      "notes": ""
+    },
+    {
+      "name": "GePBench",
+      "ref": 231,
+      "kind": "Diagnostic",
+      "section": "Perception",
+      "task": "Object and spatial relation recognition",
+      "input": "T+D",
+      "response": "Multiple choice",
+      "size": "285,000",
+      "focus": "P",
+      "lang": "",
+      "geometry": "",
+      "origin": "",
+      "url": "https://huggingface.co/datasets/starreeze/gepbench",
+      "notes": ""
+    },
+    {
+      "name": "MATHEMETRIC",
+      "ref": 232,
+      "kind": "Diagnostic",
+      "section": "Perception",
+      "task": "Object recognition and localization",
+      "input": "T+D",
+      "response": "Multiple choice, binary, or box",
+      "size": "1,609",
+      "focus": "P",
+      "lang": "",
+      "geometry": "",
+      "origin": "",
+      "url": "https://github.com/Vi-Ocean/MATHEMETRIC_Benchmark/tree/main/data",
+      "notes": ""
+    },
+    {
+      "name": "Forgotten Polygons",
+      "ref": 233,
+      "kind": "Diagnostic",
+      "section": "Perception",
+      "task": "Shape recognition and side counting",
+      "input": "T+D",
+      "response": "Label and count",
+      "size": "2,000/5,090 img.",
+      "focus": "P",
+      "lang": "",
+      "geometry": "",
+      "origin": "",
+      "url": "https://huggingface.co/datasets/mgolov/shape-blind-dataset",
+      "notes": ""
+    },
+    {
+      "name": "PGDP5K (test)",
+      "ref": 12,
+      "kind": "Diagnostic",
+      "section": "Perception",
+      "task": "Primitive and relation parsing",
+      "input": "D",
+      "response": "Structured parse",
+      "size": "1,000 img.",
+      "focus": "P",
+      "lang": "",
+      "geometry": "",
+      "origin": "",
+      "url": "https://huggingface.co/datasets/PeijieWang/PGDP5K",
+      "notes": ""
+    },
+    {
+      "name": "GDP-29K (test)",
+      "ref": 14,
+      "kind": "Diagnostic",
+      "section": "Perception",
+      "task": "Plane and solid diagram parsing",
+      "input": "T+D",
+      "response": "Formal description",
+      "size": "3,000 img.",
+      "focus": "P",
+      "lang": "",
+      "geometry": "",
+      "origin": "",
+      "url": "https://huggingface.co/datasets/PeijieWang/GDP29K",
+      "notes": ""
+    },
+    {
+      "name": "GeoPerceive",
+      "ref": 192,
+      "kind": "Diagnostic",
+      "section": "Perception",
+      "task": "Diagram description",
+      "input": "T+D",
+      "response": "Free-form text",
+      "size": "200+100 img.",
+      "focus": "P",
+      "lang": "",
+      "geometry": "",
+      "origin": "",
+      "url": "",
+      "notes": ""
+    },
+    {
+      "name": "CapGeo-Bench",
+      "ref": 38,
+      "kind": "Diagnostic",
+      "section": "Perception",
+      "task": "Diagram description",
+      "input": "T+D",
+      "response": "Free-form text",
+      "size": "4,641 img.",
+      "focus": "P",
+      "lang": "",
+      "geometry": "",
+      "origin": "",
+      "url": "https://huggingface.co/datasets/YuyingLi234/CapGeo",
+      "notes": ""
+    },
+    {
+      "name": "NoReGeo",
+      "ref": 234,
+      "kind": "Diagnostic",
+      "section": "Perception",
+      "task": "Sensitivity to diagram detail",
+      "input": "T(+D)",
+      "response": "Class, value, or coordinates",
+      "size": "2,500",
+      "focus": "P",
+      "lang": "",
+      "geometry": "",
+      "origin": "",
+      "url": "https://huggingface.co/datasets/FusionBrainLab/NoReGeo",
+      "notes": ""
+    },
+    {
+      "name": "VisualSwap (VS-Bench)",
+      "ref": 235,
+      "kind": "Diagnostic",
+      "section": "Perception",
+      "task": "Sensitivity to image replacement",
+      "input": "T+D+C",
+      "response": "Revised answer",
+      "size": "800 pairs",
+      "focus": "P",
+      "lang": "",
+      "geometry": "",
+      "origin": "",
+      "url": "https://huggingface.co/datasets/ChufanSHI/VisualSwap",
+      "notes": ""
+    },
+    {
+      "name": "ME²",
+      "ref": 236,
+      "kind": "Diagnostic",
+      "section": "Perception",
+      "task": "Keypoint identification and explanation",
+      "input": "T+D+R(+K)",
+      "response": "Selection or free-form text",
+      "size": "1,000",
+      "focus": "P",
+      "lang": "",
+      "geometry": "",
+      "origin": "",
+      "url": "https://huggingface.co/datasets/jungypark/ME2",
+      "notes": ""
+    },
+    {
+      "name": "GeoSense",
+      "ref": 18,
+      "kind": "Diagnostic",
+      "section": "Deduction",
+      "task": "Principle identification and application",
+      "input": "T+D",
+      "response": "Label and worked solution",
+      "size": "1,789",
+      "focus": "D",
+      "lang": "",
+      "geometry": "",
+      "origin": "",
+      "url": "https://huggingface.co/datasets/OpenStellarTeam/GeoSense",
+      "notes": ""
+    },
+    {
+      "name": "We-Math",
+      "ref": 237,
+      "kind": "Diagnostic",
+      "section": "Deduction",
+      "task": "Multi-step reasoning and decomposition",
+      "input": "T+D",
+      "response": "Multi-part answers",
+      "size": "6,298",
+      "focus": "D",
+      "lang": "",
+      "geometry": "",
+      "origin": "",
+      "url": "https://huggingface.co/datasets/We-Math/We-Math",
+      "notes": ""
+    },
+    {
+      "name": "GeoLaux",
+      "ref": 20,
+      "kind": "Diagnostic",
+      "section": "Deduction",
+      "task": "Deduction with auxiliary lines",
+      "input": "T+D(+A)",
+      "response": "Worked solution",
+      "size": "2,186",
+      "focus": "D",
+      "lang": "",
+      "geometry": "",
+      "origin": "",
+      "url": "https://github.com/Candice-yu/GeoLaux/tree/main/data",
+      "notes": "Also listed under end-to-end benchmarks."
+    },
+    {
+      "name": "GGBench",
+      "ref": 222,
+      "kind": "Diagnostic",
+      "section": "Deduction",
+      "task": "Geometric construction",
+      "input": "T",
+      "response": "Plan, code, or figure",
+      "size": "1,411",
+      "focus": "D",
+      "lang": "",
+      "geometry": "",
+      "origin": "",
+      "url": "https://huggingface.co/datasets/OpenRaiser/GGBench",
+      "notes": "The solver constructs a diagram from text alone."
+    },
+    {
+      "name": "GeoBuildBench",
+      "ref": 162,
+      "kind": "Diagnostic",
+      "section": "Deduction",
+      "task": "Interactive geometric construction",
+      "input": "T",
+      "response": "Executable code and figure",
+      "size": "489",
+      "focus": "D",
+      "lang": "",
+      "geometry": "",
+      "origin": "",
+      "url": "https://github.com/ooongs/GeoBuildBench",
+      "notes": "The solver constructs a diagram from text alone."
+    },
+    {
+      "name": "VisAidMath",
+      "ref": 238,
+      "kind": "Diagnostic",
+      "section": "Deduction",
+      "task": "Visual-aid generation and use",
+      "input": "T(+D,+A)",
+      "response": "Auxiliary figure and solution",
+      "size": "1,200",
+      "focus": "D",
+      "lang": "",
+      "geometry": "",
+      "origin": "",
+      "url": "",
+      "notes": ""
+    },
+    {
+      "name": "MATP-Bench",
+      "ref": 239,
+      "kind": "Diagnostic",
+      "section": "Deduction",
+      "task": "Formalization and theorem proving",
+      "input": "T+D",
+      "response": "Formal statement or proof",
+      "size": "1,056",
+      "focus": "D",
+      "lang": "",
+      "geometry": "",
+      "origin": "",
+      "url": "https://huggingface.co/datasets/Zhitao-He/MATPBench",
+      "notes": ""
+    },
+    {
+      "name": "MM-MATH",
+      "ref": 240,
+      "kind": "Diagnostic",
+      "section": "Checking",
+      "task": "First-error localization and classification",
+      "input": "T+D+C+R",
+      "response": "Step index and type",
+      "size": "5,929",
+      "focus": "C",
+      "lang": "",
+      "geometry": "",
+      "origin": "",
+      "url": "https://huggingface.co/datasets/THU-KEG/MM_Math",
+      "notes": ""
+    },
+    {
+      "name": "MathCheck-GEO",
+      "ref": 241,
+      "kind": "Diagnostic",
+      "section": "Checking",
+      "task": "First-error localization",
+      "input": "T+D+C",
+      "response": "Step index",
+      "size": "240 sol.",
+      "focus": "C",
+      "lang": "",
+      "geometry": "",
+      "origin": "",
+      "url": "https://huggingface.co/datasets/PremiLab-Math/MathCheck",
+      "notes": ""
+    },
+    {
+      "name": "ErrorRadar",
+      "ref": 242,
+      "kind": "Diagnostic",
+      "section": "Checking",
+      "task": "First-error localization and classification",
+      "input": "T+D+C",
+      "response": "Step index and type",
+      "size": "2,500 sol.",
+      "focus": "C",
+      "lang": "",
+      "geometry": "",
+      "origin": "",
+      "url": "https://huggingface.co/datasets/ErrorRadar/ErrorRadar",
+      "notes": ""
+    },
+    {
+      "name": "ProcessBench",
+      "ref": 243,
+      "kind": "Diagnostic",
+      "section": "Checking",
+      "task": "First-error localization",
+      "input": "T+C",
+      "response": "Step index or flag",
+      "size": "3,400 sol.",
+      "focus": "C",
+      "lang": "",
+      "geometry": "",
+      "origin": "",
+      "url": "https://huggingface.co/datasets/Qwen/ProcessBench",
+      "notes": "Text-only mathematics benchmark included for its evaluation of mathematical reasoning."
+    },
+    {
+      "name": "PRMBench",
+      "ref": 244,
+      "kind": "Diagnostic",
+      "section": "Checking",
+      "task": "Step-level solution checking",
+      "input": "T+C",
+      "response": "Step scores or labels",
+      "size": "6,216",
+      "focus": "C",
+      "lang": "",
+      "geometry": "",
+      "origin": "",
+      "url": "https://huggingface.co/datasets/hitsmy/PRMBench_Preview",
+      "notes": "Text-only mathematics benchmark included for its evaluation of mathematical reasoning."
+    },
+    {
+      "name": "VisualProcessBench",
+      "ref": 135,
+      "kind": "Diagnostic",
+      "section": "Checking",
+      "task": "Step-level solution checking",
+      "input": "T+D+C",
+      "response": "Step labels",
+      "size": "2,866 sol.",
+      "focus": "C",
+      "lang": "",
+      "geometry": "",
+      "origin": "",
+      "url": "https://huggingface.co/datasets/OpenGVLab/VisualProcessBench",
+      "notes": ""
+    },
+    {
+      "name": "ProofBench",
+      "ref": 245,
+      "kind": "Diagnostic",
+      "section": "Checking",
+      "task": "Proof grading",
+      "input": "T+C(+R)",
+      "response": "Score and rationale",
+      "size": "435 sol.",
+      "focus": "C",
+      "lang": "",
+      "geometry": "",
+      "origin": "",
+      "url": "https://huggingface.co/datasets/wenjiema02/ProofBench",
+      "notes": "Text-only mathematics benchmark included for its evaluation of mathematical reasoning."
+    },
+    {
+      "name": "GeoVAD-Bench",
+      "ref": 120,
+      "kind": "Diagnostic",
+      "section": "Composite",
+      "task": "Diagram perception, construction, and use",
+      "input": "T+D(+A)",
+      "response": "Auxiliary figure and solution",
+      "size": "600",
+      "focus": "PD",
+      "lang": "",
+      "geometry": "",
+      "origin": "",
+      "url": "https://huggingface.co/AntResearch/GeoWeave/tree/main/GeoVAD-Bench-preview",
+      "notes": "The dataset link points to the preview release."
+    },
+    {
+      "name": "GeoBench",
+      "ref": 246,
+      "kind": "Diagnostic",
+      "section": "Composite",
+      "task": "Perception, planning, and error localization",
+      "input": "T+D(+C)",
+      "response": "Multiple choice",
+      "size": "1,021",
+      "focus": "PDC",
+      "lang": "",
+      "geometry": "",
+      "origin": "",
+      "url": "https://huggingface.co/datasets/xp0123/GeoBench",
+      "notes": ""
+    }
+  ]
+}
