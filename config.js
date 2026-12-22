@@ -1,6 +1,6 @@
 window.MGPS_SITE = {
   // Repository linked by the GitHub button on the project page.
   githubUrl: "https://github.com/lzxinxinxin/MGPS_Survey",
-  // Replace with the public paper URL when available.
-  paperUrl: "assets/manuscript.pdf",
+  // Page-level links refer to this version of the local PDF.
+  paperUrl: "assets/manuscript.pdf?v=1.0.2",
 };

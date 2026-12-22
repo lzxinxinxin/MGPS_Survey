@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="以条件保真度与推导有效性为主线，查阅多模态几何问题求解综述的 248 条参考文献、基准任务、性能对比与原始数据来源。" name="description"/>
+<title>多模态几何问题求解中的条件保真度与推导有效性综述 | MGPS Survey</title>
+<link href="https://lzxinxinxin.github.io/MGPS_Survey/" hreflang="en" rel="alternate"/>
+<link href="https://lzxinxinxin.github.io/MGPS_Survey/zh.html" hreflang="zh-CN" rel="alternate"/>
+<link href="https://lzxinxinxin.github.io/MGPS_Survey/zh.html" rel="canonical"/>
+<link href="citation.bib" rel="alternate" title="Cite this survey" type="application/x-bibtex"/>
+<link href="assets/hit-crest.png" rel="icon"/>
+<link href="styles.css?v=1.0.2" rel="stylesheet"/>
+<link href="figure-dialog.css" rel="stylesheet"/>
+<script defer="" src="config.js?v=1.0.2"></script>
+<script defer="" src="data/catalog.js?v=1.0.2"></script>
+<script defer="" src="data/recent.js?v=1.0.2"></script>
+<script defer="" src="language.js?v=1.0.2"></script>
+<script defer="" src="pdf-pages.js?v=1.0.2"></script>
+<script defer="" src="app.js?v=1.0.2"></script>
+<script defer="" src="charts.js?v=1.0.2"></script>
+<script defer="" src="figure-dialog.js?v=1.0.2"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+<header id="mast"><div class="wrap">
+<a aria-label="哈尔滨工业大学 · 回到顶部" class="crest" href="#top"><img alt="哈尔滨工业大学" height="45" src="assets/hit-crest.png" width="51"/></a>
+<button aria-controls="nav" aria-expanded="false" id="menu" type="button">菜单 ≡</button>
+<nav aria-label="页面导航" id="nav"><a href="#overview">概览</a><a href="#figures">研究框架</a><a href="#trends">统计</a><a href="#performance">性能对比</a><a href="#benchmarks">基准</a><a href="#papers">文献</a><a href="#sources">数据来源</a></nav>
+<a aria-label="Switch to English" href="index.html" hreflang="en" id="language" lang="en">English</a>
+</div></header>
+<main id="main">
+<section class="wrap" id="overview">
+<div class="hero">
+<h1>多模态几何问题求解中的<br class="wide"/>条件保真度与推导有效性综述</h1><div class="en-title" lang="en">Fidelity and Validity in Multimodal Geometric Problem Solving: A Survey</div>
+<div class="authors"><span>刘志鑫<sup>1</sup></span>　<span>刘国鹏<sup>1</sup></span>　<span>李松泽<sup>1</sup></span>　<span>王秋锋<sup>2</sup></span>　<span>王培杰<sup>3,4</sup></span>　<span><a href="https://homepage.hit.edu.cn/tonghuasu" rel="noopener" target="_blank">苏统华</a><sup>1,*</sup></span>　<span>刘成林<sup>3,4</sup></span></div>
+<div class="affils"><span><sup>1</sup> 哈尔滨工业大学</span> <span><sup>2</sup> 西交利物浦大学</span><br/><span><sup>3</sup> 中国科学院自动化研究所</span> <span><sup>4</sup> 中国科学院大学</span><div><sup>*</sup> 通讯作者</div></div>
+<div class="actions">
+<a class="btn solid" href="assets/manuscript.pdf?v=1.0.2" id="paper-link" rel="noopener" target="_blank"><svg viewbox="0 0 24 24"><path d="M6 2h8l5 5v15H5V2z M14 2v6h5 M8 12h8 M8 16h6"></path></svg>论文 PDF</a>
+<a class="btn" href="https://github.com/lzxinxinxin/MGPS_Survey" id="github-link" rel="noopener" target="_blank"><svg viewbox="0 0 24 24"><circle cx="6" cy="5" r="2.6"></circle><circle cx="6" cy="19" r="2.6"></circle><circle cx="18" cy="6" r="2.6"></circle><path d="M6 8v8m12-7c0 7-12 2-12 7"></path></svg>GitHub</a>
+<a class="btn" href="#resources" id="resources-link"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"></path></svg>数据</a>
+<a class="btn" href="#citation"><svg viewbox="0 0 24 24"><path d="M10 5H4v7h5c0 3-1 5-4 7M20 5h-6v7h5c0 3-1 5-4 7"></path></svg>BibTeX</a>
+</div></div>
+<figure id="fig-2">
+<a class="figure-link" href="assets/figure-2.webp?v=1.0.2"><img alt="综述结构图，涵盖条件提取与表示、推理与验证、模型适配、评估和挑战。" height="1196" src="assets/figure-2.webp?v=1.0.2" width="3500"/></a>
+<figcaption><b>图 2.</b> 综述结构。第 2 至 6 节沿着从条件提取到数学推导的过程，依次讨论条件提取与表示（Q1）、推理与验证（Q2）、模型适配（Q3）、评估（Q4）以及尚未解决的挑战。 <a class="pdfpage" href="assets/manuscript.pdf?v=1.0.2#page=3" rel="noopener" target="_blank">PDF · 第 3 页 ↗</a></figcaption>
+</figure>
+<div class="reading" id="abstract">
+<h2>摘要</h2>
+<p>多模态几何问题求解（MGPS）要求求解器细致地解读几何图形，并进行严谨的数学推导。尽管多模态大语言模型（MLLMs）和自动定理证明器稳步进步，仅凭最终答案的准确率，仍无法判断求解器是否忠实地理解了图形，或是否通过有效推理得出了结果。现有研究大多分别考察图形解析、几何求解、模型适配和评估，较少追踪错误如何在各环节之间传播。</p>
+<p>本综述以<strong>条件保真度</strong>和<strong>推导有效性</strong>为主线，建立涵盖条件提取与表示、推理与验证、模型适配及评估的统一分析框架。首先，我们考察解析、图文对齐及几何表示如何影响所提取条件的保真度与可追溯性。其次，我们从输入前提、步骤生成和显式检查三个方面比较符号、神经及神经符号求解器，说明各类方法能验证什么、哪些错误仍可能漏检。随后，我们分析训练数据、目标、训练安排和模型合并对感知与推导的不同影响，区分单独识别几何关系和在多步求解中正确运用这些关系的能力。最后，我们讨论基准之间的题目重叠、评分规则及推理预算如何影响报告的准确率，并梳理可区分感知、推导及解答检查错误的诊断基准。</p>
+<p>这一框架为从最终准确率以外的角度比较几何求解器提供了依据。仍待解决的问题包括复杂图形中的几何条件定位、跨领域验证、感知与推理能力的均衡适配，以及面向求解过程的评估。读者可以查阅<a href="#papers">文献列表</a>和<a href="https://github.com/lzxinxinxin/MGPS_Survey">项目仓库</a>。</p>
+</div>
+</section>
+<section class="wrap block" id="figures">
+<h2>研究框架</h2>
+<div class="questions"><div><h3>条件保真度</h3>求解器采用的前提，是否准确反映了题干和图形给出的条件？</div>
+<div><h3>推导有效性</h3>每一步推导是否都能由已有前提和适用的数学规则推出？</div></div>
+<div class="gallery">
+<figure id="fig-1"><a class="figure-link" href="assets/figure-1.webp?v=1.0.2"><img alt="误读角度得到错误答案，缺少依据的推导也可能得到正确答案。" height="1932" loading="lazy" src="assets/figure-1.webp?v=1.0.2" width="3500"/></a>
+<figcaption><b>图 1.</b> 研究动机与问题。仅凭最终答案的准确率难以区分条件失真与无效推导（上）。据此提出四个研究问题（下），对应第 2 至 5 节。 <a class="pdfpage" href="assets/manuscript.pdf?v=1.0.2#page=1" rel="noopener" target="_blank">PDF · 第 1 页 ↗</a></figcaption></figure>
+<figure id="fig-3"><a class="figure-link" href="assets/figure-3.webp?v=1.0.2"><img alt="符号、神经和神经符号方法的求解流程。" height="2074" loading="lazy" src="assets/figure-3.webp?v=1.0.2" width="3500"/></a>
+<figcaption><b>图 3.</b> 符号、神经和神经符号求解流程。各行按输入前提、求解步骤与执行或验证角色对齐。虚线箭头表示迭代反馈或修正。 <a class="pdfpage" href="assets/manuscript.pdf?v=1.0.2#page=5" rel="noopener" target="_blank">PDF · 第 5 页 ↗</a></figcaption></figure>
+<figure id="fig-4"><a class="figure-link" href="assets/figure-4.webp?v=1.0.2"><img alt="2023 至 2026 年代表性几何求解方法的时间线。" height="1147" loading="lazy" src="assets/figure-4.webp?v=1.0.2" width="3500"/></a>
+<figcaption><b>图 4.</b> 2023 至 2026 年的代表性方法。按照第 3 节中各方法承担的主要求解角色，分为符号、神经符号和神经三类。 <a class="pdfpage" href="assets/manuscript.pdf?v=1.0.2#page=7" rel="noopener" target="_blank">PDF · 第 7 页 ↗</a></figcaption><details class="fig-more"><summary>图 4 的补充来源</summary><p>下列链接用于查阅图中的方法或软件，不占用论文文献编号，也不计入年度统计。</p><div class="links"><a href="https://www.mdpi.com/2073-8994/16/4/421" target="_blank" rel="noopener">FGeo-TP ↗</a><a href="https://dblp.uni-trier.de/rec/conf/seke/PengZZC24.html" target="_blank" rel="noopener">GeoExpert ↗</a><a href="https://poincare.matf.bg.ac.rs/~janicic/gclc/" target="_blank" rel="noopener">GCLC ↗</a></div></details></figure>
+</div>
+</section>
+<noscript><p class="wrap">启用 JavaScript 即可使用统计图和筛选功能。也可直接<a href="data/references.csv">下载文献清单</a>。</p></noscript>
+<section class="band block" id="trends"><div class="wrap">
+<h2>文献与基准统计</h2>
+<p class="lede">点击柱形、能力组合或热图单元格，查看对应的论文或基准。</p>
+<div class="plots">
+<article class="panel"><h3>文献年份分布</h3><div class="plot" id="years"></div>
+<p class="note">2025 年和 2026 年的文献共 152 条，占全部 248 条的 61.3%。第一根柱子合并统计了 2020 年及以前的文献。</p><div class="exports" data-for="years"></div></article>
+<article class="panel"><h3>诊断基准评估哪些能力？</h3><div class="plot" id="coverage"></div>
+<p class="note">表 6 收录的 29 个诊断基准中，27 个聚焦单项能力，GeoVAD-Bench 和 GeoBench 同时考察多项能力。</p><div class="exports" data-for="coverage"></div></article>
+<article class="panel heat"><div class="row"><h3>各章节引用的文献年份分布</h3>
+<div class="row compact"><div class="tabs" id="scope"><button aria-pressed="true" data-value="topics">综述主题</button><button aria-pressed="false" data-value="solvers">求解范式</button></div>
+<div class="tabs" id="metric"><button aria-pressed="true" data-value="count">数量</button><button aria-pressed="false" data-value="share">占比</button></div></div></div>
+<div class="scroll"><div class="plot" id="heatmap"></div></div>
+<p class="note" id="heat-note"></p><div class="exports" data-for="heatmap"></div></article>
+</div><p class="note center">图中统计范围仅限本文收录的文献，无法据此推断整个领域的发文趋势。<a href="#sources">统计口径与来源</a></p>
+</div></section>
+<section class="wrap block" id="performance">
+<h2>求解性能对比</h2>
+<p class="lede">几何求解器在各基准上报告的答案准确率（%）。点击分数可查看来源论文与评测设置。</p>
+<div class="row"><div class="tabs" id="scores-mode"><button aria-pressed="true" data-value="main">表 5 · 19 行</button><button aria-pressed="false" data-value="extended">扩展表 · 49 行</button></div>
+<div class="links"><a download="" href="data/performance.csv" id="score-csv">CSV</a><a download="" href="data/performance.tex" id="score-tex">LaTeX</a></div></div>
+<div class="filters" id="score-filters"><input aria-label="搜索模型或求解器" id="sq" placeholder="搜索模型或求解器" type="search"/><select aria-label="方法类别" id="sg"></select><select aria-label="评测基准" id="sd"></select><select aria-label="数据来源论文" id="sr"></select><button class="clear" id="score-clear">重置</button></div>
+<p aria-live="polite" class="note" id="score-info"></p>
+<div aria-label="性能数据" class="scroll dataview" id="score-result" tabindex="0"></div>
+<div class="pages" id="score-pages"></div>
+<p class="note" id="score-warning"></p>
+<details><summary>如何比较这些结果</summary>
+<p>通过<b>全部来源</b>筛选同一研究报告的结果。方法名后的编号指向模型或求解器论文，来源列指向报告该行数据的论文。同一篇论文的测试划分、答题形式、推理预算和评分规则也可能不同。</p>
+<p>以 GPT-5.2 为例，<a href="#ref-229">[229]</a> 是模型系统卡，三个分数来自 Geoparsing <a href="#ref-14">[14]</a> 的<a href="https://aclanthology.org/2026.findings-acl.1494.pdf#page=9" rel="noopener" target="_blank">表 6</a>，采用直接推理设置。GPT-5.2 在 Geometry3K 和 PGPS9K 上的准确率高于 Qwen3-VL-32B，在 GeoQA 上则低于后者。仅凭这组结果，无法区分这种变化来自读图、推导还是其他差异。</p>
+<p>MathVista 仅统计几何问题求解子集。扩展表中的 MathVerse 多模态 testmini 还包含其他数学问题。已注明测试规模的研究中，Geometry3K 为 589 至 601 题，GeoQA 为 734 至 754 题，MathVista-GPS 为 208 至 216 题。</p>
+<p>选择题按选项判分，数值题按数值一致性判分，直接作答要求模型自行生成答案。部分研究按任务分别评分，部分使用模型判断答案等价性。原文未提供足够信息时，标为“未说明”。</p>
+<p>论文表 5 共 19 行，网页扩展表共 49 行，两表部分重叠。若数据来源和舍入后的得分与扩展表某行一致，详情会标明对应行。横线代表未收录分数。本站不计算综合排名。</p></details>
+</section>
+<section class="wrap block" id="benchmarks">
+<h2>基准</h2>
+<p class="lede">按任务查找端到端基准和诊断基准。规模沿用论文报告值，部分链接只提供样例或预览。</p>
+<div class="row"><div class="tabs" id="bench-mode"><button aria-pressed="true" data-value="End-to-end">端到端 · 23 项</button><button aria-pressed="false" data-value="Diagnostic">诊断 · 29 项</button></div><a class="links" download="" href="data/benchmarks.csv">全部基准 · CSV</a></div>
+<div class="filters" id="bench-filters"><input aria-label="搜索基准与任务" id="bq" placeholder="搜索基准与任务" type="search"/><select aria-label="几何类型或考察重点" id="bg"></select><select aria-label="任务或能力" id="bt"></select><button class="clear" id="bench-clear">重置</button></div>
+<p aria-live="polite" class="note" id="bench-info"></p><div aria-label="基准数据" class="scroll dataview" id="bench-result" tabindex="0"></div>
+<div class="pages" id="bench-pages"></div>
+<details><summary>基准规模、输入与链接</summary>
+<p>除标明图像、解答或图像对的条目外，规模以题目或任务数计。综合基准可能包含非几何题。GeoLaux 同时用于端到端评测和辅助线推理诊断，因此在两张表中均有列出。</p>
+<p>端到端表中，MC 表示选择题，FR 表示自由作答，来源列区分收集、复用和生成。诊断表中，T 表示文本，D 表示图形，C 表示候选或先前回答，A 表示辅助材料，R 表示参考答案、解答或评分标准，K 表示视觉关键点。括号表示可选输入或对照设置。</p>
+<p>数据列链接至论文列出的数据集或项目。横线表示稿件未提供直接链接。样例或预览所含的题目可能少于报告的规模。</p></details>
+</section>
+<section class="block band" id="papers"><div class="wrap">
+<h2>文献目录</h2>
+<div class="row"><div class="tabs" id="paper-mode"><button aria-pressed="true" data-value="survey">稿件文献 · 248 条</button><button aria-pressed="false" data-value="recent" id="recent-tab">后续新增文献</button></div><a class="links" href="#sources">收录范围与来源</a></div>
+<div id="counts"></div><div class="panel searchpanel">
+<input aria-label="检索参考文献" id="pq" placeholder="按题名、作者、方法、基准、[编号]、DOI 或 arXiv 编号检索" type="search"/>
+<div class="filters" id="ref-filters"><select aria-label="章节" id="psec"></select><select aria-label="小节" hidden="" id="psub"></select><select aria-label="三级标题" hidden="" id="pleaf"></select><select aria-label="发表年份" id="py"></select><select aria-label="发表来源" id="pv"></select><select aria-label="资源类型" id="pr"></select><button class="clear" id="ref-clear">重置</button></div>
+</div>
+<div class="row listmeta"><span aria-live="polite" class="note" id="paper-info"></span>
+<div class="links"><button id="bibdl">导出 BibTeX</button><button id="csvdl">导出 CSV</button></div></div>
+<div id="paper-result"></div><div class="pages" id="paper-pages"></div>
+</div></section>
+<section class="reading wrap block" id="sources">
+<h2>文献范围与数据来源</h2>
+<p>本目录以投稿稿件中的 248 条编号文献为准，涵盖几何问题求解研究、基础工作及通用模型。原始数据库检索式及筛选记录未完整保留，因此目录仅反映论文引用范围。</p>
+<details><summary>年份和章节计数</summary><p>年份取自投稿稿件的参考文献，可能与预印本首次发布的年份不同。版本日期用于标识本次整理的资料，不能作为检索截止日期。</p><p>按章节统计时，合并该节正文、子节及相关表格的引用，同一条文献在该节只计一次。跨节引用会分别计入各节，因此各节占比相加可能超过 100%。求解方法分节也包含背景文献。诊断基准按照表 6 中的能力标签组合归组，每个基准只计一次。</p></details>
+<details><summary>链接、得分及数据出处</summary><p>文献链接依据稿件中的标识符、项目以往整理的记录及补充的一手来源。展开每条文献即可查看链接出处。外部地址可能变化，未列出代码链接仅表示本站尚未收录。</p>
+<p>性能数据来自表 5 和作者另行整理的扩展表，基准条目来自表 4 和表 6。本站汇总原研究报告的数值及相应限制，未重新运行原始实验。</p></details>
+<details><summary>使用文献目录和追踪新增研究</summary><p>可以按编号（如 <a href="#ref-87">[87]</a>）、方法名或作者检索，也可按章节、年份、发表来源或资源类型筛选。点击题名可查看详情。导出范围包括筛选后的全部结果。</p><p><a href="#recent">后续新增文献</a>使用独立的 R 编号，不计入论文原编号、三张统计图及性能对比表。</p></details>
+<div id="resources">
+<h3>代码与数据</h3>
+<p class="note">下载交互表格与统计图的数据。Python 脚本可根据整理后的记录重建目录、CSV 和统计结果。各项得分均来自所引论文。</p>
+<div class="resource-row pdf-tables"><b>论文表格</b><div class="links"><a href="assets/manuscript.pdf?v=1.0.2#page=2" rel="noopener" target="_blank" title="相关综述">表 1</a><a href="assets/manuscript.pdf?v=1.0.2#page=8" rel="noopener" target="_blank" title="求解方法">表 2</a><a href="assets/manuscript.pdf?v=1.0.2#page=10" rel="noopener" target="_blank" title="训练方法">表 3</a><a href="assets/manuscript.pdf?v=1.0.2#page=11" rel="noopener" target="_blank" title="端到端基准">表 4</a><a href="assets/manuscript.pdf?v=1.0.2#page=12" rel="noopener" target="_blank" title="几何求解器在各基准上报告的准确率（%）">表 5</a><a href="assets/manuscript.pdf?v=1.0.2#page=14" rel="noopener" target="_blank" title="诊断基准">表 6</a></div></div>
+<div class="resource-row"><b>参考文献</b><div class="links"><a download="" href="data/references.csv">248 条记录 · CSV</a><a download="" href="data/references.bib">全部 BibTeX</a></div></div>
+<div class="resource-row"><b>性能对比</b><div class="links"><a download="" href="data/performance.csv">表 5 · CSV</a><a download="" href="data/performance_extended.csv">扩展表 · CSV</a><a href="#extended">查看扩展表</a></div></div>
+<div class="resource-row"><b>基准和统计</b><div class="links"><a download="" href="data/benchmarks.csv">表 4 和表 6</a><a download="" href="data/statistics.csv">年度统计</a><a download="" href="data/coverage.csv">诊断能力覆盖</a></div></div>
+<div class="resource-row"><b>数据处理</b><div class="links"><a href="https://github.com/lzxinxinxin/MGPS_Survey/tree/main/data" rel="noopener" target="_blank">数据文件 ↗</a><a href="https://github.com/lzxinxinxin/MGPS_Survey/blob/main/tools/build.py" rel="noopener" target="_blank">Python 脚本 ↗</a><a href="https://github.com/lzxinxinxin/MGPS_Survey/blob/main/README.zh-CN.md#代码与数据" rel="noopener" target="_blank">使用说明 ↗</a></div></div>
+</div></section>
+<section class="wrap reading block" id="citation"><div class="row"><h2>引用本综述</h2><div class="links"><a download="" href="citation.bib">下载 .bib</a><button class="btn" id="copy">复制 BibTeX</button></div></div>
+<pre id="citation-code">@unpublished{liu2026mgps,
+  title  = {Fidelity and Validity in Multimodal Geometric Problem Solving: A Survey},
+  author = {Liu, Zhixin and Liu, Guopeng and Li, Songze and Wang, Qiufeng and
+            Wang, Peijie and Su, Tonghua and Liu, Cheng-Lin},
+  year   = {2026},
+  note   = {Manuscript},
+  url    = {https://lzxinxinxin.github.io/MGPS_Survey/}
+}</pre>
+<details class="units"><summary>作者单位（论文英文原名）</summary><ol lang="en"><li>Faculty of Computing, Harbin Institute of Technology</li><li>Academy of Artificial Intelligence and Advanced Technology, Xi’an Jiaotong-Liverpool University</li><li>State Key Laboratory of Multimodal Artificial Intelligence Systems, Institute of Automation, Chinese Academy of Sciences</li><li>School of Artificial Intelligence, University of Chinese Academy of Sciences</li></ol></details>
+<details><summary>稿件列出的作者 ORCID</summary><div class="orcid">
+<a href="https://orcid.org/0009-0001-5420-3394">Zhixin Liu</a><a href="https://orcid.org/0000-0002-7892-8242">Songze Li</a><a href="https://orcid.org/0000-0002-0918-4606">Qiufeng Wang</a><a href="https://orcid.org/0009-0005-1584-0058">Peijie Wang</a><a href="https://orcid.org/0000-0002-8869-1664">Tonghua Su</a><a href="https://orcid.org/0000-0002-6743-4175">Cheng-Lin Liu</a></div></details></section>
+</main>
+<footer><div class="wrap row"><span>MGPS Survey · v1.0.2 · 2026 年 12 月 22 日</span><a href="https://github.com/lzxinxinxin/MGPS_Survey/blob/main/CHANGELOG.md">版本记录</a><a href="mailto:thsu@hit.edu.cn">联系苏统华</a><a href="#top">回到顶部 ↑</a></div></footer>
+<dialog aria-labelledby="detail-name" id="score-dialog"><button aria-label="关闭" autofocus="" id="close-score">×</button><div id="score-body"></div></dialog>
+</body></html>

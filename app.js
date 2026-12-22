@@ -1,6 +1,13 @@
 'use strict';
 const $=id=>document.getElementById(id);
-const {refs,sections,benchmarks}=window.MGPS;
+const {refs,benchmarks}=window.MGPS;
+const sections = Object.fromEntries(Object.entries(MGPS.sections).map(([id, value])=>[id,term(value)]));
+const pdfPage = n => window.MGPS_SITE.paperUrl.split('#')[0] + '#page=' + n;
+const pdfLabel = n => ui('Survey PDF · p. '+n, '综述 PDF · 第 '+n+' 页');
+function publicationLink(record) {
+ const page = MGPS_PAGES.refs[record.key];
+ return page && typeof record.id==='number' ? '<a href="'+esc(pdfPage(page))+'" target="_blank" rel="noopener">'+pdfLabel(page)+' ↗</a>' : '';
+}
 const recent=(Array.isArray(window.MGPS_RECENT)?window.MGPS_RECENT:[])
  .filter(r=>r && /^R[0-9]{3,8}$/.test(r.key) && Number.isInteger(r.year) && typeof r.authors==='string' && typeof r.title==='string').map(r=>({...r,id:r.key,urlSource:'Recent advances',aliases:r.aliases||[],sections:r.sections||[]}));
 const refMap=new Map(refs.map(r=>[r.id,r]));
@@ -8,7 +15,7 @@ const esc=x=>String(x??'').replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&
 const norm=x=>String(x??'').normalize('NFKD').replace(/\p{M}/gu,'').replace(/[–—]/g,'-').toLowerCase().trim();
 const external=(url,label)=>/^https?:\/\//i.test(url)?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`:'';
 const cite=id=>id?`<a class="nowrap" href="#ref-${id}" title="${esc(refMap.get(id)?.title)}">[${id}]</a>`:'';
-const groupLabels={2:'Extraction',3:'Reasoning',4:'Adaptation',5:'Evaluation'};
+const groupLabels=zh?{2:'条件提取',3:'推理与验证',4:'模型适配',5:'评估'}:{2:'Extraction',3:'Reasoning',4:'Adaptation',5:'Evaluation'};
 const hasSec=(r,s)=>!s||r.sections.some(t=>t===s||t.startsWith(s+'.'));
 const inYear=(r,y)=>!y||(y==='early'?r.year<=2020:r.year===+y);
 function download(data,type,name) {
@@ -21,8 +28,8 @@ function csv(rows,name) {
  download('\uFEFF'+rows.map(row=>row.map(quote).join(',')).join('\r\n'),'text/csv;charset=utf-8',name);
 }
 function options(id,label,items) {
- $(id).replaceChildren(new Option(label,''));
- for (const item of items){const [v,l]=Array.isArray(item)?item:[item,item];$(id).add(new Option(l,v));}
+ $(id).replaceChildren(new Option(term(label),''));
+ for (const item of items){const [v,l]=Array.isArray(item)?item:[item,item];$(id).add(new Option(term(l),v));}
 }
 function tabs(id,value) {
  for (const btn of $(id).querySelectorAll('button')) btn.setAttribute('aria-pressed',btn.dataset.value===value);
@@ -31,8 +38,8 @@ function onTab(id,fn){$(id).onclick=e=>{const b=e.target.closest('button');if(b)
 function pagination(prefix,num,page,size,render) {
  const n=Math.ceil(num/size),box=$(prefix+'-pages');box.replaceChildren();
  if(n<2)return;
- const button=(label,p,d=false)=>{const b=document.createElement('button');b.textContent=label;b.disabled=d;b.setAttribute('aria-label','Page '+p);
- if(label==='‹'||label==='›')b.setAttribute('aria-label',label==='‹'?'Previous page':'Next page');
+ const button=(label,p,d=false)=>{const b=document.createElement('button');b.textContent=label;b.disabled=d;b.setAttribute('aria-label',ui('Page '+p,'第 '+p+' 页'));
+ if(label==='‹'||label==='›')b.setAttribute('aria-label',label==='‹'?ui('Previous page','上一页'):ui('Next page','下一页'));
  if(p===page)b.setAttribute('aria-current','page');b.onclick=()=>{render(p);$(prefix+'-result').scrollIntoView({block:'start'});};box.append(b);};
  button('‹',page-1,page===1);
  for(let p=1;p<=n;p++){
@@ -41,14 +48,14 @@ function pagination(prefix,num,page,size,render) {
  }
  button('›',page+1,page===n);
 }
-const empty=msg=>`<div class="empty">${msg}</div>`;
+const empty=msg=>`<div class="empty">${term(msg)}</div>`;
 function table(heads,body,cls=''){
- return `<table class="${cls}"><thead><tr>${heads.map(t=>'<th scope="col">'+esc(t)+'</th>').join('')}</tr></thead><tbody>${body}</tbody></table>`;
+ return `<table class="${cls}"><thead><tr>${heads.map(t=>'<th scope="col">'+esc(term(t))+'</th>').join('')}</tr></thead><tbody>${body}</tbody></table>`;
 }
 function grouped(rows,heads,rowgen,cls=''){
  let last='',lines='';
  for (const r of rows) {
-   if(last!==r.section){last=r.section;lines+=`<tr class="group"><th colspan="${heads.length}"><span>${esc(last)}</span></th></tr>`;}
+   if(last!==r.section){last=r.section;lines+=`<tr class="group"><th colspan="${heads.length}"><span>${esc(term(last))}</span></th></tr>`;}
    lines+=rowgen(r);
  }
  return rows.length?table(heads,lines,cls):empty('No matches. Try a broader search or reset the filters.');
@@ -65,10 +72,10 @@ function current(){
 window.addEventListener('scroll',current,{passive:true});current();
 $('copy').onclick=async()=>{
  const code=$('citation-code');
- try{await navigator.clipboard.writeText(code.innerText);$('copy').textContent='Copied';}
+ try{await navigator.clipboard.writeText(code.innerText);$('copy').textContent=ui('Copied','已复制');}
  catch{const range=document.createRange();range.selectNodeContents(code);getSelection().removeAllRanges();getSelection().addRange(range);
- $('copy').textContent=document.execCommand('copy')?'Copied':'Select and copy';}
- setTimeout(()=>$('copy').textContent='Copy BibTeX',2200);
+ $('copy').textContent=document.execCommand('copy')?ui('Copied','已复制'):ui('Select and copy','请选中复制');}
+ setTimeout(()=>$('copy').textContent=ui('Copy BibTeX','复制 BibTeX'),2200);
 };
 
 // Performance. A row belongs to one reporting study. Keep the grouping of each source table.
@@ -85,19 +92,19 @@ function scoreInit(mode){
  options('sg','All groups',[...new Set(list.map(x=>x.section))]);
  options('sd','All benchmarks',datasetNames.slice(0,ext?5:4).map((n,i)=>[String(i),n]));
  options('sr','All sources',[...new Set(list.map(x=>x.source))].sort((a,b)=>a-b).map(id=>[id,'['+id+'] '+refMap.get(id).title]));
- $('score-warning').innerHTML=ext?'* Retesting on every task was unconfirmed. † The reported percentage is inconsistent with rounding a single unweighted count at the stated test size. These values are retained as reported.':'Method references and reporting sources may differ. MathVista covers geometry questions only.';
+ $('score-warning').textContent=zh?(ext?'* 原研究未确认是否在所有任务上重新测试了该方法。† 以报告的测试题数等权计分，正确题数占比经舍入后无法得到该值。表中保留原始报告值。':'方法编号与得分来源可能不同。MathVista 仅统计几何问题求解子集。'):ext?'* Retesting on every task was unconfirmed. † The reported percentage is inconsistent with rounding a single unweighted count at the stated test size. These values are retained as reported.':'Method references and reporting sources may differ. MathVista covers geometry questions only.';
  scoreRender();
 }
 function scoreRender(page=1){
  const mode=scoreMode,ext=mode==='extended',data=MGPS[mode],n=ext?5:4,rows=data.filter(r=>
  (!selected('sg')||r.section===selected('sg'))&&(!selected('sr')||r.source===+selected('sr'))&&
- (!selected('sd')||r.scores[+selected('sd')]!=null)&&norm(r.name+' '+r.scoring+' ['+r.source+'] '+(r.method?'['+r.method+']':'')).includes(norm(selected('sq'))));
- const size=ext?12:20;
- $('score-info').textContent=(ext?'Web supplement':'Table 5')+' · '+rows.length+' of '+data.length+' rows · '+new Set(rows.map(r=>r.source)).size+' reporting '+(new Set(rows.map(r=>r.source)).size===1?'study':'studies');
+ (!selected('sd')||r.scores[+selected('sd')]!=null)&&norm(r.name+' '+term(r.section)+' '+term(r.scoring)+' '+r.scoring+' ['+r.source+'] '+(r.method?'['+r.method+']':'')).includes(norm(selected('sq'))));
+ const size=ext?12:data.length;
+ $('score-info').textContent=zh?(ext?'扩展表':'表 5')+' · '+rows.length+' / '+data.length+' 行 · '+new Set(rows.map(r=>r.source)).size+' 篇数据来源论文':(ext?'Web supplement':'Table 5')+' · '+rows.length+' of '+data.length+' rows · '+new Set(rows.map(r=>r.source)).size+' reporting '+(new Set(rows.map(r=>r.source)).size===1?'study':'studies');
  const headers=['Method',...datasetNames.slice(0,n),...(ext?['Scoring']:[]),'Source'];
  $('score-result').innerHTML=grouped(rows.slice((page-1)*size,page*size),headers,r=>{
-  const scores=r.scores.map((v,i)=>v==null?'<td>–</td>':`<td><button class="score" data-row="${data.indexOf(r)}" data-i="${i}" aria-label="${esc(r.name)} on ${datasetNames[i]}, ${v} percent, view details">${v.toFixed(r.digits[i])}${r.daggers.includes(i)?'<sup>†</sup>':''}</button></td>`).join('');
-  return `<tr><td>${esc(r.name)}${r.star?'<sup>*</sup>':''} ${cite(r.method)}</td>${scores}${ext?'<td>'+esc(r.scoring)+'</td>':''}<td>${cite(r.source)}</td></tr>`;
+  const scores=r.scores.map((v,i)=>v==null?'<td>–</td>':`<td><button class="score" data-row="${data.indexOf(r)}" data-i="${i}" aria-label="${esc(r.name)}${ui(" on "," · ")}${datasetNames[i]}, ${v}${ui(" percent, view details","%，查看详情")}">${v.toFixed(r.digits[i])}${r.daggers.includes(i)?'<sup>†</sup>':''}</button></td>`).join('');
+  return `<tr><td>${esc(r.name)}${r.star?'<sup>*</sup>':''} ${cite(r.method)}</td>${scores}${ext?'<td>'+esc(term(r.scoring))+'</td>':''}<td>${cite(r.source)}</td></tr>`;
  },mode);pagination('score',rows.length,page,size,scoreRender);
 }
 const selected=id=>$(id).value;
@@ -105,12 +112,12 @@ $('score-result').onclick=e=>{
  const b=e.target.closest('button.score');if(!b)return;
  const r=MGPS[scoreMode][+b.dataset.row],i=+b.dataset.i,source=refMap.get(r.source),label=['Geometry3K','GeoQA','PGPS9K','MathVista-GPS','MathVerse multimodal testmini'][i];
  $('score-body').innerHTML=`<h3 id="detail-name">${esc(r.name)}</h3><h4>${label} · ${r.scores[i].toFixed(r.digits[i])}%${r.daggers.includes(i)?' †':''}</h4>
- <p>${r.method?'Method '+cite(r.method)+' · ':''}Reporting study ${cite(r.source)}${r.location?' · '+esc(r.location):''}</p>
+ <p>${r.method?ui('Method ','方法 ')+cite(r.method)+' · ':''}${ui('Reporting study','数据来源')} ${cite(r.source)}${r.location?' · '+esc(term(r.location)):''}</p>
  <p>${external(source.url,source.title)||esc(source.title)}</p>
- <p><b>Scoring</b> &nbsp;${esc(r.scoring)}${r.sizes[i]?' · '+r.sizes[i]+' test questions':''}</p>
- ${r.protocolUrl?'<p>'+external(r.protocolUrl,'Open the source table')+'</p>':''}
- ${r.detailsFrom?'<p>Protocol details matched to the extended row “'+esc(r.detailsFrom)+'” by source and rounded scores.</p>':''}
- ${r.notes?'<p>'+esc(r.notes)+'</p>':''}`;
+ <p><b>${term('Scoring')}</b> &nbsp;${esc(term(r.scoring))}${r.sizes[i]?' · '+r.sizes[i]+ui(' test questions',' 道测试题'):''}</p>
+ ${r.protocolUrl?'<p>'+external(r.protocolUrl,ui('Open the source table','查看原论文表格'))+'</p>':''}
+ ${r.detailsFrom?'<p>'+ui('Protocol details matched to the extended row “','根据来源与舍入后的分数匹配至扩展表中的“')+esc(r.detailsFrom)+ui('” by source and rounded scores.','”。')+'</p>':''}
+ ${r.notes?'<p>'+esc(protocolNote(r.notes))+'</p>':''}`;
  $('score-dialog').showModal();
 };
 $('close-score').onclick=()=>$('score-dialog').close();
@@ -120,11 +127,14 @@ $('score-filters').oninput=()=>scoreRender();scoreInit('main');
 
 // Benchmark filters distinguish exact combinations in the chart from overlapping capabilities.
 const focus={P:'Perception',D:'Deduction',C:'Checking'},geom={P:'Plane',S:'Solid',A:'Analytic',U:'Unspecified'},task={G:'Geometry',M:'Mathematics',Sci:'Science',TP:'Theorem proving'},origin={C:'Collected',R:'Reused',G:'Generated'};
-const spell=(s,dict,delim='')=>s.split(delim).map(x=>dict[x]||x).join(' · ');
+const spell=(s,dict,delim='')=>s.split(delim).map(x=>term(dict[x]||x)).join(' · ');
+function benchText(text){
+ return zh ? term(text).replace(' img.', ' 张图').replace(' sol.', ' 份解答').replace(' pairs', ' 对') : text;
+}
 let benchMode;
 function benchInit(mode,exact=''){
  benchMode=mode;const diag=mode==='Diagnostic';tabs('bench-mode',mode);$('bq').value='';
- options('bg',diag?'All focus combinations':'All geometry types',diag?['P','D','C','PD','PDC'].map(x=>[x,spell(x,focus)+(x.length===1?' only':'')]):Object.entries(geom));
+ options('bg',diag?'All focus combinations':'All geometry types',diag?['P','D','C','PD','PDC'].map(x=>[x,spell(x,focus)+(x.length===1?ui(' only','（单项）'):'')]):Object.entries(geom));
  options('bt',diag?'Any capability':'All tasks',diag?[...Object.entries(focus),['construct','Construction'],['parse','Diagram parsing']]:Object.entries(task));
  $('bg').value=exact;benchRender();
 }
@@ -132,20 +142,20 @@ function benchRender(page=1){
  const diag=benchMode==='Diagnostic',f=selected('bg'),t=selected('bt'),q=norm(selected('bq'));
  const rows=benchmarks.filter(r=>r.kind===benchMode&&(!f||(diag?r.focus===f:r.geometry.split('/').includes(f)))&&
  (!t||(diag?(t==='construct'?/construction/i.test(r.task):t==='parse'?/parsing/i.test(r.task):r.focus.includes(t)):r.task.split('/').includes(t)))&&
- norm([r.name,r.task,r.section,r.response,r.lang,spell(r.focus,focus),spell(r.geometry,geom,'/'),spell(r.task,task,'/'),'['+r.ref+']',r.notes].join(' ')).includes(q));
+ norm([r.name,r.task,term(r.task),r.section,term(r.section),r.response,term(r.response),r.lang,spell(r.focus,focus),spell(r.geometry,geom,'/'),spell(r.task,task,'/'),'['+r.ref+']',r.notes].join(' ')).includes(q));
  const heads=diag?['Benchmark','Diagnostic task','Input','Response','Size','Focus','Data']:['Benchmark','Language','Geometry','Size','Task','Answer','Origin','Data'];
  const size=10;
- $('bench-info').textContent=(diag?'Table 6':'Table 4')+' · '+rows.length+(rows.length===1?' entry':' entries');
+ $('bench-info').textContent=zh?(diag?'表 6':'表 4')+' · '+rows.length+' 项':(diag?'Table 6':'Table 4')+' · '+rows.length+(rows.length===1?' entry':' entries');
  $('bench-result').innerHTML=grouped(rows.slice((page-1)*size,page*size),heads,r=>{
   const cells=diag?[r.task,r.input,r.response,r.size,spell(r.focus,focus)]:[r.lang,spell(r.geometry,geom,'/'),r.size,spell(r.task,task,'/'),r.response,spell(r.origin,origin)];
-  return `<tr><td title="${esc(r.notes)}">${esc(r.name)} ${cite(r.ref)}</td>${cells.map(c=>'<td>'+esc(c)+'</td>').join('')}<td class="nowrap">${external(r.url,r.name.includes('GeoVAD')?'Preview':'Data')||'–'}</td></tr>`;
+  return `<tr><td >${esc(r.name)} ${cite(r.ref)}${r.notes?`<details class="bench-notes"><summary>${ui("Scope","范围说明")}</summary><div>${esc(term(r.notes))}</div></details>`:""}</td>${cells.map(c=>'<td>'+esc(benchText(c))+'</td>').join('')}<td class="nowrap">${external(r.url,term(r.accessLabel||'Data'))||'–'}</td></tr>`;
  });pagination('bench',rows.length,page,size,benchRender);
 }
 onTab('bench-mode',v=>{benchInit(v);setViewHash(v==='Diagnostic'?'diagnostic':'benchmarks');});$('bench-clear').onclick=()=>benchInit(benchMode);$('bench-filters').oninput=()=>benchRender();benchInit('End-to-end');
 
 // Paper collection. Later additions have their own ID space and never enter the plots.
 let mode='survey',pool=[],filtered=[];
-$('recent-tab').textContent='Recent advances · '+recent.length;
+$('recent-tab').textContent=ui('Recent advances · ','后续新增文献 · ')+recent.length;
 function collection(which,section='',year=''){
  mode=which;tabs('paper-mode',mode);pool=mode==='survey'?refs:recent;
  $('pq').value='';
@@ -166,7 +176,7 @@ function childOpts(id,parent){
 }
 function searchRecord(r){
  const names=benchmarks.filter(x=>x.ref===r.id).map(x=>x.name);
- return norm([r.key,r.title,r.authors,r.venue,r.year,...r.aliases,...names,r.doi,r.arxiv,r.url,...r.sections.map(s=>sections[s])].join(' '));
+ return norm([r.key,r.title,r.authors,r.venue,r.year,...r.aliases,...names,r.doi,r.arxiv,r.url,...r.sections.flatMap(s=>[sections[s],MGPS.sections[s]])].join(' '));
 }
 const searchMap=new Map(refs.concat(recent).map(r=>[r.id,searchRecord(r)]));
 function matches(r,query){
@@ -179,9 +189,9 @@ function matches(r,query){
 function renderRefs(page=1){
  const s=selected('pleaf')||selected('psub')||selected('psec'),yr=selected('py'),v=selected('pv'),resource=selected('pr'),query=norm(selected('pq'));
  const base=pool.filter(r=>inYear(r,yr)&&(!v||v===r.venue)&&(!resource||(resource==='data'?benchmarks.some(x=>x.ref===r.id&&x.url):r[resource]))&&matches(r,query));
- $('counts').innerHTML=['','2','3','4','5'].map(k=>`<button data-k="${k}" ${k && !pool.some(r=>hasSec(r,k))?'disabled':''} title="${esc(sections[k]||'All entries')}" style="--c:${k?'var(--t'+k+')':'#244967'}" aria-pressed="${selected('psec')===k}"><strong>${base.filter(r=>hasSec(r,k)).length}</strong>${groupLabels[k]||'All references'}</button>`).join('');
+ $('counts').innerHTML=['','2','3','4','5'].map(k=>`<button data-k="${k}" ${k && !pool.some(r=>hasSec(r,k))?'disabled':''} title="${esc(sections[k]||ui('All entries','全部记录'))}" style="--c:${k?'var(--t'+k+')':'#244967'}" aria-pressed="${selected('psec')===k}"><strong>${base.filter(r=>hasSec(r,k)).length}</strong>${groupLabels[k]||ui('All references','全部文献')}</button>`).join('');
  filtered=base.filter(r=>hasSec(r,s));const size=12;
- $('paper-info').textContent=filtered.length+' of '+pool.length+' references'+(s?' · '+(mode==='survey'?'§'+s+' ':'')+sections[s]:'')+' · '+(mode==='survey'?'Section counts overlap':'Separate from the manuscript');
+ $('paper-info').textContent=zh?filtered.length+' / '+pool.length+' 条文献'+(s?' · '+(mode==='survey'?'§'+s+' ':'')+sections[s]:'')+' · '+(mode==='survey'?'各章节引用可重叠':'与论文原编号分开统计'):filtered.length+' of '+pool.length+' references'+(s?' · '+(mode==='survey'?'§'+s+' ':'')+sections[s]:'')+' · '+(mode==='survey'?'Section counts overlap':'Separate from the manuscript');
  for(const id of ['bibdl','csvdl'])$(id).disabled=!filtered.length;
  const records=filtered.slice((page-1)*size,page*size);
  const body=records.map(r=>{
@@ -193,6 +203,12 @@ function renderRefs(page=1){
  }).join('');
  $('paper-result').innerHTML=records.length?table(['Ref.','Title and authors','Year','Venue','Topics'],body):
  empty(!pool.length&&mode==='recent'?'No additions since the manuscript snapshot. Future records will use independent R identifiers.':'No references match these filters. Try a shorter query or reset the filters.');
+ // Keep extra timeline resources outside the survey counts and exports.
+ if (query && mode==='survey' && !records.length){
+   const links=[...document.querySelectorAll('.fig-more a')];
+   const hit=links.find(a=>norm(a.textContent.replace('↗','')).replace(/[- ]/g,'')===query.replace(/[- ]/g,''));
+   if(hit)$('paper-result').innerHTML='<div class="empty">'+ui('Additional source for Fig. 4 · ','图 4 补充来源 · ')+external(hit.href,hit.textContent.replace('↗','').trim())+'</div>';
+ }
  pagination('paper',filtered.length,page,size,renderRefs);
 }
 function paperBib(r){
@@ -202,17 +218,31 @@ function paperBib(r){
   (r.doi?'\n  doi = {'+r.doi+'},':'')+(r.arxiv?'\n  eprint = {'+r.arxiv+'},\n  archivePrefix = {arXiv},':'')+
   '\n  url = {'+r.url+'}\n}';
 }
+// Supplementary reading copies. Keep the manuscript bibliography and reporting links unchanged.
+const readingCopies = new Map([
+ ['cn175', 'https://arxiv.org/abs/2312.12241'],
+ ['wang2023selfconsistency', 'https://arxiv.org/abs/2203.11171'],
+ ['cn110', 'https://arxiv.org/abs/2508.09099'],
+ ['cn085', 'https://bitsecret.github.io/papers/zhang2026agentic.pdf'],
+ ['cn142', 'https://arxiv.org/abs/2605.21924']
+]);
+function readingCopy(r) {
+ const url=readingCopies.get(r.key);
+ if(!url || r.url===url)return '';
+ const label=url.includes('arxiv.org/')?ui('Preprint · arXiv','预印本 · arXiv'):ui('Author PDF','作者版 PDF');
+ return external(url,label);
+}
 function toggleRecord(b){
  const r=filtered.find(x=>String(x.id)===b.dataset.ref);if(!r)return;
  const tr=$('rec-'+r.id);tr.hidden=!tr.hidden;b.setAttribute('aria-expanded',!tr.hidden);
  if(tr.hidden)return;
- const benchLinks=[...new Set(benchmarks.filter(x=>x.ref===r.id&&x.url).map(x=>external(x.url,x.name+' data')))];
+ const benchLinks=[...new Set(benchmarks.filter(x=>x.ref===r.id&&x.url).map(x=>external(x.url,x.name+ui(' ',' · ')+term(x.accessLabel||'Data'))))];
  const venues=[r.venue,r.year,r.doi?'DOI '+r.doi:'',r.arxiv?'arXiv '+r.arxiv:''].filter(Boolean).join(' · ');
  tr.querySelector('.record').innerHTML=`<p>${esc(r.authors)}</p><p>${esc(venues)}</p>
- ${r.aliases.length?'<p><b>Also indexed as</b> &nbsp;'+esc(r.aliases.join(' · '))+'</p>':''}
- <p><b>${mode==='survey'?'Cited in':'Topics'}</b> &nbsp;${r.sections.map(x=>esc((mode==='survey'?'§'+x+' ':'')+sections[x])).join(' · ')}</p>
- <div class="links">${external(r.url,'Paper')}${external(r.code,'Repository')}${benchLinks.join('')}<button data-save="${r.id}">Download BibTeX</button></div>
- <small>Link source · ${esc(r.urlSource)}</small><details><summary>BibTeX</summary><pre>${esc(paperBib(r))}</pre></details>`;
+ ${r.aliases.length?'<p><b>'+ui('Also indexed as','检索别名')+'</b> &nbsp;'+esc(r.aliases.join(' · '))+'</p>':''}
+ <p><b>${mode==='survey'?ui('Cited in','引用位置'):term('Topics')}</b> &nbsp;${r.sections.map(x=>esc((mode==='survey'?'§'+x+' ':'')+sections[x])).join(' · ')}</p>
+ <div class="links">${external(r.url,ui('Paper','原论文'))}${readingCopy(r)}${publicationLink(r)}${external(r.code,ui('Repository','代码或模型'))}${benchLinks.join('')}<button data-save="${r.id}">${ui('Download BibTeX','下载 BibTeX')}</button></div>
+ <small>${ui('Link source','链接来源')} · ${esc(term(r.urlSource))}</small><details><summary>BibTeX</summary><pre>${esc(paperBib(r))}</pre></details>`;
 }
 $('paper-result').onclick=e=>{
  const title=e.target.closest('button[data-ref]');if(title)toggleRecord(title);
@@ -239,7 +269,7 @@ function route(){
  if(hash==='#diagnostic'){benchInit('Diagnostic');$('benchmarks').scrollIntoView();}
  if(hash==='#benchmarks'&&benchMode!=='End-to-end')benchInit('End-to-end');
  if(hash==='#recent'){collection('recent');$('papers').scrollIntoView();}
- if(hash==='#papers'&&mode!=='survey')collection('survey');
+ if(hash==='#papers'&&(mode!=='survey'||/^\[\d+\]$/.test(selected('pq'))))collection('survey');
 }
 window.addEventListener('hashchange',route);
 document.addEventListener('click',e=>{
@@ -247,10 +277,25 @@ document.addEventListener('click',e=>{
 });
 const smallSearch=matchMedia('(max-width: 600px)');
 const initialHint=$('pq').placeholder;
-function searchHint(){$('pq').placeholder=smallSearch.matches?'Title, author, method or [number]':initialHint;}
+function searchHint(){$('pq').placeholder=smallSearch.matches?ui('Title, author, method or [number]','题名、作者、方法或 [编号]'):initialHint;}
 searchHint();smallSearch.addEventListener('change',searchHint);
 collection('survey');route();
 if(!Array.isArray(window.MGPS_RECENT)){
  $('recent-tab').disabled=true;
- $('recent-tab').textContent='Recent advances unavailable';
+ $('recent-tab').textContent=ui('Recent advances unavailable','暂时无法加载新增文献');
 }
+
+// Use a stable link to the corresponding view in the other language.
+const languageLink=$('language');
+function updateLanguageLink(){
+ const page=zh?'index.html':'zh.html';
+ let hash=location.hash;
+ if(/^#ref-/.test(hash)&&selected('pq').toLowerCase()!==('['+hash.slice(5)+']').toLowerCase())hash=mode==='recent'?'#recent':'#papers';
+ if(!/^#(top|main|overview|abstract|figures|fig-[1-4]|trends|performance|extended|benchmarks|diagnostic|papers|recent|ref-[Rr]?\d+|sources|resources|citation)$/.test(hash))hash='';
+ languageLink.setAttribute('href',page+hash);
+}
+languageLink.addEventListener('click',updateLanguageLink);
+languageLink.addEventListener('focus',updateLanguageLink);
+languageLink.addEventListener('pointerenter',updateLanguageLink);
+window.addEventListener('hashchange',updateLanguageLink);
+updateLanguageLink();

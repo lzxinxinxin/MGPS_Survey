@@ -121,3 +121,45 @@ footer{padding:24px 0;background:var(--light)}footer a{text-decoration:none}
  .dataview tr.group th span{display:inline-block;position:sticky;left:10px;max-width:calc(90vw - 23px)}
  .dataview tr.group th{overflow-wrap:normal}
 }
+
+/* The two language editions share the same layout and figure artwork. */
+#language{color:var(--accent);font-size:14px;font-weight:600;letter-spacing:.015em;text-decoration:none;border-inline-start:1px solid var(--line);padding-left:16px;line-height:1.35}
+#language:hover,.pdfpage:hover{text-decoration:underline}
+.pdfpage{font:500 12px/1.4 var(--body);white-space:nowrap;text-decoration:none}
+.pdf-tables a{white-space:nowrap}
+.en-title{font-family:Georgia,"Times New Roman",serif;font-size:clamp(15px,1.4vw,19px);line-height:1.4;color:var(--muted);margin:0 auto 19px}
+:lang(zh-CN):root{--serif:"Noto Serif CJK SC","Songti SC","STSong","SimSun",serif;--body:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+:lang(zh-CN) h1{font-size:clamp(29px,3.32vw,45px);line-height:1.31;letter-spacing:.025em;margin-bottom:13px}
+:lang(zh-CN) h2{letter-spacing:.02em}
+:lang(zh-CN) .reading p{line-height:1.9}
+:lang(zh-CN) #abstract p{font:16.5px/1.95 var(--body);text-align:justify}
+:lang(zh-CN) .authors{font-family:var(--body);font-size:17px}
+:lang(zh-CN) .questions h3{line-height:1.55}
+:lang(zh-CN) .tabs button{line-height:1.6}
+:lang(zh-CN) .gallery figcaption{line-height:1.65}
+:lang(zh-CN) #paper-result .titlebtn{font-family:Georgia,serif}
+:lang(zh-CN) .dataview thead th{white-space:nowrap}
+.dataview .bench-notes{max-width:270px;white-space:normal;padding:0;border:0;margin:4px 0 0;font:400 12px/1.45 var(--body);color:var(--muted)}
+.dataview .bench-notes summary{color:var(--accent);font-size:12px;font-weight:500;white-space:normal}
+.dataview .bench-notes div{margin:5px 0;min-width:120px}
+#paper-info,#bench-result,#score-result,#paper-result{scroll-margin-top:10px}
+@media(max-width:930px){
+ :lang(zh-CN) #score-info::after,:lang(zh-CN) #bench-info::after{content:"左右滑动可查看其余列"}
+ #mast .wrap{gap:8px}nav{gap:13px}#language{padding-left:10px;font-size:13px}
+}
+@media(max-width:740px){
+ #mast #menu{order:2;margin-left:auto}#language{order:3}#nav{order:4}
+ :lang(zh-CN) .hero h1{font-size:clamp(23px,6.6vw,34px);line-height:1.45}
+ :lang(zh-CN) .wide{display:block}
+ :lang(zh-CN) .authors{font-size:15.5px;line-height:1.9}
+ :lang(zh-CN) .affils span{font-size:12px;margin:0 4px}
+ :lang(zh-CN) .hero{padding-top:28px}
+ :lang(zh-CN) h2{font-size:26px}
+ .dataview .bench-notes div{min-width:0}
+}
+
+.fig-more{width:100%;max-width:790px;margin:8px auto 0;border:0;padding:0;text-align:center}
+.fig-more summary{color:var(--accent);font-size:13px;font-weight:500}
+.fig-more p,.units ol{font-size:14px;line-height:1.6;color:var(--muted)}
+.fig-more .links{justify-content:center}
+@media(max-width:740px){.fig-more{text-align:left}.fig-more .links{justify-content:start}}

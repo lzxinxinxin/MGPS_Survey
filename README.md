@@ -1,82 +1,80 @@
 # Fidelity and Validity in Multimodal Geometric Problem Solving: A Survey
 
-**Zhixin Liu · Guopeng Liu · Songze Li · Qiufeng Wang · Peijie Wang · [Tonghua Su](https://homepage.hit.edu.cn/tonghuasu) (corresponding author) · Cheng-Lin Liu**
+**English** | [简体中文](README.zh-CN.md)　·　[Project page](https://lzxinxinxin.github.io/MGPS_Survey/) · [Manuscript PDF](assets/manuscript.pdf) · [Search papers](https://lzxinxinxin.github.io/MGPS_Survey/#papers) · [Compare solvers](#reported-performance) · [Code and data](#code-and-data-availability) · [Citation](#citation)
 
-[Project page](https://lzxinxinxin.github.io/MGPS_Survey/) · [Paper PDF](assets/manuscript.pdf) · [Code and data](#code-and-data-availability) · [Paper list](REFERENCES.md) · [Bibliography](data/references.bib) · [Benchmarks](#benchmarks) · [Citation](#citation) · [中文维护指南](DEPLOY_ZH.md)
+Zhixin Liu · Guopeng Liu · Songze Li · Qiufeng Wang · Peijie Wang · [Tonghua Su](https://homepage.hit.edu.cn/tonghuasu) (corresponding author) · Cheng-Lin Liu
 
-The **v1.0.0** collection follows the 20-page December 2026 manuscript. Explore its 247 references, trace a score to the paper that reports it, or find a benchmark for a specific geometric reasoning task.
+**Can a proof pass verification and still solve the wrong problem?** A solver can assign a length to the wrong segment and then reason correctly from that premise. It can also reach the right answer through an invalid step. We follow these two risks from diagram reading to evaluation.
 
-## What can a correct answer tell us?
+- **Condition fidelity** asks whether the premises used by the solver faithfully represent the problem statement and diagram.
+- **Deductive validity** asks whether each step follows from those premises and earlier conclusions under the applicable rules.
 
-- **Condition fidelity.** Do the solver’s premises match what the statement and diagram specify?
-- **Deductive validity.** Does each step follow from the available premises and the applicable rules?
+[![Fig. 2. How the survey connects condition extraction, reasoning, adaptation and evaluation](assets/figure-2.webp)](https://lzxinxinxin.github.io/MGPS_Survey/#overview)
 
-A proof checker can accept a deduction from a misread premise. An unjustified step can also lead to a correct answer. We examine how these errors arise and which checks can detect them.
-
-[![Survey organization](assets/figure-2.webp)](https://lzxinxinxin.github.io/MGPS_Survey/#overview)
-
-[Motivation and problem map](assets/figure-1.webp) · [Solver workflows](assets/figure-3.webp) · [Timeline of representative methods](assets/figure-4.webp)
+[Fig. 1 · Motivation](assets/figure-1.webp) · [Fig. 3 · Solver workflows](assets/figure-3.webp) · [Fig. 4 · Timeline of methods](assets/figure-4.webp)
 
 ## Explore the literature
 
-Browse [the searchable collection](https://lzxinxinxin.github.io/MGPS_Survey/#papers) or [all 247 numbered references](REFERENCES.md). Search by citation number, title, author, solver, benchmark, DOI or arXiv ID. The website exports filtered results as CSV or BibTeX.
+The [searchable collection](https://lzxinxinxin.github.io/MGPS_Survey/#papers) preserves all [248 numbered references](REFERENCES.md) in the manuscript. Search by reference number, title, author, method, benchmark, DOI or arXiv ID. Filter by section, year, venue or available resources and export the matching records as CSV or BibTeX. Open a record to find its bibliography entry in the PDF. The website also links each figure and all [six tables](https://lzxinxinxin.github.io/MGPS_Survey/#resources) to the corresponding manuscript pages.
 
-| Manuscript section | Distinct cited references | Coverage |
+| Section | Distinct references | Question |
 | --- | ---: | --- |
-| §2 Condition Extraction and Representation | 29 | Diagram and text parsing, alignment and representations |
-| §3 Geometric Reasoning and Verification | 154 | Symbolic, neural and neuro-symbolic methods |
-| §4 Model Adaptation | 59 | Training data, objectives, schedules and model merging |
-| §5 Evaluation and Failure Attribution | 72 | End-to-end scores, performance comparisons and diagnostic tasks |
+| §2 Condition Extraction and Representation | 29 | How can a solver preserve a condition when matching text and diagram elements? |
+| §3 Geometric Reasoning and Verification | 154 | Which component proposes a step, and what does the solver actually check? |
+| §4 Model Adaptation | 59 | Do gains in solving accuracy carry over to diagram reading? |
+| §5 Evaluation and Failure Attribution | 72 | What evidence distinguishes a misread condition from an invalid deduction? |
 
-These counts overlap. Each reference contributes once to each section where it appears. The collection includes background work and general models. The original search and screening logs were incomplete, so the figures describe this bibliography only. The snapshot date records when this collection was prepared.
+Of the 248 references, 152 date from 2025 or 2026. A reference can appear in several sections. The original search and screening logs are incomplete, so the counts describe only the cited literature, including background studies and general models.
 
-[![References by section and year](assets/plots/mgps-topics-count.svg)](https://lzxinxinxin.github.io/MGPS_Survey/#trends)
+[![Cited references by year and section](assets/plots/mgps-topics-count.svg)](https://lzxinxinxin.github.io/MGPS_Survey/#trends)
 
-[Annual distribution](assets/plots/mgps-years.svg) · [Solver sections](assets/plots/mgps-solvers-count.svg) · [Counts by year](data/statistics.csv) · [Reference metadata](data/references.csv)
+[Annual distribution](assets/plots/mgps-years.svg) · [Solving paradigms](assets/plots/mgps-solvers-count.svg) · [Counts by year](data/statistics.csv) · [Reference metadata](data/references.csv)
 
 ## Reported performance
 
-[Table 5](https://lzxinxinxin.github.io/MGPS_Survey/#performance) · [Extended table](https://lzxinxinxin.github.io/MGPS_Survey/#extended) · [Source notes](data/README.md)
-
-| Comparison | Rows | Reported scores | Benchmarks | Files |
+| Comparison | Rows | Scores | Benchmarks | Files |
 | --- | ---: | ---: | --- | --- |
-| Manuscript Table 5 | 20 | 64 | Geometry3K, GeoQA, PGPS9K, MathVista-GPS | [CSV](data/performance.csv) · [LaTeX](data/performance.tex) |
-| Web supplement | 49 | 175 | The same four plus MathVerse multimodal testmini | [CSV](data/performance_extended.csv) · [LaTeX](data/performance_extended.tex) |
+| [Table 5](https://lzxinxinxin.github.io/MGPS_Survey/#performance) | 19 | 60 | Geometry3K, GeoQA, PGPS9K, MathVista-GPS | [CSV](data/performance.csv) · [LaTeX](data/performance.tex) |
+| [Extended table](https://lzxinxinxin.github.io/MGPS_Survey/#extended) | 49 | 175 | The same four plus MathVerse multimodal testmini | [CSV](data/performance_extended.csv) · [LaTeX](data/performance_extended.tex) |
 
-Table 5 groups general-purpose models, domain-adapted models and neuro-symbolic solvers. The extended table separates proprietary and open-weight general-purpose models from specialized models and solvers. The two tables overlap. Table 5 draws on 12 reporting studies. The reference next to each method identifies the model or solver, while the Source column identifies the study that reported the scores.
+Table 5, *Reported Accuracy (%) of Geometry Solvers Across Benchmarks*, compares seven general-purpose models, five domain-adapted models and seven neuro-symbolic solvers. Each table draws on 12 studies. The tables overlap, and the supplement retains additional configurations such as G-LLaVA-7B.
 
-Use matched test splits, grading protocols and inference budgets when comparing scores. Select a value to inspect available source details. In the extended table, an asterisk marks baselines whose retesting was unconfirmed. A dagger marks percentages incompatible with rounding a single unweighted count at the reported test size.
+**What do the two citations mean?** The method citation for GPT-5.2 links to [OpenAI’s system card [229]](https://lzxinxinxin.github.io/MGPS_Survey/#ref-229). The **Source** column links to [Wang et al. [14]](https://lzxinxinxin.github.io/MGPS_Survey/#ref-14), who report the three scores in their Table 6. Click any score to inspect its source and evaluation setting.
+
+**What can we infer?** In the same study [14], GPT-5.2 scored higher than Qwen3-VL-32B on Geometry3K and PGPS9K but lower on GeoQA. The ranking changes across benchmarks. Differences in problem content and format prevent us from attributing that reversal to language alone. Under the [GeoGen protocol [179]](https://lzxinxinxin.github.io/MGPS_Survey/#ref-179), GeoGen-SFT-7B and InternVL2.5-8B scored 78.0% and 58.1% on GeoQA. [Diagnostic tests](https://lzxinxinxin.github.io/MGPS_Survey/#diagnostic) can help determine whether a gap reflects diagram reading, deduction or both.
+
+Check the split, grading rules and inference budget before comparing results. The [data dictionary](data/README.md) explains the scoring labels and the `*` and `†` flags.
 
 ## Benchmarks
 
-[Browse the benchmark directory](https://lzxinxinxin.github.io/MGPS_Survey/#benchmarks) · [Download all entries](data/benchmarks.csv) · [Diagnostic coverage](data/coverage.csv)
+[Table 4](https://lzxinxinxin.github.io/MGPS_Survey/#benchmarks) lists 23 end-to-end entries. [Table 6](https://lzxinxinxin.github.io/MGPS_Survey/#diagnostic) lists 29 diagnostic entries. GeoLaux appears in both. Check the Sample, Partial and Preview labels before downloading a dataset. Each diagnostic entry contributes once to its specific combination of perception (P), deduction (D) and checking (C).
 
-Table 4 contains 23 end-to-end entries. Table 6 covers 29 diagnostic entries. GeoLaux occurs in both. A blank data URL means the manuscript provided no direct public link. The diagnostic plot groups benchmarks by their exact combination of perception (P), deduction (D) and checking (C).
+[![Diagnostic benchmarks by focus](assets/plots/mgps-diagnostic-coverage.svg)](https://lzxinxinxin.github.io/MGPS_Survey/#trends)
 
-[![Diagnostic benchmarks](assets/plots/mgps-diagnostic-coverage.svg)](https://lzxinxinxin.github.io/MGPS_Survey/#trends)
+[Benchmark directory](data/benchmarks.csv) · [Diagnostic counts](data/coverage.csv)
 
 ## Code and data availability
 
-The [data directory](data/) contains bibliographic records, section assignments, benchmark metadata and performance results transcribed from the cited studies. [Download the tables](https://lzxinxinxin.github.io/MGPS_Survey/#resources) or review the [data dictionary](data/README.md).
+**v1.0.2 · 22 December 2026** · [Downloads](https://lzxinxinxin.github.io/MGPS_Survey/#resources) · [Source data](data/) · [Data dictionary](data/README.md)
 
-The [Python script](tools/build.py) generates the offline catalog, reference list, CSV and BibTeX exports, and descriptive counts from three JSON files. It uses Python 3.9 or later and the standard library. Run these commands at the repository root.
+Open `index.html` or `zh.html` locally after extracting the repository. To rebuild the catalog, bibliography, CSV exports and descriptive counts, run the following commands from the repository root with Python 3.9 or later. Both scripts use the standard library.
 
 ```sh
 python3 tools/build.py
 python3 tools/check.py
 ```
 
-The checker compares the generated files with a fresh build in a temporary directory, validates the paper snapshot and checks local links. Both scripts leave `data/recent.js` unchanged. The website runs directly from `index.html`. The manuscript, LaTeX tables and figure assets are supplied separately from the generated exports. No solver experiments were rerun to create the site.
+The [checker](tools/check.py) compares generated files with a fresh build, checks the manuscript PDF and validates local links. The PDF, figures and LaTeX tables are maintained separately. The scripts process results from cited studies without rerunning the solvers.
 
 ## Updates and corrections
 
-The manuscript snapshot keeps its original reference numbers. Later work appears separately under [Recent advances](https://lzxinxinxin.github.io/MGPS_Survey/#recent) and uses R identifiers. For corrections or additions, please provide the original paper link and, for scores, the reporting paper, table number, test split and grading procedure. See the [release notes](CHANGELOG.md) and [version history](https://github.com/lzxinxinxin/MGPS_Survey/releases).
+[Recent advances](https://lzxinxinxin.github.io/MGPS_Survey/#recent) use independent identifiers such as `R001`. Later additions leave manuscript numbering, tables and statistics unchanged. Open `tools/recent.html` locally, edit the list, download `recent.js` and replace `data/recent.js`. Both Python scripts preserve that file.
 
-Add subsequent publications with the local [editor](tools/recent.html). Download the complete list as `recent.js`, replace `data/recent.js`, and check the list locally before committing. See the [maintenance guide](DEPLOY_ZH.md).
+For [corrections or additions](https://github.com/lzxinxinxin/MGPS_Survey/issues), include a paper link. For a score, also provide the source table, test split and grading protocol. See the [change log](CHANGELOG.md) and [maintenance guide in Chinese](DEPLOY_ZH.md).
 
 ## Citation
 
-[Download the survey citation](citation.bib) · [Download all 247 references](data/references.bib)
+[Survey BibTeX](citation.bib) · [Full bibliography](data/references.bib) · [Contact Tonghua Su](mailto:thsu@hit.edu.cn)
 
 ```bibtex
 @unpublished{liu2026mgps,
@@ -89,8 +87,6 @@ Add subsequent publications with the local [editor](tools/recent.html). Download
 }
 ```
 
-Questions about the manuscript may be directed to [Tonghua Su](mailto:thsu@hit.edu.cn).
-
 ## License
 
-The [MIT License](LICENSE) covers the original website code and Python scripts only. The manuscript, figures, emblem, research data and third-party materials are excluded. See [NOTICE.md](NOTICE.md) for the exact scope.
+The [MIT License](LICENSE) covers only the original website code and Python scripts. The manuscript, illustrations, emblem, bibliography, benchmark and performance data, and third-party materials remain outside its scope. See the [rights notice](NOTICE.md).

@@ -1,6 +1,6 @@
 # Survey references
 
-The 247 entries follow the manuscript numbering. Section numbers indicate where a reference is cited. A paper may appear in several sections. [Search and filter online](https://lzxinxinxin.github.io/MGPS_Survey/#papers) · [BibTeX](data/references.bib) · [CSV](data/references.csv)
+The 248 entries follow the manuscript numbering. Section numbers indicate where a reference is cited. A paper may appear in several sections. [Search and filter online](https://lzxinxinxin.github.io/MGPS_Survey/#papers) · [BibTeX](data/references.bib) · [CSV](data/references.csv)
 
 
 ### References 1–25
@@ -29,7 +29,7 @@ The 247 entries follow the manuscript numbering. Section numbers indicate where 
 | [20] | [GeoLaux: A Benchmark for Evaluating MLLMs' Geometry Performance on Long-Step Problems Requiring Auxiliary Lines](https://doi.org/10.18653/v1/2026.acl-long.1137) | 2026 | Proc. ACL | §1, §5.1, §5.1.3, §5.2, §5.2.2, §6.2 |
 | [21] | [Newclid: A User-Friendly Replacement for AlphaGeometry](https://arxiv.org/abs/2411.11938) | 2024 | arXiv | §1, §3.1.2, §3.4 |
 | [22] | [FGeo-SSS: A Search-Based Symbolic Solver for Human-like Automated Geometric Reasoning](https://doi.org/10.3390/sym16040404) | 2024 | Symmetry | §1, §3.1.1 |
-| [23] | [G-LLaVA: Solving Geometric Problem with Multi-Modal Large Language Model](https://proceedings.iclr.cc/paper_files/paper/2025/hash/09afabe33dc7db66530dea6483b22e5d-Abstract-Conference.html) · [Repository](https://github.com/pipilurj/G-LLaVA) | 2025 | Proc. ICLR | §1, §2, §3.2.1, §3.3.4, §3.4, §4.2, §4.2.1, §4.3.2, §5.1.3 |
+| [23] | [G-LLaVA: Solving Geometric Problem with Multi-Modal Large Language Model](https://proceedings.iclr.cc/paper_files/paper/2025/hash/09afabe33dc7db66530dea6483b22e5d-Abstract-Conference.html) · [Repository](https://github.com/pipilurj/G-LLaVA) | 2025 | Proc. ICLR | §1, §2, §3.2.1, §3.3.4, §3.4, §4.2, §4.2.1, §4.3.2 |
 | [24] | [Math-LLaVA: Bootstrapping Mathematical Reasoning for Multimodal Large Language Models](https://doi.org/10.18653/v1/2024.findings-emnlp.268) | 2024 | Findings EMNLP | §1 |
 | [25] | [Integrating Visual Interpretation and Linguistic Reasoning for Geometric Problem Solving](https://openaccess.thecvf.com/content/ICCV2025/papers/Guo_Integrating_Visual_Interpretation_and_Linguistic_Reasoning_for_Geometric_Problem_Solving_ICCV_2025_paper.pdf) | 2025 | Proc. ICCV | §1, §3.2.2, §3.4, §4.3.2 |
 
@@ -273,29 +273,30 @@ The 247 entries follow the manuscript numbering. Section numbers indicate where 
 | [224] | [GPT-4V(ision) System Card](https://openai.com/index/gpt-4v-system-card/) | 2023 | OpenAI | §5.1.3 |
 | [225] | [GPT-4o System Card](https://openai.com/index/gpt-4o-system-card/) | 2024 | OpenAI | §5.1.3 |
 
-### References 226–247
+### References 226–248
 
 | Ref. | Title | Year | Venue | Sections |
 | ---: | --- | ---: | --- | --- |
 | [226] | [Expanding Performance Boundaries of Open-Source Multimodal Models with Model, Data, and Test-Time Scaling](https://doi.org/10.48550/arXiv.2412.05271) | 2024 | arXiv | §5.1.3 |
 | [227] | [Qwen2.5-VL Technical Report](https://doi.org/10.48550/arXiv.2502.13923) | 2025 | arXiv | §5.1.3 |
 | [228] | [Qwen3-VL Technical Report](https://doi.org/10.48550/arXiv.2511.21631) | 2025 | arXiv | §5.1.3 |
-| [229] | [VisOnlyQA: Large Vision Language Models Still Struggle with Visual Perception of Geometric Information](https://arxiv.org/abs/2412.00947) | 2025 | Proc. Conf. Lang. Model. | §5.2, §5.2.1 |
-| [230] | [Euclid: Supercharging Multimodal LLMs with Synthetic High-Fidelity Visual Descriptions](https://arxiv.org/abs/2412.08737) | 2024 | arXiv | §5.2 |
-| [231] | [GePBench: Evaluating Fundamental Geometric Perception for Multimodal Large Language Models](https://arxiv.org/abs/2412.21036) | 2026 | Proc. ICML | §5.2 |
-| [232] | [Math Blind: Failures in Diagram Understanding Undermine Reasoning in MLLMs](https://proceedings.iclr.cc/paper_files/paper/2026/hash/c9d9659d1d960b53e8121469ef1f2df5-Abstract-Conference.html) | 2026 | Proc. ICLR | §5.2 |
-| [233] | [Forgotten Polygons: Multimodal Large Language Models are Shape-Blind](https://doi.org/10.18653/v1/2025.findings-acl.620) | 2025 | Findings ACL | §5.2, §5.2.1 |
-| [234] | [NoReGeo: Non-Reasoning Geometry Benchmark](https://doi.org/10.1609/aaai.v40i23.38960) | 2026 | Proc. AAAI | §5.2, §5.2.1, §6.1 |
-| [235] | [Are VLMs Seeing or Just Saying? Uncovering the Illusion of Visual Re-examination](https://arxiv.org/abs/2605.15864) | 2026 | Proc. ICML | §5.2, §5.2.1, §6.1 |
-| [236] | [Explain with Visual Keypoints Like a Real Mentor! A Benchmark for Multimodal Solution Explanation](https://doi.org/10.1609/aaai.v40i38.40544) | 2026 | Proc. AAAI | §5.2 |
-| [237] | [We-Math: Does Your Large Multimodal Model Achieve Human-like Mathematical Reasoning?](https://doi.org/10.18653/v1/2025.acl-long.983) | 2025 | Proc. ACL | §5.2, §5.2.2 |
-| [238] | [VisAidMath: Benchmarking Visual-Aided Mathematical Reasoning](https://doi.org/10.18653/v1/2026.acl-long.1719) | 2026 | Proc. ACL | §5.2, §5.2.2 |
-| [239] | [MATP-BENCH: Can MLLM Be a Good Automated Theorem Prover for Multimodal Problems?](https://arxiv.org/abs/2506.06034) | 2025 | arXiv | §5.2, §5.2.2 |
-| [240] | [MM-MATH: Advancing Multimodal Math Evaluation with Process Evaluation and Fine-grained Classification](https://doi.org/10.18653/v1/2024.findings-emnlp.73) | 2024 | Findings EMNLP | §5.2 |
-| [241] | [Is Your Model Really a Good Math Reasoner? Evaluating Mathematical Reasoning with Checklist](https://proceedings.iclr.cc/paper_files/paper/2025/hash/54d2d38a56a74387d5916ee40e462295-Abstract-Conference.html) | 2025 | Proc. ICLR | §5.2, §5.2.3, §6.4 |
-| [242] | [ErrorRadar: Benchmarking Complex Mathematical Reasoning of Multimodal Large Language Models Via Error Detection](https://doi.org/10.18653/v1/2026.findings-acl.1217) | 2026 | Findings ACL | §5.2, §5.2.3 |
-| [243] | [ProcessBench: Identifying Process Errors in Mathematical Reasoning](https://doi.org/10.18653/v1/2025.acl-long.50) | 2025 | Proc. ACL | §5.2, §5.2.3, §6.4 |
-| [244] | [PRMBench: A Fine-grained and Challenging Benchmark for Process-Level Reward Models](https://doi.org/10.18653/v1/2025.acl-long.1230) | 2025 | Proc. ACL | §5.2 |
-| [245] | [Reliable Fine-Grained Evaluation of Natural Language Math Proofs](https://proceedings.iclr.cc/paper_files/paper/2026/hash/764d4fc73ab69289b1e10f15089274f3-Abstract-Conference.html) | 2026 | Proc. ICLR | §5.2, §5.2.3, §6.4 |
-| [246] | [GeoBench: Rethinking Multimodal Geometric Problem-Solving via Hierarchical Evaluation](https://proceedings.iclr.cc/paper_files/paper/2026/hash/0c1e94af650f5c74b1f3da467c2308c2-Abstract-Conference.html) | 2026 | Proc. ICLR | §5.2 |
-| [247] | [A Rocq-Based Formalization of Hilbert's Geometry: Building a Reusable Foundation for 3D Perpendicularity Theory and Verification](https://doi.org/10.3390/mca31010025) | 2026 | Math. Comput. Appl. | §6.2 |
+| [229] | [Update to GPT-5 System Card: GPT-5.2](https://openai.com/index/gpt-5-system-card-update-gpt-5-2/) | 2025 | OpenAI | §5.1.3 |
+| [230] | [VisOnlyQA: Large Vision Language Models Still Struggle with Visual Perception of Geometric Information](https://arxiv.org/abs/2412.00947) | 2025 | Proc. Conf. Lang. Model. | §5.2, §5.2.1 |
+| [231] | [Euclid: Supercharging Multimodal LLMs with Synthetic High-Fidelity Visual Descriptions](https://arxiv.org/abs/2412.08737) | 2024 | arXiv | §5.2 |
+| [232] | [GePBench: Evaluating Fundamental Geometric Perception for Multimodal Large Language Models](https://arxiv.org/abs/2412.21036) | 2026 | Proc. ICML | §5.2 |
+| [233] | [Math Blind: Failures in Diagram Understanding Undermine Reasoning in MLLMs](https://proceedings.iclr.cc/paper_files/paper/2026/hash/c9d9659d1d960b53e8121469ef1f2df5-Abstract-Conference.html) | 2026 | Proc. ICLR | §5.2 |
+| [234] | [Forgotten Polygons: Multimodal Large Language Models are Shape-Blind](https://doi.org/10.18653/v1/2025.findings-acl.620) | 2025 | Findings ACL | §5.2, §5.2.1 |
+| [235] | [NoReGeo: Non-Reasoning Geometry Benchmark](https://doi.org/10.1609/aaai.v40i23.38960) | 2026 | Proc. AAAI | §5.2, §5.2.1, §6.1 |
+| [236] | [Are VLMs Seeing or Just Saying? Uncovering the Illusion of Visual Re-examination](https://arxiv.org/abs/2605.15864) | 2026 | Proc. ICML | §5.2, §5.2.1, §6.1 |
+| [237] | [Explain with Visual Keypoints Like a Real Mentor! A Benchmark for Multimodal Solution Explanation](https://doi.org/10.1609/aaai.v40i38.40544) | 2026 | Proc. AAAI | §5.2 |
+| [238] | [We-Math: Does Your Large Multimodal Model Achieve Human-like Mathematical Reasoning?](https://doi.org/10.18653/v1/2025.acl-long.983) | 2025 | Proc. ACL | §5.2, §5.2.2 |
+| [239] | [VisAidMath: Benchmarking Visual-Aided Mathematical Reasoning](https://doi.org/10.18653/v1/2026.acl-long.1719) | 2026 | Proc. ACL | §5.2, §5.2.2 |
+| [240] | [MATP-BENCH: Can MLLM Be a Good Automated Theorem Prover for Multimodal Problems?](https://arxiv.org/abs/2506.06034) | 2025 | arXiv | §5.2, §5.2.2 |
+| [241] | [MM-MATH: Advancing Multimodal Math Evaluation with Process Evaluation and Fine-grained Classification](https://doi.org/10.18653/v1/2024.findings-emnlp.73) | 2024 | Findings EMNLP | §5.2 |
+| [242] | [Is Your Model Really a Good Math Reasoner? Evaluating Mathematical Reasoning with Checklist](https://proceedings.iclr.cc/paper_files/paper/2025/hash/54d2d38a56a74387d5916ee40e462295-Abstract-Conference.html) | 2025 | Proc. ICLR | §5.2, §5.2.3, §6.4 |
+| [243] | [ErrorRadar: Benchmarking Complex Mathematical Reasoning of Multimodal Large Language Models Via Error Detection](https://doi.org/10.18653/v1/2026.findings-acl.1217) | 2026 | Findings ACL | §5.2, §5.2.3 |
+| [244] | [ProcessBench: Identifying Process Errors in Mathematical Reasoning](https://doi.org/10.18653/v1/2025.acl-long.50) | 2025 | Proc. ACL | §5.2, §5.2.3, §6.4 |
+| [245] | [PRMBench: A Fine-grained and Challenging Benchmark for Process-Level Reward Models](https://doi.org/10.18653/v1/2025.acl-long.1230) | 2025 | Proc. ACL | §5.2 |
+| [246] | [Reliable Fine-Grained Evaluation of Natural Language Math Proofs](https://proceedings.iclr.cc/paper_files/paper/2026/hash/764d4fc73ab69289b1e10f15089274f3-Abstract-Conference.html) | 2026 | Proc. ICLR | §5.2, §5.2.3, §6.4 |
+| [247] | [GeoBench: Rethinking Multimodal Geometric Problem-Solving via Hierarchical Evaluation](https://proceedings.iclr.cc/paper_files/paper/2026/hash/0c1e94af650f5c74b1f3da467c2308c2-Abstract-Conference.html) | 2026 | Proc. ICLR | §5.2 |
+| [248] | [A Rocq-Based Formalization of Hilbert's Geometry: Building a Reusable Foundation for 3D Perpendicularity Theory and Verification](https://doi.org/10.3390/mca31010025) | 2026 | Math. Comput. Appl. | §6.2 |

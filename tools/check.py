@@ -1,4 +1,4 @@
-"""Offline checks for the v1.0.0 paper snapshot, run with Python 3.9+."""
+"""Offline checks for the v1.0.2 paper snapshot, run with Python 3.9+."""
 
 from collections import Counter
 from hashlib import sha256
@@ -15,7 +15,7 @@ from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = "https://lzxinxinxin.github.io/MGPS_Survey/"
 REPO = "https://github.com/lzxinxinxin/MGPS_Survey"
-PDF_SHA = "4e5d6e393ed00176c65e9bf0cd0195524a93ecb2a78f4579b9ef7eb73bcd3e0c"
+PDF_SHA = "2598ae8721f1acdc911f735c1a746029b5d11729939f5bac3df357aaf955cf71"
 EXPORTS = ["REFERENCES.md"] + [
     f"data/{name}" for name in (
         "references.csv", "references.bib", "benchmarks.csv", "statistics.csv",
@@ -65,7 +65,7 @@ class Links(HTMLParser):
 
 def verify_links():
     pages = {}
-    for name in ("index.html", "tools/recent.html"):
+    for name in ("index.html", "zh.html", "tools/recent.html"):
         page = Links()
         page.feed(read(name))
         pages[(ROOT / name).resolve()] = page
@@ -79,15 +79,15 @@ def verify_links():
             if u.fragment and dest in pages:
                 check(u.fragment in pages[dest].ids or u.fragment in {"extended", "diagnostic", "recent"}
                       or re.fullmatch(r"ref-\d+", u.fragment), f"Missing section {url}")
-    for name in ("README.md", "DEPLOY_ZH.md", "data/README.md", "NOTICE.md", "REFERENCES.md"):
+    for name in ("README.md", "README.zh-CN.md", "DEPLOY_ZH.md", "data/README.md", "data/README.zh-CN.md", "NOTICE.md", "REFERENCES.md"):
         for url in re.findall(r"\]\(([^)\s]+)\)", read(name)):
             part = urlsplit(url)
             if not part.scheme and part.path:
                 check(((ROOT / name).parent / unquote(part.path)).exists(), f"{name} links to {url}")
-    for name in ("README.md", "index.html", "CITATION.cff"):
+    for name in ("README.md", "README.zh-CN.md", "index.html", "zh.html", "CITATION.cff"):
         check(PAGES in read(name) and REPO in read(name), "Check canonical links in " + name)
     check(REPO in read("config.js") and PAGES in read("tools/build.py"), "Wrong project configuration")
-    for name in ("README.md", "index.html"):
+    for name in ("README.md", "index.html", "zh.html", "README.zh-CN.md"):
         check(read("citation.bib").strip() in read(name), "Citation differs in " + name)
     old_slug = "-" + "mgps-survey"
     for p in ROOT.rglob("*"):
@@ -140,15 +140,34 @@ def main():
     refs = json.loads(read("data/references.json"))
     tables = json.loads(read("data/tables.json"))
     refmap = {r["id"]: r for r in refs}
-    check(list(refmap) == list(range(1, 248)) and len(refs) == 247, "Manuscript numbering changed")
-    check(len({r["key"] for r in refs}) == 247, "Duplicate citation key")
+    idx = json.loads(read("pdf-pages.js").split("window.MGPS_PAGES = ",1)[1].strip().rstrip(";"))
+    check(set(idx["refs"]) == {r["key"] for r in refs}, "PDF reference key mismatch")
+    check(all(16 <= page <= 20 for page in idx["refs"].values()), "Reference page out of range")
+    for lang, target in [("index.html", "zh.html"), ("zh.html","index.html")]:
+        page = read(lang)
+        check('href="' + target + '"' in page, "Missing language switch")
+        for what, pages in [("figs", [1,3,5,7]), ("tabs", [2,8,10,11,12,14])]:
+            check(pages == idx[what], "Incorrect PDF page map")
+            for num in pages:
+                check(f'#page={num}"' in page, f"Missing PDF page {num} on {lang}")
+    for row in tables["benchmarks"]:
+        check(bool(row["accessLabel"]) == bool(row["url"]), "Data label mismatch " + row["name"])
+        check(row["ref"] in refmap, "Unknown benchmark reference")
+    for record in refs:
+        for key in ("url","code"):
+            link=record[key]
+            if link:
+                parsed=urlsplit(link)
+                check(parsed.scheme == "https" and parsed.hostname and not re.search(r"[\s<>]",link), "Malformed link for " + record["key"])
+    check(list(refmap) == list(range(1, 249)) and len(refs) == 248, "Manuscript numbering changed")
+    check(len({r["key"] for r in refs}) == 248, "Duplicate citation key")
     check(all(r["url"].startswith("https://") for r in refs), "Incomplete reference link")
     counts = [sum(any(s.split(".")[0] == k for s in r["sections"]) for r in refs) for k in "2345"]
     check(counts == [29, 154, 59, 72], "Check section counts")
-    check(sum(r["year"] in (2025, 2026) for r in refs) == 151, "Check publication years")
+    check(sum(r["year"] in (2025, 2026) for r in refs) == 152, "Check publication years")
     check(Counter(b["kind"] for b in tables["benchmarks"]) == {"End-to-end": 23, "Diagnostic": 29},
           "Review benchmark data")
-    for kind, rows, total, name in [("main", 20, 64, "performance"), ("extended", 49, 175, "performance_extended")]:
+    for kind, rows, total, name in [("main", 19, 60, "performance"), ("extended", 49, 175, "performance_extended")]:
         t = tables[kind]
         check(len(t) == rows and sum(v is not None for r in t for v in r["scores"]) == total,
               "Unexpected dimensions in " + kind)
@@ -169,6 +188,25 @@ def main():
                 num = re.match(r"\d+(?:\.\d+)?", cell)
                 check((val is None and cell == r"\textendash") or (num and float(num[0]) == val),
                       "Check LaTeX score " + row["name"] + " column " + str(idx + 1))
+    check(refmap[229]['key'] == 'openai2025gpt52' and refmap[14]['key'] == 'cn027',
+          "GPT-5.2 model/source citation changed")
+    check(refmap[230]['key'] == 'cn201' and refmap[247]['key'] == 'cn214',
+          "Check the renumbered diagnostic citations")
+    check(sum(r['year'] == 2025 for r in refs) == 65 and sum(r['year'] == 2026 for r in refs) == 87,
+          "Check the annual counts")
+    for mode in ['main', 'extended']:
+        gpt = [r for r in tables[mode] if r['name'] == 'GPT-5.2']
+        check(len(gpt) == 1 and gpt[0]['method'] == 229 and gpt[0]['source'] == 14
+              and gpt[0]['scores'][:4] == [84.5,55.3,78.1,None], 'GPT-5.2 score mismatch')
+        check(any(r['name'] == 'G-LLaVA-7B' for r in tables[mode]) == (mode=='extended'),
+              'G-LLaVA-7B belongs in the supplement only')
+    check('Reported Accuracy (\\%) of Geometry Solvers Across Benchmarks' in read('data/performance.tex'),
+          "Wrong Table 5 caption")
+    for page in ('index.html','zh.html'):
+        text = read(page)
+        for marker in ('248','61.3%', '1.0.2', '#ref-229', '#ref-14', '· 19', '· 49'):
+            check(marker in text, 'Check '+marker+' in '+page)
+        check('GPT-5.2-1211' not in text, 'Remove the dated model suffix')
     n = check_recent(refs)
     print(f"OK: manuscript, authors' citation, local links and exports. {n} independent recent papers.")
     print("External server availability and original solver experiments are outside this check.")

@@ -22,6 +22,16 @@
         <img class="figure-dialog__image" alt="" draggable="false">
       </div>
     </div>`;
+  if (document.documentElement.lang === 'zh-CN') {
+    const labels = {out:'缩小', in:'放大', fit:'适应窗口', close:'关闭图片'};
+    for(const button of dialog.querySelectorAll('[data-action]')){
+      const label=labels[button.dataset.action];
+      button.setAttribute('aria-label',label);
+      button.title=label;
+      if(button.dataset.action==='fit') button.textContent='适应';
+    }
+    dialog.querySelector('[role=region]').setAttribute('aria-label','放大后的图片可拖动或滚动查看。');
+  }
   document.body.append(dialog);
 
   const title = dialog.querySelector('h2');

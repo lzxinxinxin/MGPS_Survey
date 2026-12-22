@@ -425,7 +425,9 @@
     "url": "https://doi.org/10.18653/v1/2026.acl-long.991",
     "urlSource": "Manuscript",
     "code": "",
-    "aliases": [],
+    "aliases": [
+      "HAGeo"
+    ],
     "sections": [
       "1",
       "3.1.1",
@@ -521,8 +523,7 @@
       "3.4",
       "4.2",
       "4.2.1",
-      "4.3.2",
-      "5.1.3"
+      "4.3.2"
     ],
     "bib": "@inproceedings{cn019,\n  author = {Gao, Jiahui and Pi, Renjie and Zhang, Jipeng and Ye, Jiacheng and Zhong, Wanjun and Wang, Yufei and Hong, Lanqing and Han, Jianhua and Xu, Hang and Li, Zhenguo and Kong, Lingpeng},\n  title = {{G-LLaVA}: Solving Geometric Problem with Multi-Modal Large Language Model},\n  booktitle = {Proc. ICLR},\n  year = {2025},\n}"
   },
@@ -1559,7 +1560,9 @@
     "url": "https://arxiv.org/abs/2404.06405",
     "urlSource": "Earlier survey website",
     "code": "",
-    "aliases": [],
+    "aliases": [
+      "Wu&DD+AR"
+    ],
     "sections": [
       "3.1.2"
     ],
@@ -1937,7 +1940,9 @@
     "url": "https://doi.org/10.4204/EPTCS.398.14",
     "urlSource": "Manuscript",
     "code": "",
-    "aliases": [],
+    "aliases": [
+      "GeoGebra Discovery"
+    ],
     "sections": [
       "3.1.2"
     ],
@@ -2367,7 +2372,9 @@
     "url": "https://arxiv.org/abs/2611.30617",
     "urlSource": "Earlier survey website",
     "code": "",
-    "aliases": [],
+    "aliases": [
+      "AuxCA"
+    ],
     "sections": [
       "3.2.1"
     ],
@@ -2461,7 +2468,9 @@
     "url": "https://doi.org/10.1109/icassp49660.2025.10889286",
     "urlSource": "Manuscript",
     "code": "",
-    "aliases": [],
+    "aliases": [
+      "DFE-GPS"
+    ],
     "sections": [
       "3.2.2"
     ],
@@ -2683,7 +2692,9 @@
     "url": "https://arxiv.org/abs/2603.01070",
     "urlSource": "Earlier survey website",
     "code": "",
-    "aliases": [],
+    "aliases": [
+      "Faire"
+    ],
     "sections": [
       "3.2.2"
     ],
@@ -3028,7 +3039,9 @@
     "url": "https://doi.org/10.1145/3664647.3681484",
     "urlSource": "Manuscript",
     "code": "",
-    "aliases": [],
+    "aliases": [
+      "RaE"
+    ],
     "sections": [
       "3.3.2"
     ],
@@ -3128,7 +3141,9 @@
     "url": "https://doi.org/10.24963/ijcai.2024/725",
     "urlSource": "Manuscript",
     "code": "",
-    "aliases": [],
+    "aliases": [
+      "DualGeoSolver"
+    ],
     "sections": [
       "3.3.2"
     ],
@@ -3165,7 +3180,9 @@
     "url": "https://arxiv.org/abs/2604.00890",
     "urlSource": "Manuscript",
     "code": "",
-    "aliases": [],
+    "aliases": [
+      "MARS-GPS"
+    ],
     "sections": [
       "3.3.2"
     ],
@@ -3185,7 +3202,8 @@
     "code": "",
     "aliases": [
       "MTS-All",
-      "PA on MTS-All"
+      "PA on MTS-All",
+      "MTS"
     ],
     "sections": [
       "3.3.2",
@@ -3326,7 +3344,9 @@
     "url": "https://arxiv.org/abs/2603.04852",
     "urlSource": "Earlier survey website",
     "code": "",
-    "aliases": [],
+    "aliases": [
+      "Pri-TPG"
+    ],
     "sections": [
       "3.3.3"
     ],
@@ -3385,7 +3405,9 @@
     "url": "https://arxiv.org/abs/2408.10592",
     "urlSource": "Manuscript",
     "code": "",
-    "aliases": [],
+    "aliases": [
+      "HGR"
+    ],
     "sections": [
       "3.3.3"
     ],
@@ -3439,7 +3461,9 @@
     "url": "https://doi.org/10.3390/sym18040592",
     "urlSource": "Manuscript",
     "code": "",
-    "aliases": [],
+    "aliases": [
+      "FGeo-NSS"
+    ],
     "sections": [
       "3.3.3"
     ],
@@ -3457,7 +3481,9 @@
     "url": "https://neurips.cc/virtual/2026/poster/148892",
     "urlSource": "Earlier survey website",
     "code": "",
-    "aliases": [],
+    "aliases": [
+      "RAVS"
+    ],
     "sections": [
       "3.3.3"
     ],
@@ -3551,7 +3577,9 @@
     "url": "https://doi.org/10.1038/s42256-025-01164-x",
     "urlSource": "Manuscript",
     "code": "",
-    "aliases": [],
+    "aliases": [
+      "TongGeometry"
+    ],
     "sections": [
       "3.3.3"
     ],
@@ -4594,6 +4622,26 @@
   },
   {
     "id": 229,
+    "key": "openai2025gpt52",
+    "title": "Update to GPT-5 System Card: GPT-5.2",
+    "authors": "OpenAI",
+    "year": 2025,
+    "venue": "OpenAI",
+    "doi": "",
+    "arxiv": "",
+    "url": "https://openai.com/index/gpt-5-system-card-update-gpt-5-2/",
+    "urlSource": "OpenAI",
+    "code": "",
+    "aliases": [
+      "GPT-5.2"
+    ],
+    "sections": [
+      "5.1.3"
+    ],
+    "bib": "@misc{openai2025gpt52,\n  author = {{OpenAI}},\n  title  = {Update to {GPT-5} System Card: {GPT-5.2}},\n  year   = {2025}\n}"
+  },
+  {
+    "id": 230,
     "key": "cn201",
     "title": "VisOnlyQA: Large Vision Language Models Still Struggle with Visual Perception of Geometric Information",
     "authors": "Ryo Kamoi, Yusen Zhang, Sarkar Snigdha Sarathi Das, Ranran Haoran Zhang, Rui Zhang",
@@ -4614,7 +4662,7 @@
     "bib": "@inproceedings{cn201,\n  author = {Ryo Kamoi and Yusen Zhang and Sarkar Snigdha Sarathi Das and Ranran Haoran Zhang and Rui Zhang},\n  title = {{VisOnlyQA}: Large Vision Language Models Still Struggle with Visual Perception of Geometric Information},\n  booktitle = {Proc. Conf. Lang. Model.},\n  year = {2025}\n}"
   },
   {
-    "id": 230,
+    "id": 231,
     "key": "cn026",
     "title": "Euclid: Supercharging Multimodal LLMs with Synthetic High-Fidelity Visual Descriptions",
     "authors": "Jiarui Zhang, Ollie Liu, Tianyu Yu, Jinyi Hu, Willie Neiswanger",
@@ -4634,7 +4682,7 @@
     "bib": "@misc{cn026,\n  author = {Zhang, Jiarui and Liu, Ollie and Yu, Tianyu and Hu, Jinyi and Neiswanger, Willie},\n  title = {{Euclid}: Supercharging Multimodal {LLMs} with Synthetic High-Fidelity Visual Descriptions},\n  eprint = {2412.08737},\n  archiveprefix = {arXiv},\n  year = {2024},\n  note = {arXiv:2412.08737},\n}"
   },
   {
-    "id": 231,
+    "id": 232,
     "key": "cn200",
     "title": "GePBench: Evaluating Fundamental Geometric Perception for Multimodal Large Language Models",
     "authors": "Shangyu Xing, Changhao Xiang, Xinyu Liu, Zhangtai Wu, Zhen Wu, Yifan Yue, Yuteng Han, Fei Zhao, Xinyu Dai",
@@ -4654,7 +4702,7 @@
     "bib": "@inproceedings{cn200,\n  author = {Shangyu Xing and Changhao Xiang and Xinyu Liu and Zhangtai Wu and Zhen Wu and Yifan Yue and Yuteng Han and Fei Zhao and Xinyu Dai},\n  title = {{GePBench}: Evaluating Fundamental Geometric Perception for Multimodal Large Language Models},\n  booktitle = {Proc. ICML},\n  pages = {140106--140132},\n  year = {2026}\n}"
   },
   {
-    "id": 232,
+    "id": 233,
     "key": "cn206",
     "title": "Math Blind: Failures in Diagram Understanding Undermine Reasoning in MLLMs",
     "authors": "Yanpeng Sun, Shan Zhang, Wei Tang, Aotian Chen, Piotr Koniusz, Kai Zou, Yuan Xue, Anton Hengel",
@@ -4674,7 +4722,7 @@
     "bib": "@inproceedings{cn206,\n  author = {Sun, Yanpeng and Zhang, Shan and Tang, Wei and Chen, Aotian and Koniusz, Piotr and Zou, Kai and Xue, Yuan and Hengel, Anton},\n  title = {{Math Blind}: Failures in Diagram Understanding Undermine Reasoning in {MLLMs}},\n  booktitle = {Proc. ICLR},\n  year = {2026},\n}"
   },
   {
-    "id": 233,
+    "id": 234,
     "key": "cn204",
     "title": "Forgotten Polygons: Multimodal Large Language Models are Shape-Blind",
     "authors": "William Rudman, Michal Golovanevsky, Amir Bar, Vedant Palit, Yann LeCun, Carsten Eickhoff, Ritambhara Singh",
@@ -4695,7 +4743,7 @@
     "bib": "@inproceedings{cn204,\n  author = {Rudman, William and Golovanevsky, Michal and Bar, Amir and Palit, Vedant and LeCun, Yann and Eickhoff, Carsten and Singh, Ritambhara},\n  title = {{Forgotten Polygons}: Multimodal Large Language Models are Shape-Blind},\n  booktitle = {Findings ACL},\n  pages = {11983--11998},\n  year = {2025},\n  doi = {10.18653/v1/2025.findings-acl.620},\n}"
   },
   {
-    "id": 234,
+    "id": 235,
     "key": "cn205",
     "title": "NoReGeo: Non-Reasoning Geometry Benchmark",
     "authors": "Irina Abdullaeva, Anton Vasiliuk, Elizaveta Goncharova, Temurbek Rahmatullaev, Ivan Zagorulko, Maxim Kurkin, Andrey Kuznetsov",
@@ -4717,7 +4765,7 @@
     "bib": "@inproceedings{cn205,\n  author = {Abdullaeva, Irina and Vasiliuk, Anton and Goncharova, Elizaveta and Rahmatullaev, Temurbek and Zagorulko, Ivan and Kurkin, Maxim and Kuznetsov, Andrey},\n  title = {{NoReGeo}: Non-Reasoning Geometry Benchmark},\n  booktitle = {Proc. AAAI},\n  pages = {18901--18909},\n  year = {2026},\n  doi = {10.1609/aaai.v40i23.38960},\n}"
   },
   {
-    "id": 235,
+    "id": 236,
     "key": "cn207",
     "title": "Are VLMs Seeing or Just Saying? Uncovering the Illusion of Visual Re-examination",
     "authors": "Chufan Shi, Cheng Yang, Yaokang Wu, Linghao Jin, Bo Shui, Taylor Berg-Kirkpatrick, Xuezhe Ma",
@@ -4741,7 +4789,7 @@
     "bib": "@inproceedings{cn207,\n  author = {Chufan Shi and Cheng Yang and Yaokang Wu and Linghao Jin and Bo Shui and Taylor Berg-Kirkpatrick and Xuezhe Ma},\n  title = {Are {VLMs} Seeing or Just Saying? {Uncovering} the Illusion of Visual Re-examination},\n  booktitle = {Proc. ICML},\n  pages = {112359--112385},\n  year = {2026}\n}"
   },
   {
-    "id": 236,
+    "id": 237,
     "key": "cn219",
     "title": "Explain with Visual Keypoints Like a Real Mentor! A Benchmark for Multimodal Solution Explanation",
     "authors": "Jaewoo Park, Jungyang Park, Dongju Jang, Jiwan Chung, Byungwoo Yoo, Jaewoo Shin, Seonjoon Park, Taehyeong Kim, Youngjae Yu",
@@ -4762,7 +4810,7 @@
     "bib": "@inproceedings{cn219,\n  author = {Park, Jaewoo and Park, Jungyang and Jang, Dongju and Chung, Jiwan and Yoo, Byungwoo and Shin, Jaewoo and Park, Seonjoon and Kim, Taehyeong and Yu, Youngjae},\n  title = {Explain with Visual Keypoints Like a Real Mentor! {A} Benchmark for Multimodal Solution Explanation},\n  booktitle = {Proc. AAAI},\n  pages = {32664--32672},\n  year = {2026},\n  doi = {10.1609/aaai.v40i38.40544},\n}"
   },
   {
-    "id": 237,
+    "id": 238,
     "key": "cn212",
     "title": "We-Math: Does Your Large Multimodal Model Achieve Human-like Mathematical Reasoning?",
     "authors": "Runqi Qiao, Qiuna Tan, Guanting Dong, Minhui Wu, Chong Sun, Xiaoshuai Song, Jiapeng Wang, Zhuoma GongQue, Shanglin Lei, YiFan Zhang, Zhe Wei, Miaoxuan Zhang, Runfeng Qiao, Xiao Zong, Yida Xu, Peiqing Yang, Zhimin Bao, Muxi Diao, Chen Li, Honggang Zhang",
@@ -4783,7 +4831,7 @@
     "bib": "@inproceedings{cn212,\n  author = {Qiao, Runqi and Tan, Qiuna and Dong, Guanting and Wu, Minhui and Sun, Chong and Song, Xiaoshuai and Wang, Jiapeng and GongQue, Zhuoma and Lei, Shanglin and Zhang, YiFan and Wei, Zhe and Zhang, Miaoxuan and Qiao, Runfeng and Zong, Xiao and Xu, Yida and Yang, Peiqing and Bao, Zhimin and Diao, Muxi and Li, Chen and Zhang, Honggang},\n  title = {{We-Math}: Does Your Large Multimodal Model Achieve Human-like Mathematical Reasoning?},\n  booktitle = {Proc. ACL},\n  pages = {20023--20070},\n  year = {2025},\n  doi = {10.18653/v1/2025.acl-long.983},\n}"
   },
   {
-    "id": 238,
+    "id": 239,
     "key": "cn199",
     "title": "VisAidMath: Benchmarking Visual-Aided Mathematical Reasoning",
     "authors": "Jingkun Ma, Runzhe Zhan, Yang Li, Di Sun, Hou Pong Chan, Lidia S. Chao, Derek F. Wong",
@@ -4804,7 +4852,7 @@
     "bib": "@inproceedings{cn199,\n  author = {Ma, Jingkun and Zhan, Runzhe and Li, Yang and Sun, Di and Chan, Hou Pong and Chao, Lidia S. and Wong, Derek F.},\n  title = {{VisAidMath}: Benchmarking Visual-Aided Mathematical Reasoning},\n  booktitle = {Proc. ACL},\n  pages = {37057--37103},\n  year = {2026},\n  doi = {10.18653/v1/2026.acl-long.1719},\n}"
   },
   {
-    "id": 239,
+    "id": 240,
     "key": "cn187",
     "title": "MATP-BENCH: Can MLLM Be a Good Automated Theorem Prover for Multimodal Problems?",
     "authors": "Zhitao He, Zongwei Lyu, Dazhong Chen, Dadi Guo, Yi R. Fung",
@@ -4825,7 +4873,7 @@
     "bib": "@misc{cn187,\n  author = {He, Zhitao and Lyu, Zongwei and Chen, Dazhong and Guo, Dadi and Fung, Yi R.},\n  title = {{MATP-BENCH}: Can {MLLM} Be a Good Automated Theorem Prover for Multimodal Problems?},\n  eprint = {2506.06034},\n  archiveprefix = {arXiv},\n  year = {2025},\n  note = {arXiv:2506.06034},\n}"
   },
   {
-    "id": 240,
+    "id": 241,
     "key": "cn221",
     "title": "MM-MATH: Advancing Multimodal Math Evaluation with Process Evaluation and Fine-grained Classification",
     "authors": "Kai Sun, Yushi Bai, Ji Qi, Lei Hou, Juanzi Li",
@@ -4845,7 +4893,7 @@
     "bib": "@inproceedings{cn221,\n  author = {Sun, Kai and Bai, Yushi and Qi, Ji and Hou, Lei and Li, Juanzi},\n  title = {{MM-MATH}: Advancing Multimodal Math Evaluation with Process Evaluation and Fine-grained Classification},\n  booktitle = {Findings EMNLP},\n  pages = {1358--1375},\n  year = {2024},\n  doi = {10.18653/v1/2024.findings-emnlp.73},\n}"
   },
   {
-    "id": 241,
+    "id": 242,
     "key": "cn210",
     "title": "Is Your Model Really a Good Math Reasoner? Evaluating Mathematical Reasoning with Checklist",
     "authors": "Zihao Zhou, Shudong Liu, Maizhen Ning, Wei Liu, Jindong Wang, Derek Wong, Xiaowei Huang, Qiufeng Wang, Kaizhu Huang",
@@ -4867,7 +4915,7 @@
     "bib": "@inproceedings{cn210,\n  author = {Zhou, Zihao and Liu, Shudong and Ning, Maizhen and Liu, Wei and Wang, Jindong and Wong, Derek and Huang, Xiaowei and Wang, Qiufeng and Huang, Kaizhu},\n  title = {Is Your Model Really a Good Math Reasoner? {Evaluating} Mathematical Reasoning with Checklist},\n  booktitle = {Proc. ICLR},\n  year = {2025},\n}"
   },
   {
-    "id": 242,
+    "id": 243,
     "key": "cn220",
     "title": "ErrorRadar: Benchmarking Complex Mathematical Reasoning of Multimodal Large Language Models Via Error Detection",
     "authors": "Yibo Yan, Shen Wang, Jiahao Huo, Hang Li, Boyan Li, Jiamin Su, Xiong Gao, YiFan Zhang, Tianlong Xu, Zhendong Chu, Aoxiao Zhong, Kun Wang, Hui Xiong, Philip S. Yu, Xuming Hu, Qingsong Wen",
@@ -4888,7 +4936,7 @@
     "bib": "@inproceedings{cn220,\n  author = {Yan, Yibo and Wang, Shen and Huo, Jiahao and Li, Hang and Li, Boyan and Su, Jiamin and Gao, Xiong and Zhang, YiFan and Xu, Tianlong and Chu, Zhendong and Zhong, Aoxiao and Wang, Kun and Xiong, Hui and Yu, Philip S. and Hu, Xuming and Wen, Qingsong},\n  title = {{ErrorRadar}: Benchmarking Complex Mathematical Reasoning of Multimodal Large Language Models Via Error Detection},\n  booktitle = {Findings ACL},\n  pages = {24297--24334},\n  year = {2026},\n  doi = {10.18653/v1/2026.findings-acl.1217},\n}"
   },
   {
-    "id": 243,
+    "id": 244,
     "key": "zheng2025processbench",
     "title": "ProcessBench: Identifying Process Errors in Mathematical Reasoning",
     "authors": "Chujie Zheng, Zhenru Zhang, Beichen Zhang, Runji Lin, Keming Lu, Bowen Yu, Dayiheng Liu, Jingren Zhou, Junyang Lin",
@@ -4910,7 +4958,7 @@
     "bib": "@inproceedings{zheng2025processbench,\n  author = {Chujie Zheng and Zhenru Zhang and Beichen Zhang and Runji Lin and Keming Lu and Bowen Yu and Dayiheng Liu and Jingren Zhou and Junyang Lin},\n  title = {{ProcessBench}: Identifying Process Errors in Mathematical Reasoning},\n  booktitle = {Proc. ACL},\n  year = {2025},\n  doi = {10.18653/v1/2025.acl-long.50},\n  pages = {1009--1024},\n}"
   },
   {
-    "id": 244,
+    "id": 245,
     "key": "song2025prmbench",
     "title": "PRMBench: A Fine-grained and Challenging Benchmark for Process-Level Reward Models",
     "authors": "Mingyang Song, Zhaochen Su, Xiaoye Qu, Jiawei Zhou, Yu Cheng",
@@ -4930,7 +4978,7 @@
     "bib": "@inproceedings{song2025prmbench,\n  author = {Mingyang Song and Zhaochen Su and Xiaoye Qu and Jiawei Zhou and Yu Cheng},\n  title = {{PRMBench}: A Fine-grained and Challenging Benchmark for Process-Level Reward Models},\n  booktitle = {Proc. ACL},\n  year = {2025},\n  doi = {10.18653/v1/2025.acl-long.1230},\n  pages = {25299--25346},\n}"
   },
   {
-    "id": 245,
+    "id": 246,
     "key": "ma2026proofbench",
     "title": "Reliable Fine-Grained Evaluation of Natural Language Math Proofs",
     "authors": "Wenjie Ma, Andrei Cojocaru, Neel Kolhe, Bradley Louie, Robin Said Sharif, Haihan Zhang, Vincent Zhuang, Matei Zaharia, Sewon Min",
@@ -4952,7 +5000,7 @@
     "bib": "@inproceedings{ma2026proofbench,\n  author = {Ma, Wenjie and Cojocaru, Andrei and Kolhe, Neel and Louie, Bradley and Sharif, Robin Said and Zhang, Haihan and Zhuang, Vincent and Zaharia, Matei and Min, Sewon},\n  title = {Reliable Fine-Grained Evaluation of Natural Language Math Proofs},\n  year = {2026},\n  booktitle = {Proc. ICLR},\n}"
   },
   {
-    "id": 246,
+    "id": 247,
     "key": "cn214",
     "title": "GeoBench: Rethinking Multimodal Geometric Problem-Solving via Hierarchical Evaluation",
     "authors": "Yuan Feng, Yue Yang, Xiaohan He, Jiatong Zhao, Jianlong Chen, Daocheng Fu, Qi Liu, Renqiu Xia, Bo Zhang, Junchi Yan",
@@ -4972,7 +5020,7 @@
     "bib": "@inproceedings{cn214,\n  author = {Feng, Yuan and Yang, Yue and He, Xiaohan and Zhao, Jiatong and Chen, Jianlong and Fu, Daocheng and Liu, Qi and Xia, Renqiu and Zhang, Bo and Yan, Junchi},\n  title = {{GeoBench}: Rethinking Multimodal Geometric Problem-Solving via Hierarchical Evaluation},\n  booktitle = {Proc. ICLR},\n  year = {2026},\n}"
   },
   {
-    "id": 247,
+    "id": 248,
     "key": "cn005",
     "title": "A Rocq-Based Formalization of Hilbert's Geometry: Building a Reusable Foundation for 3D Perpendicularity Theory and Verification",
     "authors": "Qimeng Zhang, Wensheng Yu",

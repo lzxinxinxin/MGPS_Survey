@@ -2,7 +2,7 @@
 
 The [MIT License](LICENSE) covers the original website and data-processing code contributed to this repository. Its scope is limited to the following files and portions of files.
 
-- HTML structure, styling and scripts in `index.html` and `tools/recent.html`.
+- HTML structure, styling and scripts in `index.html`, `zh.html` and `tools/recent.html`.
 - The JavaScript and CSS source files in the repository root.
 - Python source files under `tools/`.
 

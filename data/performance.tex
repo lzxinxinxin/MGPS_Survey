@@ -1,7 +1,6 @@
-% Manuscript Table 5. Requires xcolor and tabularray. MathVista refers to the GPS subset.
 \begin{table}[!t]
 \centering
-\caption{Performance Comparison of Geometry Solvers Across Benchmarks (\%)}
+\caption{Reported Accuracy (\%) of Geometry Solvers Across Benchmarks}
 \label{tab:performance}
 \begingroup
 \rmfamily\fontsize{6.7}{7.7}\selectfont
@@ -13,15 +12,15 @@
   cells={valign=m},
   column{1}={leftsep=0.4pt, rightsep=0.4pt},
   column{6}={rightsep=0.4pt},
-  row{4,6,8,12,14,16,19,21,23}={bg=black!4},
+  row{4,6,8,12,14,18,20,22}={bg=black!4},
   row{1}={bg=white,font=\bfseries},
-  row{2,10,17}={bg=black!8},
+  row{2,10,16}={bg=black!8},
   cell{2}{1}={c=6}{halign=c,font=\itshape},
   cell{10}{1}={c=6}{halign=c,font=\itshape},
-  cell{17}{1}={c=6}{halign=c,font=\itshape},
+  cell{16}{1}={c=6}{halign=c,font=\itshape},
   hline{1,Z}={0.8pt},
   hline{2}={0.5pt},
-  hline{3,10,11,17,18}={0.35pt,fg=black!40},
+  hline{3,10,11,16,17}={0.35pt,fg=black!40},
 }
 Method & Geometry3K & GeoQA & PGPS9K & MathVista & Source \\
 General-purpose MLLMs & & & & & \\
@@ -31,9 +30,8 @@ InternVL2.5-8B~\cite{chen2024internvl25} & 52.6 & 58.1 & 37.4 & 54.3 & \cite{cn1
 Qwen2.5-VL-7B~\cite{qwen2025qwen25vl} & 41.6 & 76.4 & 43.0 & 65.3 & \cite{cn044} \\
 Qwen3-VL-8B~\cite{qwen2025qwen3vl} & 64.5 & 83.2 & 59.6 & 83.2 & \cite{cn044} \\
 Qwen3-VL-32B~\cite{qwen2025qwen3vl} & 73.0 & 67.8 & 69.4 & \textendash & \cite{cn027} \\
-GPT-5.2-1211 & 84.5 & 55.3 & 78.1 & \textendash & \cite{cn027} \\
+GPT-5.2~\cite{openai2025gpt52} & 84.5 & 55.3 & 78.1 & \textendash & \cite{cn027} \\
 Domain-adapted MLLMs & & & & & \\
-G-LLaVA-7B~\cite{cn019} & 8.8 & 61.3 & 8.6 & 39.8 & \cite{cn044} \\
 MAVIS-7B~\cite{cn140} & \textendash & 68.3 & \textendash & 64.1 & \cite{cn140} \\
 URSA-8B~\cite{cn046} & \textendash & 73.5 & \textendash & 81.7 & \cite{cn046} \\
 GeoGen-SFT-7B~\cite{cn111} & 58.4 & 78.0 & 54.3 & 74.0 & \cite{cn111} \\
