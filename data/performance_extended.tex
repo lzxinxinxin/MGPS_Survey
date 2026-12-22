@@ -1,10 +1,10 @@
-% TABLE 6 -- standalone float for the existing IEEEtran manuscript.
+% Web supplement to Table 5. The two tables overlap.
 % Requires xcolor and tabularray. All citations resolve against the existing bibliography.
 % The Source column cites the paper reporting that row, not necessarily the method's first publication.
 \begin{table*}[!t]
 \centering
 \caption{Reported Answer Accuracy (\%) on Geometry and Visual Mathematics Benchmarks}
-\label{tab:performance}
+\label{tab:performance_extended}
 \begingroup
 \rmfamily\fontsize{7.25}{8.25}\selectfont
 \definecolor{perfHead}{HTML}{E4ECF3}
@@ -25,11 +25,11 @@
 Model or solver & Geometry3K & GeoQA & PGPS9K & MathVista-GPS & MathVerse & Scoring & Source \\
 Proprietary general-purpose models & & & & & & & \\
 GPT-4V\textsuperscript{*} & 34.8 & 43.4 & 33.3 & \textendash & \textendash & Numeric & \cite[Table~1]{cn123} \\
-Claude 3.5 Sonnet\textsuperscript{*} & 32.0\rlap{\textsuperscript{\(\dagger\)}} & 49.2 & 27.6 & \textendash & \textendash & Numeric & \cite[Table~1]{cn123} \\
+Claude 3.5 Sonnet\textsuperscript{*} & 32.0\rlap{\textsuperscript{\textdagger{}}} & 49.2 & 27.6 & \textendash & \textendash & Numeric & \cite[Table~1]{cn123} \\
 GPT-4o (2024-05-13)\textsuperscript{*} & 49.6 & 58.4 & \textendash & 60.6 & \textendash & By task & \cite[Tables~1--2]{mgpsG076} \\
 Gemini 1.5 Flash\textsuperscript{*} & 45.0 & 42.4 & \textendash & 51.8 & \textendash & By task & \cite[Tables~1--2]{mgpsG076} \\
 GPT-4o-mini\textsuperscript{*} & \textendash & 60.1 & \textendash & 59.9 & 42.3 & By task & \cite[Table~1]{cn046} \\
-Gemini 1.5 Pro\textsuperscript{*} & \textendash & 55.5\rlap{\textsuperscript{\(\dagger\)}} & \textendash & 81.7 & 35.3 & By task & \cite[Table~1]{cn046} \\
+Gemini 1.5 Pro\textsuperscript{*} & \textendash & 55.5\rlap{\textsuperscript{\textdagger{}}} & \textendash & 81.7 & 35.3 & By task & \cite[Table~1]{cn046} \\
 GPT-5.2-1211 & 84.5 & 55.3 & 78.1 & \textendash & \textendash & Unspecified & \cite[Table~6]{cn027} \\
 Gemini 3 Flash Preview & 98.2 & \textendash & 94.5 & 97.1 & \textendash & By task & \cite[Table~2]{cn098} \\
 Open-weight general-purpose models & & & & & & & \\
@@ -38,14 +38,14 @@ Gemma 3-12B\textsuperscript{*} & \textendash & 67.7 & \textendash & 63.6 & 40.1 
 LLaVA-NeXT-7B & 19.8 & 17.9 & 20.1 & 32.2 & \textendash & Choice & \cite[Table~2]{cn111} \\
 Qwen2-VL-7B & 42.3 & 46.2 & 35.0 & 49.0 & \textendash & Choice & \cite[Table~2]{cn111} \\
 InternVL2.5-8B & 52.6 & 58.1 & 37.4 & 54.3 & \textendash & Choice & \cite[Table~2]{cn111} \\
-Qwen2.5-VL-3B & 41.4 & 56.8 & 31.6 & 42.2\rlap{\textsuperscript{\(\dagger\)}} & \textendash & Choice & \cite[Table~2]{cn111} \\
+Qwen2.5-VL-3B & 41.4 & 56.8 & 31.6 & 42.2\rlap{\textsuperscript{\textdagger{}}} & \textendash & Choice & \cite[Table~2]{cn111} \\
 Qwen2.5-VL-7B & 56.4 & 64.3 & 48.3 & 56.7 & \textendash & Choice & \cite[Table~2]{cn111} \\
-Qwen2.5-VL-72B\textsuperscript{*} & 50.5\rlap{\textsuperscript{\(\dagger\)}} & 55.5\rlap{\textsuperscript{\(\dagger\)}} & 53.3 & \textendash & \textendash & Numeric & \cite[Table~1]{cn123} \\
+Qwen2.5-VL-72B\textsuperscript{*} & 50.5\rlap{\textsuperscript{\textdagger{}}} & 55.5\rlap{\textsuperscript{\textdagger{}}} & 53.3 & \textendash & \textendash & Numeric & \cite[Table~1]{cn123} \\
 Ministral-3-8B & 44.8 & 39.6 & 41.2 & \textendash & \textendash & Unspecified & \cite[Table~6]{cn027} \\
 Qwen3-VL-8B & 50.1 & 48.9 & 44.9 & \textendash & \textendash & Unspecified & \cite[Table~6]{cn027} \\
 Qwen3-VL-32B & 73.0 & 67.8 & 69.4 & \textendash & \textendash & Unspecified & \cite[Table~6]{cn027} \\
 Qwen2.5-VL-7B-Instruct & 41.60 & 76.39 & 43.00 & 65.28 & 49.64 & Model judge & \cite[Table~3]{cn044} \\
-Qwen3-VL-8B-Instruct & 64.52 & 83.16 & 59.60 & 83.19\rlap{\textsuperscript{\(\dagger\)}} & 56.85 & Model judge & \cite[Table~2]{cn044} \\
+Qwen3-VL-8B-Instruct & 64.52 & 83.16 & 59.60 & 83.19\rlap{\textsuperscript{\textdagger{}}} & 56.85 & Model judge & \cite[Table~2]{cn044} \\
 Specialized models and solvers & & & & & & & \\
 NGS\textsuperscript{*} & 35.3 & 46.3 & 34.1 & \textendash & \textendash & Completion & \cite[Tables~1--2]{cn059} \\
 Geoformer\textsuperscript{*} & 36.8 & 46.6 & 35.6 & \textendash & \textendash & Completion & \cite[Tables~1--2]{cn059} \\
@@ -56,9 +56,9 @@ GNS (LLaVA-1.5-7B) & 51.4 & 65.8 & \textendash & 62.0 & 22.9 & By task & \cite[T
 GNS (LLaVA-1.5-13B) & 53.8 & 68.3 & \textendash & 63.9 & 27.1 & By task & \cite[Tables~1--2]{mgpsG076} \\
 MAVIS-7B & \textendash & 68.3 & \textendash & 64.1 & 28.4 & By task & \cite[Tables~1--2]{cn140} \\
 SVE-Math-Qwen2.5-7B & \textendash & 79.6 & \textendash & 67.3 & 31.4 & By task & \cite[Tables~1--3]{mgpsG088} \\
-URSA-8B & \textendash & 73.5\rlap{\textsuperscript{\(\dagger\)}} & \textendash & 81.7 & 45.7 & By task & \cite[Table~1]{cn046} \\
+URSA-8B & \textendash & 73.5\rlap{\textsuperscript{\textdagger{}}} & \textendash & 81.7 & 45.7 & By task & \cite[Table~1]{cn046} \\
 URSA-8B-PS-GRPO & \textendash & 75.6 & \textendash & 83.2 & 50.9 & By task & \cite[Table~1]{cn046} \\
-GeoGen-SFT-3B & 51.1 & 75.6 & 44.7 & 64.5\rlap{\textsuperscript{\(\dagger\)}} & \textendash & Choice & \cite[Table~2]{cn111} \\
+GeoGen-SFT-3B & 51.1 & 75.6 & 44.7 & 64.5\rlap{\textsuperscript{\textdagger{}}} & \textendash & Choice & \cite[Table~2]{cn111} \\
 GeoGen-SFT-7B & 58.4 & 78.0 & 54.3 & 74.0 & \textendash & Choice & \cite[Table~2]{cn111} \\
 VeriGeo-7B (greedy) & \textendash & 79.31 & 56.90 & 75.00 & \textendash & Unspecified & \cite[Table~A3]{cn132} \\
 VeriGeo-7B (beam 5, top 1) & \textendash & 82.74 & 59.40 & 75.96 & \textendash & Unspecified & \cite[Table~A3]{cn132} \\
@@ -87,7 +87,7 @@ In~\cite{cn069}, GeoQA uses top-1 accuracy and the other two columns use complet
 In~\cite{cn098}, Geometry3K and PGPS9K use multiple choice. Beam 5 reports only the first hypothesis.\\
 \textit{Comparison.} Compare scores only under matched conditions. Reported test sizes for Geometry3K are 589 in~\cite{cn044,cn123} and 601 in~\cite{cn098,cn111}.
 For MathVista-GPS, the counts are 216 in~\cite{cn044} and 208 in~\cite{cn098,cn111}. For GeoQA, they are 734 in~\cite{cn046} and 754 in~\cite{cn044,cn123,cn111}.
-\(\dagger\)~The reported percentage cannot be recovered by rounding a single equally weighted count of correct answers at the stated test size.
+\textdagger{}~The reported percentage cannot be recovered by rounding a single equally weighted count of correct answers at the stated test size.
 \end{minipage}
 \endgroup
 \end{table*}

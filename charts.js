@@ -39,7 +39,7 @@ function plot(id,w,h,body,caption,filename,rows){
  if(e.type==='keydown'&&![' ','Enter'].includes(e.key))return;
  const target=e.target.closest('[data-select]');if(!target)return;e.preventDefault();
  const [kind,x,y]=target.dataset.select.split('|');
- if(kind==='cap'){benchInit('Diagnostic',x);jump('benchmarks');}
+ if(kind==='cap'){benchInit('Diagnostic',x);jump('benchmarks');setViewHash('diagnostic');}
  else {collection('survey',y||'',x);jump('papers');}
  };
  $(id).onclick=activate;$(id).onkeydown=activate;
@@ -60,7 +60,7 @@ function annual(){
  rect(x-27,9,55,238,'transparent')+rect(x-17,y,34,base-y,i===0?'#a4b6c6':'#47779e',2,'tile')+
  text(x,y-8,count,15,'middle',ink,600)+text(x,240,label(b),13));
  });
- plot('years',482,258,s,'Publication years of the 247 survey references','mgps-years',rows);
+ plot('years',482,258,s,'Publication years of the '+refs.length+' survey references','mgps-years',rows);
 }
 function coverage(){
  const keys=['P','D','C','PD','PDC'],cols=[28,72,116],rows=[['Focus','Count','Benchmarks']];
@@ -76,7 +76,7 @@ function coverage(){
  parts+=rect(154,y-10,n*20.6,20,colors[key]||'#50647a',2,'tile')+text(164+n*20.6,y+5,n,15,'start',ink,600);
  s+=group('cap|'+key,spell(key,focus)+' · '+n+' · '+entries.map(x=>x.name).join(', '),parts);
  });
- plot('coverage',482,258,s,'Capability combinations in 29 diagnostic benchmarks','mgps-diagnostic-coverage',rows);
+ plot('coverage',482,258,s,'Capability combinations in '+diag.length+' diagnostic benchmarks','mgps-diagnostic-coverage',rows);
 }
 let scope='topics',metric='count';
 function heat(){

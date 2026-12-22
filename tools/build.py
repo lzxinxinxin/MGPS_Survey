@@ -3,7 +3,7 @@ The inputs are the three JSON files in data. recent.js is always independent.
 """
 import csv, json, re
 from pathlib import Path
-from collections import Counter
+
 root=Path(__file__).resolve().parent.parent
 data=root/'data'
 def read(name):
@@ -25,12 +25,12 @@ def inc(r,s):
     return any(v==s or v.startswith(s+'.') for v in r['sections'])
 for mode,name in [('main','performance'),('extended','performance_extended')]:
     labels=['Geometry3K','GeoQA','PGPS9K','MathVista-GPS','MathVerse (testmini)'][:4+(mode=='extended')]
-    rows=[['Group','Method','Method ref','Source ref','Source title','Source URL','Source table','Scoring',*labels,'Retest unconfirmed (*)','Rounding flag (†)','Notes','Matched extended row']]
+    rows=[['Group','Method','Method ref','Source ref','Source title','Source URL','Source table','Scoring',*labels,'Retest unconfirmed (*)','Rounding flag (†)','Notes','Matched extended row','Protocol URL']]
     for r in tables[mode]:
         assert len(labels)==len(r['scores']) and (r['method'] is None or r['method'] in byid)
         source=byid[r['source']]
         vals=['' if x is None else f"{x:.{r['digits'][i]}f}" for i,x in enumerate(r['scores'])]
-        rows.append([r['section'],r['name'],r['method'],r['source'],source['title'],source['url'],r['location'],r['scoring'],*vals,'*' if r['star'] else '',', '.join(labels[i] for i in r['daggers']),r['notes'],r.get('detailsFrom','')])
+        rows.append([r['section'],r['name'],r['method'],r['source'],source['title'],source['url'],r['location'],r['scoring'],*vals,'*' if r['star'] else '',', '.join(labels[i] for i in r['daggers']),r['notes'],r.get('detailsFrom',''),r.get('protocolUrl','')])
     writecsv(name+'.csv',rows)
 b=tables['benchmarks']
 for x in b: assert x['ref'] in byid
@@ -50,7 +50,7 @@ catalog=dict(refs=refs,sections=sections,**tables)
 (data/'references.bib').write_text('\n\n'.join(r['bib'].strip() for r in refs)+'\n',encoding='utf-8')
 def md(s):
     return re.sub(r'([][|])',r'\\\1',s).replace('\n',' ')
-lines=['# Survey references','',f'The {len(refs)} entries follow the manuscript numbering. Section numbers indicate where a reference is cited. A paper may appear in several sections. [Search and filter online](https://lzxinxinxin.github.io/-mgps-survey/#papers) · [BibTeX](data/references.bib) · [CSV](data/references.csv)','']
+lines=['# Survey references','',f'The {len(refs)} entries follow the manuscript numbering. Section numbers indicate where a reference is cited. A paper may appear in several sections. [Search and filter online](https://lzxinxinxin.github.io/MGPS_Survey/#papers) · [BibTeX](data/references.bib) · [CSV](data/references.csv)','']
 for r in refs:
     if (r['id']-1)%25==0:lines+=['',f"### References {r['id']}–{min(r['id']+24,len(refs))}",'','| Ref. | Title | Year | Venue | Sections |','| ---: | --- | ---: | --- | --- |']
     url=r['url'].replace('(','%28').replace(')','%29')
@@ -60,4 +60,3 @@ for r in refs:
     lines.append(f"| [{r['id']}] | {title} | {r['year']} | {md(r['venue'])} | {', '.join('§'+s for s in r['sections'])} |")
 (root/'REFERENCES.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')
 print(len(refs),'references,',len(b),'benchmark rows,',[len(tables[k]) for k in ('main','extended')],'solver rows.')
-

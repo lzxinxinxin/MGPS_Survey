@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="A survey of multimodal geometric problem solving. Explore 247 references, benchmark protocols and reported results through condition fidelity and deductive validity.">
 <title>Fidelity and Validity in Multimodal Geometric Problem Solving: A Survey</title>
+<link rel="canonical" href="https://lzxinxinxin.github.io/MGPS_Survey/">
+<link rel="alternate" type="application/x-bibtex" href="citation.bib" title="Cite this survey">
 <link rel="icon" href="assets/hit-crest.png">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="figure-dialog.css">
@@ -36,18 +38,19 @@
 </div>
 <div class="actions">
 <a id="paper-link" href="assets/manuscript.pdf" class="btn solid" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M6 2h8l5 5v15H5V2z M14 2v6h5 M8 12h8 M8 16h6"/></svg>Paper PDF</a>
-<a id="github-link" href="https://github.com/lzxinxinxin/-mgps-survey" target="_blank" rel="noopener" class="btn"><svg viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="6" r="2.6"/><path d="M6 8v8m12-7c0 7-12 2-12 7"/></svg>GitHub</a>
+<a id="github-link" href="https://github.com/lzxinxinxin/MGPS_Survey" target="_blank" rel="noopener" class="btn"><svg viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="6" r="2.6"/><path d="M6 8v8m12-7c0 7-12 2-12 7"/></svg>GitHub</a>
+<a href="#resources" class="btn" id="resources-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Data</a>
 <a href="#citation" class="btn"><svg viewBox="0 0 24 24"><path d="M10 5H4v7h5c0 3-1 5-4 7M20 5h-6v7h5c0 3-1 5-4 7"/></svg>BibTeX</a>
 </div></div>
 <figure id="fig-2">
-<a class="figure-link" href="assets/figure-2.webp"><img width="3500" height="1195" src="assets/figure-2.webp" alt="Survey organization. Extracting and representing conditions connects reasoning and verification with model adaptation, evaluation and open challenges."></a>
+<a class="figure-link" href="assets/figure-2.webp"><img width="3500" height="1196" src="assets/figure-2.webp" alt="Survey organization. Extracting and representing conditions connects reasoning and verification with model adaptation, evaluation and open challenges."></a>
 <figcaption><b>Fig. 2.</b> Organization of this survey (Sections 2–6) along the condition-to-deduction pipeline, mapping core subsections across condition extraction and representation (Q1), reasoning and verification (Q2), model adaptation (Q3), evaluation (Q4), and open challenges.</figcaption>
 </figure>
 <div id="abstract" class="reading">
 <h2>Abstract</h2>
-<p>Multimodal geometric problem solving (MGPS) couples fine-grained diagram interpretation with rigorous mathematical deduction. Although multimodal large language models and automated theorem provers have achieved steady gains, final-answer accuracy alone cannot reveal whether a solver reads the diagram faithfully or derives its result through valid reasoning. Prior surveys and many studies address individual solving stages in isolation, leaving cross-stage error propagation underexplored.</p>
+<p>Multimodal geometric problem solving (MGPS) couples fine-grained diagram interpretation with rigorous mathematical deduction. Although multimodal large language models (MLLMs) and automated theorem provers have achieved steady gains, final-answer accuracy alone cannot reveal whether a solver reads the diagram faithfully or derives its result through valid reasoning. Existing studies largely examine diagram parsing, geometric solving, model adaptation, and evaluation in isolation, leaving cross-stage error propagation rarely examined.</p>
 <p>This survey establishes a unified framework centered on <strong>condition fidelity</strong> and <strong>deductive validity</strong>, linking the four stages of condition extraction and representation, reasoning and verification, model adaptation, and evaluation. First, we examine how parsing, text–diagram alignment, and geometric representations determine the fidelity and traceability of extracted conditions. Second, we compare symbolic, neural, and neuro-symbolic solvers by their input premises, step generation, and explicit checks, clarifying what each paradigm verifies and which errors remain unchecked. Third, we analyze how training data, objectives, schedules, and model merging affect perception and deduction unevenly, distinguishing isolated relation recognition from applying those relations validly in multi-step solving. Fourth, we explain how cross-benchmark overlap, grading rules, and inference budgets skew reported accuracy, and review diagnostic benchmarks for separating perception, deduction, and solution-checking failures.</p>
-<p>Overall, this survey provides a clear basis for comparing geometric solvers beyond final accuracy and outlines open challenges in complex diagram grounding, cross-domain verification, balanced adaptation, and process-aware evaluation. A curated paper list and repository are available at <a href="https://lzxinxinxin.github.io/-mgps-survey/">https://lzxinxinxin.github.io/-mgps-survey</a>.</p>
+<p>Overall, this survey provides a clear basis for comparing geometric solvers beyond final accuracy and outlines open challenges in complex diagram grounding, cross-domain verification, balanced adaptation, and process-aware evaluation. A curated paper list and repository are available at <a href="https://lzxinxinxin.github.io/MGPS_Survey/">https://lzxinxinxin.github.io/MGPS_Survey/</a>.</p>
 </div>
 </section>
 <section id="figures" class="wrap block">
@@ -55,11 +58,11 @@
 <div class="questions"><div><h3>Condition fidelity</h3>Do the premises used by the solver match the conditions in the original text and diagram?</div>
 <div><h3>Deductive validity</h3>Does each step follow from the available premises and the mathematical rules that apply?</div></div>
 <div class="gallery">
-<figure id="fig-1"><a class="figure-link" href="assets/figure-1.webp"><img width="3500" height="1932" loading="lazy" src="assets/figure-1.webp" alt="How an incorrect premise and an invalid deduction can lead to the same answer."></a>
+<figure id="fig-1"><a class="figure-link" href="assets/figure-1.webp"><img width="3500" height="1932" loading="lazy" src="assets/figure-1.webp" alt="A misread angle leads to a wrong answer, while an unjustified inference yields the correct answer."></a>
 <figcaption><b>Fig. 1.</b> Motivation and problem map of this survey. Final-answer accuracy alone cannot distinguish condition fidelity failures from deductive validity failures (top), motivating the four research questions (Q1–Q4, bottom) that organize Sections 2–5.</figcaption></figure>
 <figure id="fig-3"><a class="figure-link" href="assets/figure-3.webp"><img width="3500" height="2074" loading="lazy" src="assets/figure-3.webp" alt="Symbolic, neural and neuro-symbolic workflows."></a>
 <figcaption><b>Fig. 3.</b> Workflows of symbolic, neural, and neuro-symbolic paradigms for MGPS, aligned by input premises, solving steps, and execution or verification roles. Dashed arrows denote iterative feedback or refinement loops.</figcaption></figure>
-<figure id="fig-4"><a class="figure-link" href="assets/figure-4.webp"><img width="3500" height="1147" loading="lazy" src="assets/figure-4.webp" alt="Timeline of solver families across nine groups of methods from 2023 to 2026."></a>
+<figure id="fig-4"><a class="figure-link" href="assets/figure-4.webp"><img width="3500" height="1147" loading="lazy" src="assets/figure-4.webp" alt="Timeline of symbolic, neuro-symbolic and neural geometric solvers from 2023 to 2026."></a>
 <figcaption><b>Fig. 4.</b> Timeline of representative MGPS methods (2023–2026), grouped into symbolic, neuro-symbolic, and neural branches according to their primary solving roles in Section 3.</figcaption></figure>
 </div>
 </section>
@@ -82,7 +85,7 @@
 <section id="performance" class="wrap block">
 <h2>Performance Comparison</h2>
 <p class="lede">Reported answer accuracy (%) on geometry and visual mathematics benchmarks. Select a score for its reporting study and evaluation details.</p>
-<div class="row"><div class="tabs" id="scores-mode"><button data-value="main" aria-pressed="true">Paper results · 20</button><button data-value="extended" aria-pressed="false">Extended results · 49</button></div>
+<div class="row"><div class="tabs" id="scores-mode"><button data-value="main" aria-pressed="true">Table 5 · 20</button><button data-value="extended" aria-pressed="false">Extended · 49</button></div>
 <div class="links"><a id="score-csv" download href="data/performance.csv">CSV</a><a id="score-tex" download href="data/performance.tex">LaTeX</a></div></div>
 <div class="filters" id="score-filters"><input type="search" placeholder="Find a model or solver" aria-label="Find a model or solver" id="sq"><select id="sg" aria-label="Solver group"></select><select id="sd" aria-label="Reported dataset"></select><select id="sr" aria-label="Reporting study"></select><button class="clear" id="score-clear">Reset</button></div>
 <p id="score-info" class="note" aria-live="polite"></p>
@@ -90,10 +93,10 @@
 <div id="score-pages" class="pages"></div>
 <p class="note" id="score-warning"></p>
 <details><summary>How to compare these results</summary>
-<p>Use the <b>Source</b> filter to locate rows reported in one study. The reference beside a method identifies its model or approach. The source identifies the paper that reports its scores. Results can depend on the test split, answer format, inference budget and grading procedure, even within one study.</p>
+<p>Use the <b>All sources</b> filter to locate rows reported in one study. The reference beside a method identifies its model or approach. The source identifies the paper that reports its scores. Results can depend on the test split, answer format, inference budget and grading procedure, even within one study.</p>
 <p>MathVista covers the geometry problem-solving subset. The extended table adds MathVerse multimodal testmini, which includes other topics. Reported test sizes vary from 589 to 601 for Geometry3K, 734 to 754 for GeoQA and 208 to 216 for MathVista-GPS in studies with documented sizes.</p>
 <p><b>Choice</b> uses answer options. <b>Numeric</b> checks numerical agreement. <b>Completion</b> requires a direct answer. <b>By task</b> uses benchmark-specific criteria. <b>Model judge</b> uses a model to assess answer equivalence. <b>Unspecified</b> indicates incomplete scoring details.</p>
-<p>The main table preserves the printed scores. When the source and rounded scores match an extended row, the score details identify that row. A dash indicates no retained score. No aggregate ranking is computed.</p></details>
+<p>The 20 rows of Table 5 follow the manuscript. The 49-row web supplement overlaps with Table 5. Do not add the two counts. When the source and rounded scores match an extended row, the score details identify that row. A dash indicates no retained score. No aggregate ranking is computed.</p></details>
 </section>
 <section id="benchmarks" class="wrap block">
 <h2>Benchmarks</h2>
@@ -121,23 +124,30 @@
 <section id="sources" class="reading wrap block">
 <h2>Literature Coverage and Data Sources</h2>
 <p>The collection follows the 247 numbered references in this manuscript. It includes background work and general models alongside geometry research. A complete record of the original database searches, queries and screening decisions was unavailable. The collection therefore supports exploration of the cited work, with no claim of exhaustive coverage.</p>
-<details><summary>Publication years and section counts</summary><p>Each entry uses the year in the manuscript bibliography, which can differ from the year a preprint first appeared. The snapshot date records this website release. It does not establish a search cutoff or complete coverage of 2026.</p><p>We count each reference once per section, including its subsections and tables. A reference cited in several sections contributes to each. Solver sections show where a work is discussed, including background references. The section shares can therefore exceed 100% in total. The diagnostic plot counts each benchmark once by its exact set of focus labels in Table 6.</p></details>
+<details><summary>Publication years and section counts</summary><p>Each entry uses the year in the manuscript bibliography, which can differ from the year a preprint first appeared. The snapshot date identifies the version of the collection. Search dates and screening counts are unavailable.</p><p>We count each reference once per section, including its subsections and tables. A reference cited in several sections contributes to each. Solver sections show where a work is discussed, including background references. The section shares can therefore exceed 100% in total. The diagnostic plot counts each benchmark once by its exact set of focus labels in Table 6.</p></details>
 <details><summary>Links, scores and data provenance</summary><p>The bibliography uses identifiers from the manuscript where available. Additional links come from matched records on the earlier survey website and two OpenAI system cards. Expand an entry to inspect its link source. External resources can move. A missing repository link means none is recorded here.</p>
 <p>Performance data come from Table 5 and the authors’ separate extended comparison. Benchmark records follow Tables 4 and 6. The website preserves reported results and available qualifications. It does not independently reproduce the experiments.</p></details>
-<details><summary>Using the collection and following new work</summary><p>Search for a number such as <a href="#ref-87">[87]</a>, a solver or an author, then filter by section, year, venue or available resource. Expand a title for the complete record. Export applies to the entire filtered list.</p><p>Recent advances use independent R identifiers. They are excluded from manuscript numbering, the three statistical panels, and the comparison tables.</p></details>
-<div class="links downloads"><a href="data/references.bib" download>Full BibTeX</a><a href="data/references.csv" download>Reference CSV</a><a href="data/statistics.csv" download>Annual counts</a><a href="data/coverage.csv" download>Diagnostic coverage</a></div></section>
-<section id="citation" class="wrap reading block"><div class="row"><h2>Citation</h2><button id="copy" class="btn">Copy BibTeX</button></div>
+<details><summary>Using the collection and following new work</summary><p>Search for a number such as <a href="#ref-87">[87]</a>, a solver or an author, then filter by section, year, venue or available resource. Expand a title for the complete record. Export applies to the entire filtered list.</p><p><a href="#recent">Recent advances</a> use independent R identifiers. They are excluded from manuscript numbering, the three statistical panels, and the comparison tables.</p></details>
+<div id="resources">
+<h3>Code and data</h3>
+<p class="note">Download the data behind the tables and figures. The Python script rebuilds the catalog, CSV files and counts from the curated records. Scores come from the cited papers.</p>
+<div class="resource-row"><b>Bibliography</b><div class="links"><a href="data/references.csv" download>247 records · CSV</a><a href="data/references.bib" download>Full BibTeX</a></div></div>
+<div class="resource-row"><b>Performance</b><div class="links"><a href="data/performance.csv" download>Table 5 · CSV</a><a href="data/performance_extended.csv" download>Extended · CSV</a><a href="#extended">View extended table</a></div></div>
+<div class="resource-row"><b>Benchmarks and statistics</b><div class="links"><a href="data/benchmarks.csv" download>Tables 4 &amp; 6</a><a href="data/statistics.csv" download>Annual counts</a><a href="data/coverage.csv" download>Diagnostic coverage</a></div></div>
+<div class="resource-row"><b>Reproduction</b><div class="links"><a href="https://github.com/lzxinxinxin/MGPS_Survey/tree/main/data" target="_blank" rel="noopener">Data files ↗</a><a href="https://github.com/lzxinxinxin/MGPS_Survey/blob/main/tools/build.py" target="_blank" rel="noopener">Python script ↗</a><a href="https://github.com/lzxinxinxin/MGPS_Survey#code-and-data-availability" target="_blank" rel="noopener">Instructions ↗</a></div></div>
+</div></section>
+<section id="citation" class="wrap reading block"><div class="row"><h2>Citation</h2><div class="links"><a href="citation.bib" download>Download .bib</a><button id="copy" class="btn">Copy BibTeX</button></div></div>
 <pre id="citation-code">@unpublished{liu2026mgps,
   title  = {Fidelity and Validity in Multimodal Geometric Problem Solving: A Survey},
   author = {Liu, Zhixin and Liu, Guopeng and Li, Songze and Wang, Qiufeng and
             Wang, Peijie and Su, Tonghua and Liu, Cheng-Lin},
   year   = {2026},
   note   = {Manuscript},
-  url    = {https://lzxinxinxin.github.io/-mgps-survey/}
+  url    = {https://lzxinxinxin.github.io/MGPS_Survey/}
 }</pre>
 <details><summary>Author identifiers in the manuscript</summary><div class="orcid">
 <a href="https://orcid.org/0009-0001-5420-3394">Zhixin Liu</a><a href="https://orcid.org/0000-0002-7892-8242">Songze Li</a><a href="https://orcid.org/0000-0002-0918-4606">Qiufeng Wang</a><a href="https://orcid.org/0009-0005-1584-0058">Peijie Wang</a><a href="https://orcid.org/0000-0002-8869-1664">Tonghua Su</a><a href="https://orcid.org/0000-0002-6743-4175">Cheng-Lin Liu</a></div></details></section>
 </main>
-<footer><div class="wrap row"><span>MGPS Survey · 21 December 2026</span><a href="mailto:thsu@hit.edu.cn">Contact Tonghua Su</a><a href="#top">Back to top ↑</a></div></footer>
+<footer><div class="wrap row"><span>MGPS Survey · v1.0.0 · 22 December 2026</span><a href="https://github.com/lzxinxinxin/MGPS_Survey/blob/main/CHANGELOG.md">Version history</a><a href="mailto:thsu@hit.edu.cn">Contact Tonghua Su</a><a href="#top">Back to top ↑</a></div></footer>
 <dialog id="score-dialog" aria-labelledby="detail-name"><button id="close-score" aria-label="Close" autofocus>×</button><div id="score-body"></div></dialog>
 </body></html>

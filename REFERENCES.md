@@ -1,6 +1,6 @@
 # Survey references
 
-The 247 entries follow the manuscript numbering. Section numbers indicate where a reference is cited. A paper may appear in several sections. [Search and filter online](https://lzxinxinxin.github.io/-mgps-survey/#papers) · [BibTeX](data/references.bib) · [CSV](data/references.csv)
+The 247 entries follow the manuscript numbering. Section numbers indicate where a reference is cited. A paper may appear in several sections. [Search and filter online](https://lzxinxinxin.github.io/MGPS_Survey/#papers) · [BibTeX](data/references.bib) · [CSV](data/references.csv)
 
 
 ### References 1–25

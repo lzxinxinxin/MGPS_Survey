@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+message: "Please cite the survey and the original reporting studies when using these materials."
+title: "MGPS Survey resources and analysis tools"
+type: software
+version: "1.0.0"
+url: "https://lzxinxinxin.github.io/MGPS_Survey/"
+repository-code: "https://github.com/lzxinxinxin/MGPS_Survey"
+authors:
+  - family-names: "Liu"
+    given-names: "Zhixin"
+  - family-names: "Liu"
+    given-names: "Guopeng"
+  - family-names: "Li"
+    given-names: "Songze"
+  - family-names: "Wang"
+    given-names: "Qiufeng"
+  - family-names: "Wang"
+    given-names: "Peijie"
+  - family-names: "Su"
+    given-names: "Tonghua"
+  - family-names: "Liu"
+    given-names: "Cheng-Lin"
+preferred-citation:
+  type: unpublished
+  title: "Fidelity and Validity in Multimodal Geometric Problem Solving: A Survey"
+  year: 2026
+  url: "https://lzxinxinxin.github.io/MGPS_Survey/"
+  authors:
+    - family-names: "Liu"
+      given-names: "Zhixin"
+    - family-names: "Liu"
+      given-names: "Guopeng"
+    - family-names: "Li"
+      given-names: "Songze"
+    - family-names: "Wang"
+      given-names: "Qiufeng"
+    - family-names: "Wang"
+      given-names: "Peijie"
+    - family-names: "Su"
+      given-names: "Tonghua"
+    - family-names: "Liu"
+      given-names: "Cheng-Lin"

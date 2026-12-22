@@ -1,7 +1,8 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const {refs,sections,benchmarks}=window.MGPS;
-const recent=(window.MGPS_RECENT||[]).map(r=>({...r,id:r.key,urlSource:'Recent advances',aliases:r.aliases||[],sections:r.sections||[]}));
+const recent=(Array.isArray(window.MGPS_RECENT)?window.MGPS_RECENT:[])
+ .filter(r=>r && /^R[0-9]{3,8}$/.test(r.key) && Number.isInteger(r.year) && typeof r.authors==='string' && typeof r.title==='string').map(r=>({...r,id:r.key,urlSource:'Recent advances',aliases:r.aliases||[],sections:r.sections||[]}));
 const refMap=new Map(refs.map(r=>[r.id,r]));
 const esc=x=>String(x??'').replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
 const norm=x=>String(x??'').normalize('NFKD').replace(/\p{M}/gu,'').replace(/[–—]/g,'-').toLowerCase().trim();
@@ -31,6 +32,7 @@ function pagination(prefix,num,page,size,render) {
  const n=Math.ceil(num/size),box=$(prefix+'-pages');box.replaceChildren();
  if(n<2)return;
  const button=(label,p,d=false)=>{const b=document.createElement('button');b.textContent=label;b.disabled=d;b.setAttribute('aria-label','Page '+p);
+ if(label==='‹'||label==='›')b.setAttribute('aria-label',label==='‹'?'Previous page':'Next page');
  if(p===page)b.setAttribute('aria-current','page');b.onclick=()=>{render(p);$(prefix+'-result').scrollIntoView({block:'start'});};box.append(b);};
  button('‹',page-1,page===1);
  for(let p=1;p<=n;p++){
@@ -46,7 +48,7 @@ function table(heads,body,cls=''){
 function grouped(rows,heads,rowgen,cls=''){
  let last='',lines='';
  for (const r of rows) {
-   if(last!==r.section){last=r.section;lines+=`<tr class="group"><th colspan="${heads.length}">${esc(last)}</th></tr>`;}
+   if(last!==r.section){last=r.section;lines+=`<tr class="group"><th colspan="${heads.length}"><span>${esc(last)}</span></th></tr>`;}
    lines+=rowgen(r);
  }
  return rows.length?table(heads,lines,cls):empty('No matches. Try a broader search or reset the filters.');
@@ -70,6 +72,10 @@ $('copy').onclick=async()=>{
 };
 
 // Performance. A row belongs to one reporting study. Keep the grouping of each source table.
+function setViewHash(id){
+ if(location.hash==='#'+id)return;
+ try{history.replaceState(null,'','#'+id);}catch{/* local file navigation remains usable */}
+}
 const datasetNames=['Geometry3K','GeoQA','PGPS9K','MathVista','MathVerse'];
 let scoreMode='main';
 function scoreInit(mode){
@@ -85,7 +91,7 @@ function scoreInit(mode){
 function scoreRender(page=1){
  const mode=scoreMode,ext=mode==='extended',data=MGPS[mode],n=ext?5:4,rows=data.filter(r=>
  (!selected('sg')||r.section===selected('sg'))&&(!selected('sr')||r.source===+selected('sr'))&&
- (!selected('sd')||r.scores[+selected('sd')]!=null)&&norm(r.name+' '+r.scoring+' ['+r.source+']').includes(norm(selected('sq'))));
+ (!selected('sd')||r.scores[+selected('sd')]!=null)&&norm(r.name+' '+r.scoring+' ['+r.source+'] '+(r.method?'['+r.method+']':'')).includes(norm(selected('sq'))));
  const size=ext?12:20;
  $('score-info').textContent=(ext?'Web supplement':'Table 5')+' · '+rows.length+' of '+data.length+' rows · '+new Set(rows.map(r=>r.source)).size+' reporting '+(new Set(rows.map(r=>r.source)).size===1?'study':'studies');
  const headers=['Method',...datasetNames.slice(0,n),...(ext?['Scoring']:[]),'Source'];
@@ -102,13 +108,14 @@ $('score-result').onclick=e=>{
  <p>${r.method?'Method '+cite(r.method)+' · ':''}Reporting study ${cite(r.source)}${r.location?' · '+esc(r.location):''}</p>
  <p>${external(source.url,source.title)||esc(source.title)}</p>
  <p><b>Scoring</b> &nbsp;${esc(r.scoring)}${r.sizes[i]?' · '+r.sizes[i]+' test questions':''}</p>
+ ${r.protocolUrl?'<p>'+external(r.protocolUrl,'Open the source table')+'</p>':''}
  ${r.detailsFrom?'<p>Protocol details matched to the extended row “'+esc(r.detailsFrom)+'” by source and rounded scores.</p>':''}
  ${r.notes?'<p>'+esc(r.notes)+'</p>':''}`;
  $('score-dialog').showModal();
 };
 $('close-score').onclick=()=>$('score-dialog').close();
 $('score-dialog').onclick=e=>{if(e.target.closest('a[href^="#"]'))$('score-dialog').close();};
-onTab('scores-mode',scoreInit);$('score-clear').onclick=()=>scoreInit(scoreMode);
+onTab('scores-mode',v=>{scoreInit(v);setViewHash(v==='extended'?'extended':'performance');});$('score-clear').onclick=()=>scoreInit(scoreMode);
 $('score-filters').oninput=()=>scoreRender();scoreInit('main');
 
 // Benchmark filters distinguish exact combinations in the chart from overlapping capabilities.
@@ -134,7 +141,7 @@ function benchRender(page=1){
   return `<tr><td title="${esc(r.notes)}">${esc(r.name)} ${cite(r.ref)}</td>${cells.map(c=>'<td>'+esc(c)+'</td>').join('')}<td class="nowrap">${external(r.url,r.name.includes('GeoVAD')?'Preview':'Data')||'–'}</td></tr>`;
  });pagination('bench',rows.length,page,size,benchRender);
 }
-onTab('bench-mode',benchInit);$('bench-clear').onclick=()=>benchInit(benchMode);$('bench-filters').oninput=()=>benchRender();benchInit('End-to-end');
+onTab('bench-mode',v=>{benchInit(v);setViewHash(v==='Diagnostic'?'diagnostic':'benchmarks');});$('bench-clear').onclick=()=>benchInit(benchMode);$('bench-filters').oninput=()=>benchRender();benchInit('End-to-end');
 
 // Paper collection. Later additions have their own ID space and never enter the plots.
 let mode='survey',pool=[],filtered=[];
@@ -172,7 +179,7 @@ function matches(r,query){
 function renderRefs(page=1){
  const s=selected('pleaf')||selected('psub')||selected('psec'),yr=selected('py'),v=selected('pv'),resource=selected('pr'),query=norm(selected('pq'));
  const base=pool.filter(r=>inYear(r,yr)&&(!v||v===r.venue)&&(!resource||(resource==='data'?benchmarks.some(x=>x.ref===r.id&&x.url):r[resource]))&&matches(r,query));
- $('counts').innerHTML=['','2','3','4','5'].map(k=>`<button data-k="${k}" title="${esc(sections[k]||'All entries')}" style="--c:${k?'var(--t'+k+')':'#244967'}" aria-pressed="${selected('psec')===k}"><strong>${base.filter(r=>hasSec(r,k)).length}</strong>${groupLabels[k]||'All references'}</button>`).join('');
+ $('counts').innerHTML=['','2','3','4','5'].map(k=>`<button data-k="${k}" ${k && !pool.some(r=>hasSec(r,k))?'disabled':''} title="${esc(sections[k]||'All entries')}" style="--c:${k?'var(--t'+k+')':'#244967'}" aria-pressed="${selected('psec')===k}"><strong>${base.filter(r=>hasSec(r,k)).length}</strong>${groupLabels[k]||'All references'}</button>`).join('');
  filtered=base.filter(r=>hasSec(r,s));const size=12;
  $('paper-info').textContent=filtered.length+' of '+pool.length+' references'+(s?' · '+(mode==='survey'?'§'+s+' ':'')+sections[s]:'')+' · '+(mode==='survey'?'Section counts overlap':'Separate from the manuscript');
  for(const id of ['bibdl','csvdl'])$(id).disabled=!filtered.length;
@@ -191,7 +198,9 @@ function renderRefs(page=1){
 function paperBib(r){
  if(r.bib)return r.bib;
  const field=s=>String(s).replace(/[{}]/g,'').replace(/[&_%#]/g,c=>'\\'+c);
- return '@misc{mgps'+r.id+',\n  title = {{'+field(r.title)+'}},\n  author = {'+field(r.authors).split(', ').join(' and ')+'},\n  year = {'+r.year+'},\n  howpublished = {'+field(r.venue)+'},\n  url = {'+r.url+'}\n}';
+ return '@misc{mgps'+r.id+',\n  title = {{'+field(r.title)+'}},\n  author = {'+field(r.authors).split(', ').join(' and ')+'},\n  year = {'+r.year+'},\n  howpublished = {'+field(r.venue)+'},'+
+  (r.doi?'\n  doi = {'+r.doi+'},':'')+(r.arxiv?'\n  eprint = {'+r.arxiv+'},\n  archivePrefix = {arXiv},':'')+
+  '\n  url = {'+r.url+'}\n}';
 }
 function toggleRecord(b){
  const r=filtered.find(x=>String(x.id)===b.dataset.ref);if(!r)return;
@@ -211,23 +220,37 @@ $('paper-result').onclick=e=>{
 };
 $('counts').onclick=e=>{const b=e.target.closest('button');if(b){$('psec').value=b.dataset.k;childOpts('psub',selected('psec'));childOpts('pleaf','');renderRefs();}};
 $('ref-filters').onchange=e=>{if(e.target===$('psec'))childOpts('psub',selected('psec'));if(e.target===$('psec')||e.target===$('psub'))childOpts('pleaf',selected('psub'));renderRefs();};
-$('pq').oninput=()=>renderRefs();onTab('paper-mode',collection);$('ref-clear').onclick=()=>collection(mode);
+$('pq').oninput=()=>renderRefs();onTab('paper-mode',v=>{collection(v);setViewHash(v==='recent'?'recent':'papers');});$('ref-clear').onclick=()=>collection(mode);
 $('bibdl').onclick=()=>download(filtered.map(paperBib).join('\n\n')+'\n','text/plain','mgps-'+mode+'.bib');
 $('csvdl').onclick=()=>csv([['ID','Title','Authors','Year','Venue','URL','Topics or sections','DOI','arXiv','Link source','Code or model'],...filtered.map(r=>[r.id,r.title,r.authors,r.year,r.venue,r.url,r.sections.join(', '),r.doi,r.arxiv,r.urlSource,r.code])],'mgps-'+mode+'.csv');
 function jump(id){if(location.hash!=='#'+id){try{history.pushState(null,'','#'+id);}catch{location.hash=id;}}$(id).scrollIntoView({block:'start'});}
 function openReference(id){
- if(!refMap.has(+id))return;
- collection('survey');$('pq').value='['+id+']';renderRefs();const b=$('paper-result').querySelector('.titlebtn');if(b)toggleRecord(b);
+ const later=/^R/i.test(id);
+ if(later?!recent.some(r=>r.id===id.toUpperCase()):!refMap.has(+id))return;
+ collection(later?'recent':'survey');$('pq').value='['+id+']';renderRefs();const b=$('paper-result').querySelector('.titlebtn');if(b)toggleRecord(b);
  $('paper-info').scrollIntoView({block:'start'});
 }
-function route(){const m=location.hash.match(/^#ref-(\d+)$/);if(m)openReference(m[1]);}
+function route(){
+ const hash=location.hash;
+ const m=hash.match(/^#ref-(R?\d+)$/i);
+ if(m){openReference(m[1]);return;}
+ if(hash==='#extended'){scoreInit('extended');$('performance').scrollIntoView();}
+ if(hash==='#performance'&&scoreMode!=='main')scoreInit('main');
+ if(hash==='#diagnostic'){benchInit('Diagnostic');$('benchmarks').scrollIntoView();}
+ if(hash==='#benchmarks'&&benchMode!=='End-to-end')benchInit('End-to-end');
+ if(hash==='#recent'){collection('recent');$('papers').scrollIntoView();}
+ if(hash==='#papers'&&mode!=='survey')collection('survey');
+}
 window.addEventListener('hashchange',route);
 document.addEventListener('click',e=>{
- const a=e.target.closest('a[href^="#ref-"]');if(a&&!e.ctrlKey&&!e.metaKey&&a.hash===location.hash){e.preventDefault();route();}
+ const a=e.target.closest('a[href^="#ref-"],a[href="#extended"],a[href="#recent"],a[href="#diagnostic"]');if(a&&!e.ctrlKey&&!e.metaKey&&a.hash===location.hash){e.preventDefault();route();}
 });
 const smallSearch=matchMedia('(max-width: 600px)');
 const initialHint=$('pq').placeholder;
 function searchHint(){$('pq').placeholder=smallSearch.matches?'Title, author, method or [number]':initialHint;}
 searchHint();smallSearch.addEventListener('change',searchHint);
 collection('survey');route();
-
+if(!Array.isArray(window.MGPS_RECENT)){
+ $('recent-tab').disabled=true;
+ $('recent-tab').textContent='Recent advances unavailable';
+}

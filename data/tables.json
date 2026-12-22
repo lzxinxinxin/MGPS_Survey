@@ -570,9 +570,9 @@
         73.3,
         null
       ],
-      "scoring": "Unspecified",
-      "notes": "The manuscript table gives no scoring details for this row.",
-      "location": "",
+      "scoring": "Completion",
+      "notes": "Refine@5. The reporting paper lists Geo3K, PGPS9K and GeoQA in that order. The display follows Table 5 of this survey.",
+      "location": "Table 7",
       "star": false,
       "daggers": [],
       "digits": [
@@ -586,7 +586,8 @@
         null,
         null,
         null
-      ]
+      ],
+      "protocolUrl": "https://openreview.net/pdf?id=PVtZnUh04m#page=21"
     },
     {
       "name": "Draw2Think",

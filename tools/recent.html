@@ -65,7 +65,7 @@ footer li+li{margin-top:4px}
 <header>
 <div class="tag">MGPS SURVEY　 /　 RECENT ADVANCES</div>
 <h1>新增文献管理</h1>
-<p>这里维护论文定稿后补充的工作。新条目单独编号，不改变原文 247 条参考文献及其统计结果。</p>
+<p>这里维护论文定稿后补充的工作。新条目依次使用 R001、R002 等编号，不改变原文 247 条参考文献及其统计结果。</p>
 </header>
 <nav aria-label="数据文件">
 <p id="state" role="status" aria-live="polite">正在读取本地文献…</p>
@@ -88,7 +88,7 @@ footer li+li{margin-top:4px}
 <div class="line"><h2 id="formtitle">新文献</h2><small>以下各项必填，可多选研究方向</small></div>
 <div class="fields">
 <label class="full">论文标题<input name="title" required></label>
-<label class="full">作者<input name="authors" required placeholder="按论文中的署名顺序填写"></label>
+<label class="full">作者<input name="authors" required placeholder="按署名顺序，用英文逗号分隔作者"></label>
 <div class="year full">
 <label>年份<input type="number" name="year" min="1800" max="2100" required></label>
 <label>期刊、会议或预印本平台<input name="venue" required placeholder="例如 CVPR 或 arXiv"></label>
@@ -127,7 +127,7 @@ footer li+li{margin-top:4px}
 <ol>
 <li>先同步仓库，双击 <code>tools/recent.html</code>。页面自动载入同一份网站中的 <code>data/recent.js</code>。若电脑上另存了新版，请先导入该文件并核对条数。</li>
 <li>每篇文献填完后点「加入列表」或「保存修改」。选左侧条目可以编辑或移除。完成后下载文件，包含列表中全部条目。</li>
-<li>备份原文件，用下载的文件替换 <code>data/recent.js</code>。若浏览器自动加了序号，请改回原文件名。打开 <code>index.html</code> 核对 Recent Advances，再向 GitHub 提交该文件。</li>
+<li>备份原文件，用下载的文件替换 <code>data/recent.js</code>。若浏览器自动加了序号，请改回原文件名。打开 <a href="../index.html#recent" target="_blank" rel="noopener">Recent advances</a> 核对完整列表，再向 GitHub 提交该文件。</li>
 </ol>
 <p>本页在浏览器中处理数据，不会自动写入磁盘或提交到仓库。请在关闭页面前下载修改后的文件。</p>
 </footer>
@@ -146,7 +146,7 @@ function httpURL(text) {
   try { const u = new URL(text); return ['http:', 'https:'].includes(u.protocol) && !u.username && !u.password; }
   catch { return false; }
 }
-function validate(r, others, loadingList=false) {
+function validate(r, others) {
   if (!r || typeof r !== 'object' || !/^R[0-9]{3,8}$/.test(r.key) || Number(r.key.slice(1))===0) fail('文献编号应为 R001 形式。');
   for (const name of ['title','authors','venue','url']) {
     if (typeof r[name] !== 'string' || !r[name].trim()) fail(r.key+' 的标题、作者、来源和链接均须填写。');
@@ -162,7 +162,7 @@ function validate(r, others, loadingList=false) {
   const norm = str => str.trim().toLowerCase().replace(/\s+/g, ' ');
   const dup = others.find(x=>x.key===r.key || norm(r.title)===norm(x.title) ||
     (r.doi && x.doi && norm(x.doi)===norm(r.doi)) || (r.arxiv&&x.arxiv&&x.arxiv.toLowerCase().replace(/v\d+$/,'')===r.arxiv.toLowerCase().replace(/v\d+$/,'')));
-  const original = !loadingList && (window.MGPS?.refs||[]).find(x=>norm(r.title)===norm(x.title) ||
+  const original =  (window.MGPS?.refs||[]).find(x=>norm(r.title)===norm(x.title) ||
     (r.doi && x.doi && norm(x.doi)===norm(r.doi)) || (r.arxiv && x.arxiv && x.arxiv.toLowerCase().replace(/v\d+$/,'')===r.arxiv.toLowerCase().replace(/v\d+$/,'')));
   if(original)fail('该条目已列入原稿参考文献 ['+original.id+']，请检查题目和编号。');
   if (dup) fail('与 '+dup.key+' 的编号、标题或标识符相同，请核对后再保存。');
@@ -207,14 +207,14 @@ function openRow(row) {
   }
   edited=false; updateStatus();
 }
-function load(value) {
+function load(value, floor=1) {
   if(!Array.isArray(value))fail('未找到文献数组。');
   const checked=[];
-  for (const r of value){validate(r,checked,true);checked.push(r);}
-  rows=checked; next=rows.reduce((i,r)=>Math.max(i,1+Number(r.key.slice(1))),1);
+  for (const r of value){validate(r,checked);checked.push(r);}
+  rows=checked; next=rows.reduce((i,r)=>Math.max(i,1+Number(r.key.slice(1))),Math.max(next,floor));
   fields.disabled=byId('add').disabled=false;pending=false;openRow(null);
 }
-try { load(window.MGPS_RECENT); }
+try { load(window.MGPS_RECENT, Number.isSafeInteger(window.MGPS_RECENT_NEXT)?window.MGPS_RECENT_NEXT:1); }
 catch(e) {
   status('无法载入原文件。请导入最新的 data/recent.js 后再编辑。','bad');
   byId('message').textContent=e.message;
@@ -255,15 +255,16 @@ byId('choose').onchange=e=>{
       const raw=String(reader.result).trim().replace(/^(?:\/\/[^\r\n]*[\r\n]+\s*)+/,'');
       const prefix=/^window\.MGPS_RECENT\s*=\s*/;
       if(!prefix.test(raw))fail('文件开头应为 window.MGPS_RECENT = 。');
-      const value=JSON.parse(raw.replace(prefix,'').replace(/;\s*$/,''));
-      load(value);status('导入成功，当前共 '+rows.length+' 条。');
+      const watermark=raw.match(/;\s*window\.MGPS_RECENT_NEXT\s*=\s*(\d{1,8})\s*;?\s*$/);
+      const value=JSON.parse((watermark?raw.slice(0,watermark.index):raw).replace(prefix,'').replace(/;\s*$/,''));
+      load(value,watermark?Number(watermark[1]):1);status('导入成功，当前共 '+rows.length+' 条。');
     }catch(err){status('导入失败，原列表保持不变。','bad');byId('message').textContent=err.message;}
   };
   reader.readAsText(file,'utf-8');
 };
 byId('export').onclick=()=>{
   if(!rows||edited)return;
-  const blob=new Blob(['window.MGPS_RECENT = '+JSON.stringify(rows,null,2)+';\n'],{type:'text/javascript;charset=utf-8'});
+  const blob=new Blob(['window.MGPS_RECENT = '+JSON.stringify(rows,null,2)+';\nwindow.MGPS_RECENT_NEXT = '+next+';\n'],{type:'text/javascript;charset=utf-8'});
   const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='recent.js';
   document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),20000);
   pending=false;status('已请求下载，请检查文件并替换网站中的 data/recent.js。');
